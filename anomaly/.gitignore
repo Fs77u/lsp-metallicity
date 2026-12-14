@@ -1,0 +1,7 @@
+# 大きい生データ・キャッシュはコミットしない（プロジェクト共有フォルダ anomaly-data/ に置いてある）
+data/cache_*/
+data/*.parquet
+data/*_scored.csv.gz
+data/lsp_all.csv.gz
+data/*allwise.csv.gz
+__pycache__/
