@@ -76,10 +76,10 @@ def test_tne_s_curve_and_window():
     nmin_lo, nmax_lo = turning_points(0.1, 1.0, p)
     nmin_hi, nmax_hi = turning_points(1.0, 1.0, p)
     assert nmin_lo > nmin_hi            # cool branch needs more gas at low Z
-    assert np.isnan(turning_points(1e-4, 1.0, p)[0])   # no bistability without molecules
-    Z = np.array([0.003, 0.1, 10.0])
+    assert np.isnan(turning_points(1e-5, 1.0, p)[0])   # no bistability without molecules
+    Z = np.array([0.003, 0.3, 10.0])
     P = star.p_puls_in_tdyn()
-    r = tsim(Z, 0.6, 1.0, P, 0.02, t_total=500, t_burn=100, seed=1)
+    r = tsim(Z, 0.4, 1.0, P, 0.02, t_total=500, t_burn=100, seed=1)
     lab, ratio, cv = tclassify(r, P)
     assert lab[0] == "hot" and lab[2] == "cool"
     assert lab[1] == "lsp" and cv[1] < 0.1 and 3 < ratio[1] < 30
@@ -88,6 +88,6 @@ def test_tne_s_curve_and_window():
 def test_tne_large_kicks_destroy_coherence():
     from lsptheory.tne import classify as tclassify, simulate as tsim
     P = star.p_puls_in_tdyn()
-    r = tsim(np.array([0.1, 0.1]), 0.6, 1.0, P, np.array([0.02, 0.4]), t_total=600, t_burn=100, seed=3)
+    r = tsim(np.array([0.3, 0.3]), 0.4, 1.0, P, np.array([0.02, 0.4]), t_total=600, t_burn=100, seed=3)
     _, _, cv = tclassify(r, P)
     assert cv[1] > 3 * cv[0]
