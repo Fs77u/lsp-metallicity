@@ -1,0 +1,133 @@
+column_name,datatype,arraysize,unit,description
+mean_obs_time_g_fov,double,,d,Mean observation time for G FoV transits
+mean_obs_time_grvs,double,,d,Mean observation time for Grvs transits
+mean_mag_rp,float,,mag,Mean RP magnitude
+mean_obs_time_rp,double,,d,Mean observation time for RP observations
+mean_obs_time_bp,double,,d,Mean observation time for BP observations
+mean_obs_time_gccd,double,,d,Mean observation time for G CCD
+in_vari_short_timescale,boolean,,,Source is present in the variability table of short timescales
+in_vari_unsupervised,boolean,,,Source is present in the variability table of unsupervised classification
+in_vari_cepheid,boolean,,,Source is present in the variability table of Cepheids
+stetson_mag_grvs,float,,,Stetson Grvs variability index
+range_mag_gccd,float,,mag,Difference between the highest and lowest G CCD magnitudes
+in_vari_flaring_star,boolean,,,Source is present in the variability table of flaring stars
+iqr_mag_rp,float,,mag,Interquartile RP magnitude range
+mean_mag_grvs,float,,mag,Mean Grvs magnitude
+in_vari_yso,boolean,,,Source is present in the variability table of young stellar objects
+in_vari_long_period_variable,boolean,,,Source is present in the variability table of long-period variables
+pearson_mag_g_rp,float,,,Pearson correlation coefficient between G FoV and RP time series
+mean_mag_bp,float,,mag,Mean BP magnitude
+abbe_mag_rp,float,,,Abbe value for RP observations
+min_mag_rp,float,,mag,Minimum RP magnitude
+median_mag_bp,float,,mag,Median BP magnitude
+iqr_mag_grvs,float,,mag,Interquartile range for Grvs transits
+in_vari_planetary_transit,boolean,,,Source is present in the variability table of planetary transits
+mad_mag_rp,float,,mag,Median Absolute Deviation (MAD) for RP observations
+std_dev_over_rms_err_mag_rp,float,,,Signal-to-Noise RP estimate
+time_duration_rp,float,,d,Time duration of the RP time series
+spearman_g_bp,float,,,Spearman rank correlation coefficient between G and BP time series
+std_dev_over_rms_err_mag_bp,float,,,Signal-to-Noise BP estimate
+outlier_median_g_fov,float,,,Greatest absolute deviation from the G FoV median normalized by the error
+in_vari_pms_oscillator,boolean,,,Source is present in the variability table of pre-main-sequence oscillators
+kurtosis_mag_rp,float,,,Standardized unweighted RP magnitude kurtosis
+skewness_mag_grvs,float,,,Standardized unweighted Grvs magnitude skewness
+in_vari_gvd_classifier_feature,boolean,,,Source is present in the variability table of GVD classifier features
+time_duration_bp,float,,d,Time duration of the BP time series
+kurtosis_flux_g_fov,float,,,Standardized unweighted G FoV flux kurtosis
+median_mag_gccd,float,,mag,Median G CCD magnitude
+mad_mag_gccd,float,,mag,Median Absolute Deviation (MAD) for G CCD
+std_dev_mag_g_fov,float,,mag,Square root of the unweighted G FoV magnitude variance
+stetson_mag_g_rp,float,,,Two-band (G FoV and RP) Stetson variability index
+abbe_mag_g_fov,float,,,Abbe value for G FoV transits
+outlier_median_rp,float,,,Greatest absolute deviation from the RP median normalized by the error
+mad_mag_grvs,float,,mag,Median Absolute Deviation (MAD) for Grvs transits
+max_mag_gccd,float,,mag,Maximum G CCD magnitude
+mad_mag_g_fov,float,,mag,Median Absolute Deviation (MAD) for G FoV transits
+median_mag_grvs,float,,mag,Median Grvs magnitude
+outlier_median_grvs,float,,,Greatest absolute deviation from the Grvs median normalized by the error
+min_mag_grvs,float,,mag,Minimum Grvs magnitude
+kurtosis_mag_bp,float,,,Standardized unweighted BP magnitude kurtosis
+time_duration_grvs,float,,d,Time duration of the time series for Grvs transits
+num_selected_rp,short,,,Total number of RP observations selected for variability analysis
+solution_id,long,,,Solution Identifier
+iqr_mag_gccd,float,,mag,Interquartile range for G CCD
+kurtosis_mag_gccd,float,,,Standardized unweighted G CCD magnitude kurtosis
+trimmed_range_mag_bp,float,,mag,Trimmed difference between the highest and lowest BP magnitudes
+num_selected_grvs,short,,,Total number of Grvs transits selected for variability analysis
+kurtosis_mag_g_fov,float,,,Standardized unweighted G FoV magnitude kurtosis
+kurtosis_flux_rp,float,,,Standardized unweighted RP flux kurtosis
+abbe_mag_bp,float,,,Abbe value for BP observations
+iqr_mag_bp,float,,mag,Interquartile BP magnitude range
+iqr_mag_g_fov,float,,mag,Interquartile range for G FoV transits
+std_dev_mag_grvs,float,,mag,Square root of the unweighted Grvs magnitude variance
+std_dev_over_rms_err_mag_g_fov,float,,,Signal-to-Noise G FoV estimate
+skewness_flux_rp,float,,,Standardized unweighted RP flux skewness
+mad_mag_bp,float,,mag,Median Absolute Deviation (MAD) for BP observations
+max_mag_rp,float,,mag,Maximum RP magnitude
+max_mag_bp,float,,mag,Maximum BP magnitude
+skewness_mag_gccd,float,,,Standardized unweighted G CCD magnitude skewness
+skewness_mag_g_fov,float,,,Standardized unweighted G FoV magnitude skewness
+kurtosis_flux_bp,float,,,Standardized unweighted BP flux kurtosis
+min_mag_g_fov,float,,mag,Minimum G FoV magnitude
+trimmed_range_mag_grvs,float,,mag,Trimmed difference between the highest and lowest Grvs magnitudes
+mean_flux_rp,float,,'electron'.s**-1,Mean RP flux
+max_mag_g_fov,float,,mag,Maximum G FoV magnitude
+abbe_mag_gccd,float,,,Abbe value for G CCD
+range_mag_grvs,float,,mag,Difference between the highest and lowest Grvs magnitudes
+std_dev_over_rms_err_mag_gccd,float,,,Signal-to-Noise G CCD estimate
+stetson_mag_rp,float,,,Stetson RP variability index
+time_duration_g_fov,float,,d,Time duration of the time series for G FoV transits
+kurtosis_mag_grvs,float,,,Standardized unweighted Grvs magnitude kurtosis
+std_dev_flux_rp,float,,'electron'.s**-1,Square root of the unweighted RP flux variance
+mean_mag_gccd,float,,mag,Mean G CCD magnitude
+min_mag_bp,float,,mag,Minimum BP magnitude
+max_mag_grvs,float,,mag,Maximum Grvs magnitude
+skewness_flux_bp,float,,,Standardized unweighted BP flux skewness
+source_id,long,,,Unique source identifier
+num_selected_gccd,short,,,Total number of G CCD selected for variability analysis
+median_flux_rp,float,,'electron'.s**-1,Median RP flux
+abbe_mag_grvs,float,,,Abbe value for Grvs transits
+in_vari_agn,boolean,,,Source is present in the variability table of AGNs
+in_vari_classifier_feature,boolean,,,Source is present in the variability table of classifier features
+in_vari_classifier_result,boolean,,,Source is present in the variability table of classifier results
+in_vari_compact_companion,boolean,,,Source is present in the variability table of compact companions
+in_vari_eclipsing_binary,boolean,,,Source is present in the variability table of eclipsing binaries
+in_vari_microlensing,boolean,,,Source is present in the variability table of microlensing
+in_vari_rotation_modulation,boolean,,,Source is present in the variability table of rotation modulation
+in_vari_rrlyrae,boolean,,,Source is present in the variability table of RR Lyrae stars
+mean_mag_g_fov,float,,mag,Mean G FoV magnitude
+median_mag_g_fov,float,,mag,Median G FoV magnitude
+median_mag_rp,float,,mag,Median RP magnitude
+min_mag_gccd,float,,mag,Minimum G CCD magnitude
+num_selected_bp,short,,,Total number of BP observations selected for variability analysis
+num_selected_g_fov,short,,,Total number of G FOV transits selected for variability analysis
+outlier_median_bp,float,,,Greatest absolute deviation from the BP median normalized by the error
+outlier_median_gccd,float,,,Greatest absolute deviation from the G CCD median normalized by the error
+pearson_mag_bp_rp,float,,,Pearson correlation coefficient between BP and RP time series
+pearson_mag_g_bp,float,,,Pearson correlation coefficient between G FoV and BP time series
+range_mag_bp,float,,mag,Difference between the highest and lowest BP magnitudes
+range_mag_g_fov,float,,mag,Difference between the highest and lowest G FoV magnitudes
+range_mag_rp,float,,mag,Difference between the highest and lowest RP magnitudes
+skewness_flux_g_fov,float,,,Standardized unweighted G FoV flux skewness
+skewness_mag_bp,float,,,Standardized unweighted BP magnitude skewness
+skewness_mag_rp,float,,,Standardized unweighted RP magnitude skewness
+spearman_bp_rp,float,,,Spearman rank correlation coefficient between BP and RP time series
+spearman_g_rp,float,,,Spearman rank correlation coefficient between G and RP time series
+std_dev_mag_bp,float,,mag,Square root of the unweighted BP magnitude variance
+std_dev_mag_gccd,float,,mag,Square root of the unweighted G CCD magnitude variance
+std_dev_mag_rp,float,,mag,Square root of the unweighted RP magnitude variance
+std_dev_over_rms_err_mag_grvs,float,,,Signal-to-Noise Grvs estimate
+stetson_mag_bp,float,,,Stetson BP variability index
+stetson_mag_bp_rp,float,,,Two-band (BP and RP) Stetson variability index
+stetson_mag_g_bp,float,,,Two-band (G FoV and BP) Stetson variability index
+stetson_mag_g_fov,float,,,Stetson G FoV variability index
+time_duration_gccd,float,,d,Time duration of the time series for G CCD
+trimmed_range_mag_gccd,float,,mag,Trimmed difference between the highest and lowest G CCD magnitudes
+trimmed_range_mag_g_fov,float,,mag,Trimmed difference between the highest and lowest G FoV magnitudes
+trimmed_range_mag_rp,float,,mag,Trimmed difference between the highest and lowest RP magnitudes
+mean_flux_bp,float,,'electron'.s**-1,Mean BP flux
+median_flux_g_fov,float,,'electron'.s**-1,Median G FoV flux
+std_dev_flux_g_fov,float,,'electron'.s**-1,Square root of the unweighted G FoV flux variance
+mean_flux_g_fov,float,,'electron'.s**-1,Mean G FoV flux
+median_flux_bp,float,,'electron'.s**-1,Median BP flux
+std_dev_flux_bp,float,,'electron'.s**-1,Square root of the unweighted BP flux variance

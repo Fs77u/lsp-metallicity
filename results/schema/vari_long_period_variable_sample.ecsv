@@ -1,0 +1,294 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - name: solution_id
+#   datatype: int64
+#   description: Solution Identifier
+#   meta: !!omap
+#   - {ucd: meta.version}
+# - name: source_id
+#   datatype: int64
+#   description: Unique source identifier
+#   meta: !!omap
+#   - {ucd: meta.id;meta.main}
+# - name: score_lpv
+#   datatype: int16
+#   description: A score reflecting the consistency of periodicity detections
+#   meta: !!omap
+#   - {ucd: meta.code.status}
+# - name: num_rp_spectra_valid_abbe
+#   datatype: int16
+#   description: Number of overall valid RP spectra, based on Abbe value
+#   meta: !!omap
+#   - {ucd: meta.number}
+# - name: num_rp_spectra_two_valid_maxima
+#   datatype: int16
+#   description: Number of RP spectra having valid pseudo-wavelength locations of the two highest peaks
+#   meta: !!omap
+#   - {ucd: meta.number}
+# - name: median_wl_rp_maximum
+#   datatype: float32
+#   description: Median of the pseudo-wavelengths of the maximum in RP spectra
+#   meta: !!omap
+#   - {ucd: em.wl;stat.max}
+# - name: median_wl_rp_minimum
+#   datatype: float32
+#   description: Median of the pseudo-wavelengths of the minimum in RP spectra located between the two highest maxima
+#   meta: !!omap
+#   - {ucd: em.wl;stat.min}
+# - name: median_rp_flux_ratio_max_max
+#   datatype: float32
+#   description: Median of the flux ratio between the two highest maxima
+#   meta: !!omap
+#   - {ucd: phot.flux;arith.ratio}
+# - name: median_rp_flux_ratio_max_min
+#   datatype: float32
+#   description: Median of the flux ratio between the highest maximum and the minimum between the two highest maxima
+#   meta: !!omap
+#   - {ucd: phot.flux;arith.ratio}
+# - name: median_delta_wl_rp
+#   datatype: float32
+#   description: Median of the pseudo-wavelength separations between the two highest peaks in RP spectra
+#   meta: !!omap
+#   - {ucd: em.wl;stat.median}
+# - name: chemical_type
+#   datatype: string
+#   description: Character indicating whether it is a O-rich or C-rich star
+#   meta: !!omap
+#   - {ucd: meta.code.class}
+#   - {_votable_string_dtype: char}
+#   - {_votable_arraysize: '*'}
+#   subtype: json
+# - name: model_reference_time
+#   unit: d
+#   datatype: float32
+#   description: Reference time used in the Fourier Series models of the time series (G FoV, RP, BP, and RV where applicable)
+#   meta: !!omap
+#   - {ucd: time.epoch}
+# - name: model_phot_num_frequencies
+#   datatype: int16
+#   description: Number of frequencies included in the models of the photometric time series (G FoV, RP, BP)
+#   meta: !!omap
+#   - {ucd: meta.number}
+# - name: model_phot_frequency
+#   unit: 1 / d
+#   datatype: string
+#   description: Frequency in the Fourier Series model of the photometric time series (G FoV, RP, BP)
+#   meta: !!omap
+#   - {ucd: src.var.pulse}
+#   subtype: float64[null]
+# - name: model_phot_frequency_error
+#   unit: 1 / d
+#   datatype: string
+#   description: Uncertainty on the frequency in the model of the photometric time series (G FoV, RP, BP)
+#   meta: !!omap
+#   - {ucd: stat.error;src.var.pulse}
+#   subtype: float64[null]
+# - name: model_phot_multiband_info
+#   datatype: string
+#   description: A four digit integer array indicating a compatible frequency detection in G, RP, BP, RV time series, respectively
+#   meta: !!omap
+#   - {ucd: meta.number}
+#   subtype: float64[null]
+# - name: model_g_mean_mag
+#   unit: mag
+#   datatype: float32
+#   description: The constant term in the Fourier Series modeling the G FoV time serie
+#   meta: !!omap
+#   - {ucd: phot.mag;stat.mean}
+# - name: model_g_mean_mag_error
+#   unit: mag
+#   datatype: float32
+#   description: Uncertainty on the constant term in the Fourier Series modeling the G FoV time series
+#   meta: !!omap
+#   - {ucd: stat.error;phot.mag}
+# - name: model_g_amplitude
+#   unit: mag
+#   datatype: string
+#   description: Amplitude in the Fourier Series model of the G FoV time series
+#   meta: !!omap
+#   - {ucd: src.var.amplitude}
+#   subtype: float64[null]
+# - name: model_g_amplitude_error
+#   unit: mag
+#   datatype: string
+#   description: Uncertainty on the amplitude in the Fourier Series model of the G FoV time series
+#   meta: !!omap
+#   - {ucd: stat.error;src.var.amplitude}
+#   subtype: float64[null]
+# - name: model_g_phase
+#   datatype: string
+#   description: Phase in the Fourier Series model of the G FoV time series
+#   meta: !!omap
+#   - {ucd: time.phase}
+#   subtype: float64[null]
+# - name: model_g_phase_error
+#   datatype: string
+#   description: Uncertainty on the phase in the Fourier Series model of the G FoV time series
+#   meta: !!omap
+#   - {ucd: stat.error;time.phase}
+#   subtype: float64[null]
+# - name: model_g_qr5_residuals
+#   unit: mag
+#   datatype: float32
+#   description: Trimmed range of the G FoV residual time series
+#   meta: !!omap
+#   - {ucd: stat.fit.residual;phot.mag}
+# - name: model_rp_mean_mag
+#   unit: mag
+#   datatype: float32
+#   description: The constant term in the Fourier Series modeling the RP time series
+#   meta: !!omap
+#   - {ucd: phot.mag;stat.mean}
+# - name: model_rp_mean_mag_error
+#   unit: mag
+#   datatype: float32
+#   description: Uncertainty on the constant term in the Fourier Series modeling the RP time series
+#   meta: !!omap
+#   - {ucd: stat.error;phot.mag}
+# - name: model_rp_amplitude
+#   unit: mag
+#   datatype: string
+#   description: Amplitude in the Fourier Series model of the RP time series
+#   meta: !!omap
+#   - {ucd: src.var.amplitude}
+#   subtype: float64[null]
+# - name: model_rp_amplitude_error
+#   unit: mag
+#   datatype: string
+#   description: Uncertainty on the amplitude in the Fourier Series model of the RP time series
+#   meta: !!omap
+#   - {ucd: stat.error;src.var.amplitude}
+#   subtype: float64[null]
+# - name: model_rp_phase
+#   datatype: string
+#   description: Phase in the Fourier Series model of the RP time series
+#   meta: !!omap
+#   - {ucd: time.phase}
+#   subtype: float64[null]
+# - name: model_rp_phase_error
+#   datatype: string
+#   description: Uncertainty on the phase in the Fourier Series model of the RP time series
+#   meta: !!omap
+#   - {ucd: stat.error;time.phase}
+#   subtype: float64[null]
+# - name: model_rp_qr5_residuals
+#   unit: mag
+#   datatype: float32
+#   description: Trimmed range of the RP residual time series
+#   meta: !!omap
+#   - {ucd: stat.fit.residual;phot.mag}
+# - name: model_bp_mean_mag
+#   unit: mag
+#   datatype: float32
+#   description: The constant term in the Fourier Series modeling the BP time series
+#   meta: !!omap
+#   - {ucd: phot.mag;stat.mean}
+# - name: model_bp_mean_mag_error
+#   unit: mag
+#   datatype: float32
+#   description: Uncertainty on the constant term in the Fourier Series modeling the BP time series
+#   meta: !!omap
+#   - {ucd: stat.error;phot.mag}
+# - name: model_bp_amplitude
+#   unit: mag
+#   datatype: string
+#   description: Amplitude in the Fourier Series model of the BP time series
+#   meta: !!omap
+#   - {ucd: src.var.amplitude}
+#   subtype: float64[null]
+# - name: model_bp_amplitude_error
+#   unit: mag
+#   datatype: string
+#   description: Uncertainty on the amplitude in the Fourier Series model of the BP time series
+#   meta: !!omap
+#   - {ucd: stat.error;src.var.amplitude}
+#   subtype: float64[null]
+# - name: model_bp_phase
+#   datatype: string
+#   description: Phase in the Fourier Series model of the BP time series
+#   meta: !!omap
+#   - {ucd: time.phase}
+#   subtype: float64[null]
+# - name: model_bp_phase_error
+#   datatype: string
+#   description: Uncertainty on the phase in the Fourier Series model of the BP time series
+#   meta: !!omap
+#   - {ucd: stat.error;time.phase}
+#   subtype: float64[null]
+# - name: model_bp_qr5_residuals
+#   unit: mag
+#   datatype: float32
+#   description: Trimmed range of the BP residual time series
+#   meta: !!omap
+#   - {ucd: stat.fit.residual;phot.mag}
+# - name: model_rv_num_frequencies
+#   datatype: int16
+#   description: Number of frequencies included in the model of the radial velocity time series
+#   meta: !!omap
+#   - {ucd: meta.number}
+# - name: model_rv_mean
+#   unit: km / s
+#   datatype: float32
+#   description: The constant term in the Fourier Series modeling the radial velocity time series
+#   meta: !!omap
+#   - {ucd: spect.dopplerVeloc;stat.mean}
+# - name: model_rv_mean_error
+#   unit: km / s
+#   datatype: float32
+#   description: Uncertainty on the constant term in the Fourier Series modeling the radial velocity time series
+#   meta: !!omap
+#   - {ucd: stat.error;spect.dopplerVeloc}
+# - name: model_rv_frequency
+#   unit: 1 / d
+#   datatype: string
+#   description: Frequency in the Fourier Series model of the radial velocity time series
+#   meta: !!omap
+#   - {ucd: src.var.pulse}
+#   subtype: float64[null]
+# - name: model_rv_frequency_error
+#   unit: 1 / d
+#   datatype: string
+#   description: Uncertainty on the frequency in the model of the radial velocity time series
+#   meta: !!omap
+#   - {ucd: stat.error;src.var.pulse}
+#   subtype: float64[null]
+# - name: model_rv_amplitude
+#   unit: km / s
+#   datatype: string
+#   description: Amplitude in the Fourier Series model of the radial velocity time series
+#   meta: !!omap
+#   - {ucd: src.var.amplitude}
+#   subtype: float64[null]
+# - name: model_rv_amplitude_error
+#   unit: km / s
+#   datatype: string
+#   description: Uncertainty on the amplitude in the Fourier Series model of the radial velocity time series
+#   meta: !!omap
+#   - {ucd: stat.error;src.var.amplitude}
+#   subtype: float64[null]
+# - name: model_rv_phase
+#   datatype: string
+#   description: Phase in the Fourier Series model of the radial velocity time series
+#   meta: !!omap
+#   - {ucd: time.phase}
+#   subtype: float64[null]
+# - name: model_rv_phase_error
+#   datatype: string
+#   description: Uncertainty on the phase in the Fourier Series model of the radial velocity time series
+#   meta: !!omap
+#   - {ucd: stat.error;time.phase}
+#   subtype: float64[null]
+# - name: model_rv_qr5_residuals
+#   unit: km / s
+#   datatype: float32
+#   description: Trimmed range of the radial velocity residual time series
+#   meta: !!omap
+#   - {ucd: stat.fit.residual;spect.dopplerVeloc}
+# schema: astropy-2.0
+solution_id source_id score_lpv num_rp_spectra_valid_abbe num_rp_spectra_two_valid_maxima median_wl_rp_maximum median_wl_rp_minimum median_rp_flux_ratio_max_max median_rp_flux_ratio_max_min median_delta_wl_rp chemical_type model_reference_time model_phot_num_frequencies model_phot_frequency model_phot_frequency_error model_phot_multiband_info model_g_mean_mag model_g_mean_mag_error model_g_amplitude model_g_amplitude_error model_g_phase model_g_phase_error model_g_qr5_residuals model_rp_mean_mag model_rp_mean_mag_error model_rp_amplitude model_rp_amplitude_error model_rp_phase model_rp_phase_error model_rp_qr5_residuals model_bp_mean_mag model_bp_mean_mag_error model_bp_amplitude model_bp_amplitude_error model_bp_phase model_bp_phase_error model_bp_qr5_residuals model_rv_num_frequencies model_rv_mean model_rv_mean_error model_rv_frequency model_rv_frequency_error model_rv_amplitude model_rv_amplitude_error model_rv_phase model_rv_phase_error model_rv_qr5_residuals
+375733909536726933 5544669635813376 3 70 32 38.919 36.419 1.0527997 1.2135532 4.857 """O""" 2894.7617 4 [0.005431156757019171,0.010862313514038342,0.0008064748674671578,0.0016129497349343157] [5.861079898750177e-06,1.1722159797500353e-05,4.207620077067986e-05,8.415240154135972e-05] "" 14.740474 0.050249852 [1.0162103176116943,0.15009799599647522,0.11472868174314499,0.07207441329956055] [0.06130025535821915,0.02988119050860405,0.013634508475661278,0.012681852094829082] [2.200106620788574,3.7626848220825195,4.266645908355713,1.4256699085235596] [0.053544968366622925,0.22323518991470337,0.11890173703432083,0.16631892323493958] 0.2152211 13.506039 0.044309407 [0.7879286408424377,0.10582900047302246,0.08641598373651505,0.04350803419947624] [0.055155254900455475,0.02712755836546421,0.01164653617888689,0.011776415631175041] [2.1391613483428955,3.8932783603668213,4.042964458465576,1.800811529159546] [0.05892324075102806,0.26729172468185425,0.1369127780199051,0.24931810796260834] 0.14931834 16.593088 0.20864551 [2.0525262355804443,0.38484707474708557,0.20612184703350067,0.0835542306303978] [0.26195675134658813,0.11553016304969788,0.05729427933692932,0.054406050592660904] [2.1470913887023926,3.5013206005096436,4.275196075439453,1.6702954769134521] [0.10776686668395996,0.37608224153518677,0.2707575261592865,0.6187163591384888] 0.5750757 0 "" "" "" "" "" "" "" "" ""
+375733909536726933 30578414800887168 4 82 69 34.201 36.803 1.0294688 1.0450547 -3.98 """O""" 2974.3718 2 [0.002575081378499683,0.005150162756999366] [2.7024860173696652e-05,5.4049720347393304e-05] "" 11.872312 0.0043336675 [0.059546273201704025,0.030403709039092064] [0.004888204392045736,0.007533841300755739] [6.213550090789795,4.861862659454346] [0.12242984026670456,0.18543311953544617] 0.101780824 10.658707 0.0043503963 [0.04740448296070099,0.03279220685362816] [0.0050058006308972836,0.00831629429012537] [6.241734027862549,4.777093410491943] [0.15384076535701752,0.1671021580696106] 0.09260332 13.331106 0.009098106 [0.10808436572551727,0.06810213625431061] [0.01039062812924385,0.01691005937755108] [0.052743904292583466,4.800081253051758] [0.14057232439517975,0.16871672868728638] 0.19599774 1 -75.839554 0.11991449 [0.00259217998960576] [4.169496241956949e-05] [1.248613953590393] [0.1769760400056839] [3.8948798179626465] [0.14777036011219025] 2.7221742
+375733909536726933 48150951371470464 4 66 60 38.678 36.408 1.0156755 1.0547218 4.279 """O""" 2479.1736 4 [0.002852543558901048,0.005705087117802096,0.004326320608368083,0.008652641216736166] [3.815221134573221e-05,7.630442269146442e-05,3.4613032767083496e-05,6.922606553416699e-05] "" 9.797006 0.0011783661 [0.008530138060450554,0.002797112800180912,0.009199155494570732,0.0019373437389731407] [0.001551393885165453,0.0017137691611424088,0.001478413469158113,0.0017227547941729426] [3.2512338161468506,1.5293203592300415,6.0076003074646,0.12249225378036499] [0.17137816548347473,0.472219318151474,0.1989489495754242,0.625299334526062] 0.01780643 8.500428 0.00080379547 [0.008117669261991978,0.0018054305110126734,0.0059745460748672485,0.0009277477511204779] [0.0011130849597975612,0.0011631764937192202,0.0011732073035091162,0.0009041329030878842] [3.120851516723633,1.8476271629333496,5.9171366691589355,1.382670283317566] [0.12976017594337463,0.5325145721435547,0.21705779433250427,1.301548719406128] 0.012741316 11.557139 0.0017613507 [0.019015401601791382,0.00297501846216619,0.012336988933384418,0.0013527189148589969] [0.002370232716202736,0.0020708448719233274,0.0026166948955506086,0.0019508388359099627] [3.1429290771484375,2.9760220050811768,5.731010913848877,1.8590195178985596] [0.12088929116725922,0.8495379686355591,0.2248811572790146,1.9014931917190552] 0.025297338 2 13.204883 0.061796993 [0.0009424949471375596,0.0018849898942751191] [4.446000457392074e-05,8.892000914784148e-05] [1.8383374214172363,0.6358954310417175] [0.09537262469530106,0.09199418127536774] [1.3842763900756836,0.9986950755119324] [0.05006047710776329,0.14327555894851685] 0.6649914
+375733909536726933 50348561581458432 3 80 74 34.153 36.806 1.0336039 1.0532088 -4.255 """O""" 2395.508 4 [0.016272417293220622,0.032544834586441244,0.003978896273529169,0.007957792547058338] [4.496169276535511e-05,8.992338553071022e-05,4.016939419670962e-05,8.033878839341924e-05] "" 11.934319 0.004043501 [0.024909699335694313,0.005055779125541449,0.028611324727535248,0.0064756060019135475] [0.005566445644944906,0.0046110935509204865,0.004530198872089386,0.00477777561172843] [2.6314501762390137,0.9206452369689941,5.633119583129883,4.995321750640869] [0.20179800689220428,0.9423280954360962,0.16062161326408386,0.6619781255722046] 0.08679562 10.714839 0.0032528213 [0.02760017104446888,0.009313935413956642,0.0211856197565794,0.008307993412017822] [0.00453220633789897,0.003973355982452631,0.003749511204659939,0.004149106331169605] [2.338728666305542,4.071513652801514,5.70363187789917,4.7724175453186035] [0.16468116641044617,0.44050702452659607,0.178457111120224,0.43747636675834656] 0.057694264 13.442819 0.0076929117 [0.06616286188364029,0.020664893090724945,0.05264372378587723,0.020858174189925194] [0.010741944424808025,0.009491919539868832,0.008877494372427464,0.0096808522939682] [2.371485948562622,3.9726860523223877,5.655649662017822,4.364844799041748] [0.16211260855197906,0.4643976092338562,0.16964414715766907,0.41906967759132385] 0.13716991 0 "" "" "" "" "" "" "" "" ""
+375733909536726933 53757223722903168 3 63 8 34.577 36.881 1.0286014 1.0370834 -3.271 """""" 2488.237 4 [0.015007424754845154,0.030014849509690307,0.016642167629799833,0.033284335259599666] [4.304710091673769e-05,8.609420183347538e-05,5.522610081243329e-05,0.00011045220162486658] "" 13.607089 0.003387717 [0.026476586237549782,0.003693059552460909,0.02062492072582245,0.010134147480130196] [0.004433206748217344,0.004987211432307959,0.004637480713427067,0.0052239662036299706] [3.146792411804199,3.906287431716919,0.0493205226957798,4.912385940551758] [0.18673937022686005,1.3509407043457031,0.21654276549816132,0.4211401641368866] 0.08766268 12.53205 0.0028123718 [0.02263457700610161,0.005114689934998751,0.018416767939925194,0.004332664888352156] [0.003683229675516486,0.0040513197891414165,0.003771713934838772,0.004142422694712877] [2.998107433319092,4.141427993774414,0.13729088008403778,5.246504783630371] [0.1794368177652359,0.7887541651725769,0.20186521112918854,0.8626155257225037] 0.0690287 14.739525 0.005749828 [0.046794530004262924,0.0037853268440812826,0.025695791468024254,0.015825409442186356] [0.0073799872770905495,0.008352585136890411,0.00778262410312891,0.00865229032933712] [3.1925551891326904,5.097872257232666,6.1342339515686035,4.260568141937256] [0.18166305124759674,2.1768877506256104,0.3059367835521698,0.4760855436325073] 0.14281514 0 "" "" "" "" "" "" "" "" ""
