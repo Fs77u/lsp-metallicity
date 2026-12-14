@@ -56,6 +56,8 @@ class ShellResult:
     r_max: np.ndarray
     longest_above: np.ndarray  # longest continuous stay beyond r_c [t_dyn]
     f_max: np.ndarray          # max dust fraction reached
+    v_min: np.ndarray          # min/max shell velocity after burn-in [v_K]
+    v_max: np.ndarray
     t_total: float
     t_burn: float
 
@@ -89,6 +91,8 @@ def simulate(p: ShellParams, t_total=800.0, t_burn=80.0, dt=0.01, seed=0,
     t_up = np.zeros(n)
     longest = np.zeros(n)
     fmax = np.zeros(n)
+    vmin = np.zeros(n)
+    vmax = np.zeros(n)
 
     nstep = int(t_total / dt)
     for k in range(nstep):
@@ -144,11 +148,13 @@ def simulate(p: ShellParams, t_total=800.0, t_burn=80.0, dt=0.01, seed=0,
             np.maximum(tmax, tau, out=tmax)
             np.maximum(rmax, r, out=rmax)
             np.maximum(fmax, f, out=fmax)
+            np.minimum(vmin, v, out=vmin)
+            np.maximum(vmax, v, out=vmax)
     cross_times = []
     for i in range(n):
         c = cross[i, :ncross[i]]
         cross_times.append(c[c > t_burn])
-    return ShellResult(cross_times, nesc, tmin, tmax, rmax, longest, fmax, t_total, t_burn)
+    return ShellResult(cross_times, nesc, tmin, tmax, rmax, longest, fmax, vmin, vmax, t_total, t_burn)
 
 
 def classify(res: ShellResult, P, min_ratio=2.5, min_cycles=3):
