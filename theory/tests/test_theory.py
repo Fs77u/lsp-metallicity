@@ -68,3 +68,26 @@ def test_more_dust_support_lengthens_cycle():
     lab, ratio = _run(np.array([0.0, 0.7]), 0.75, t_total=800)
     assert (lab == "lsp").all()
     assert ratio[1] > ratio[0]
+
+
+def test_tne_s_curve_and_window():
+    from lsptheory.tne import TNEParams, classify as tclassify, simulate as tsim, turning_points
+    p = TNEParams()
+    nmin_lo, nmax_lo = turning_points(0.1, 1.0, p)
+    nmin_hi, nmax_hi = turning_points(1.0, 1.0, p)
+    assert nmin_lo > nmin_hi            # cool branch needs more gas at low Z
+    assert np.isnan(turning_points(1e-4, 1.0, p)[0])   # no bistability without molecules
+    Z = np.array([0.003, 0.1, 10.0])
+    P = star.p_puls_in_tdyn()
+    r = tsim(Z, 0.6, 1.0, P, 0.02, t_total=500, t_burn=100, seed=1)
+    lab, ratio, cv = tclassify(r, P)
+    assert lab[0] == "hot" and lab[2] == "cool"
+    assert lab[1] == "lsp" and cv[1] < 0.1 and 3 < ratio[1] < 30
+
+
+def test_tne_large_kicks_destroy_coherence():
+    from lsptheory.tne import classify as tclassify, simulate as tsim
+    P = star.p_puls_in_tdyn()
+    r = tsim(np.array([0.1, 0.1]), 0.6, 1.0, P, np.array([0.02, 0.4]), t_total=600, t_burn=100, seed=3)
+    _, _, cv = tclassify(r, P)
+    assert cv[1] > 3 * cv[0]
