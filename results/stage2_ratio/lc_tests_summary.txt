@@ -1,0 +1,4 @@
+control  n=300  refit |phi|<0.03: 0.033  refit |phi|<0.10: 0.107  median|r_ref-r_cat| 0.059  h2-6/A1 0.211  hN 0.165  h(N+-1) 0.137  Ap/AL 0.369  R(coherence) 0.689
+integer  n=310  refit |phi|<0.03: 0.174  refit |phi|<0.10: 0.574  median|r_ref-r_cat| 0.088  h2-6/A1 0.225  hN 0.241  h(N+-1) 0.137  Ap/AL 0.396  R(coherence) 0.691
+Mann-Whitney R integer vs control: p = 0.571
+harmonic floor (far group, r=11.5-14), median h_k/h_1: k2=0.381 k3=0.201 k4=0.143 k5=0.133 k6=0.124 k7=0.144 k8=0.150 k9=0.133  white-noise/A1=0.060
