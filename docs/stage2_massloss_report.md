@@ -23,16 +23,34 @@
   偽周期でないかは未確認。
 - 球状星団の星は ~0.8 M☉・12 Gyr、多世代（ヘリウム差）を含む。μ1G は HB 形態からのモデル依存の値。
 
-## ④ WISE 中間赤外超過
+## ④ WISE 中間赤外超過（3 kpc 体積制限 33,026 星 × AllWISE、IRSA で位置照合 98%）
 
-- 宝くじ枠スレッドが「LSP 振幅が大きいほど Ks−W3 超過が大きい（ρ=0.45）」を確認済み（PR #3）。
-  本段は重複を避けて **赤外超過の金属量依存（XGBoost 金属量）** と LSP×[M/H] の交互作用に集中する。
-- スクリプト: `scripts/stage2_massloss/01_fetch_lpv_wise.py`（Gaia 側）→ `01b_fetch_allwise_irsa.py`（IRSA で位置照合）
-  → `03_ir_excess.py`。結果は追って追記。
+- **LSP 星はちりが多い**: 同光度・同色・同脈動振幅で E(Ks−W3) が +0.065 mag（15σ）、Ks−W4 でも +0.11 mag（13σ）。
+  LSP 振幅に比例（LSP 星の中で 3.3 mag/mag、26σ）。宝くじ枠（PR #3）の結果と一致、Wood & Nicholls 2009 の再確認。
+- **LSP ぶんの超過は金属量によらない**: LSP×[M/H] 交互作用は XGBoost で −0.008±0.019、GSP-Spec 厳格で −0.02±0.06。
+  ダストの量が金属量に比例するなら正になるはず。AGB 帯・Mira 除外でも同じ。
+- **XGBoost 金属量はちりで偏る**: E>0.3 の星では XGBoost [M/H] が GSP-Spec 厳格より 0.37 dex 低い（ちり無しは差 0.05）。
+  そのため XGBoost では「低金属ほど超過大」（−0.29 mag/dex）と出るが、GSP-Spec 厳格では平坦（+0.03±0.03）。
+- **本線 β はこの偏りの産物ではない**: ちり無し星（E<0.1、7,176 星）だけで β=−0.85±0.12（6.9σ）、
+  −3.8<M_RP<−2 で −1.06（7.3σ）。E を共変量に入れても −0.66。ちり有り星だけだと XGBoost で β≈0（偏りで薄まった可能性）。
+
+解釈: LSP は質量放出（ちり）と強く連動するが、LSP 1 個あたりのちりは金属量で変わらない。低金属で LSP が増えるのに
+ちりの量は減らないので、低金属では「LSP 1 回あたりに持ち上げるガス」が多いか、ちりの作られ方が LSP 側で決まっている。
+球状星団で「質量放出量の多い団ほど LSP が多い」が出ないこと（⑥）と合わせると、LSP は質量放出の「引き金・器」ではあっても、
+RGB 全体の質量放出量を決める主役ではない可能性が高い。
+
+### 球状星団の 280〜340 日集中の確認
+同じ星団の周りの非団員 LPV（同じ空域・同じ見かけ等級）では 280〜340 日は 17% で山なし（金属欠乏団員は 43%）。
+フィールド LSP 周期分布（宝くじ枠 2.8 万星）にも 300 日の山はない。周期比も約 6 で普通 → 偽周期ではなく、低光度ゆえ D 系列の周期が短いだけと解釈。
 
 ## 使い方
 
 ```bash
+python scripts/stage2_massloss/01_fetch_lpv_wise.py       # DR4 LPV 3 kpc サンプル（Gaia）
+python scripts/stage2_massloss/01b_fetch_allwise_irsa.py  # AllWISE+2MASS（IRSA）
+python scripts/01b_fetch_xgboost_mh.py                    # XGBoost 金属量
+python scripts/stage2_massloss/03_ir_excess.py --mh xgboost   # / --mh gspspec_strict
+python scripts/stage2_massloss/06_dust_bias_check.py     # 本線βのちり偏り確認
 python scripts/stage2_massloss/02_fetch_gc_lpv.py      # 170団の周りの DR4 LPV
 python scripts/stage2_massloss/04_gc_lsp.py            # 団員判定・団ごとの LSP 率・ロジスティック
 python scripts/stage2_massloss/04_gc_lsp.py --robust   # 星団ブートストラップ・LOO・品質カット

@@ -28,11 +28,9 @@ SELECT u.source_id, a.designation AS allwise_name, a.ra AS wise_ra, a.dec AS wis
        a.w3mpro, a.w3sigmpro, a.w4mpro, a.w4sigmpro,
        a.w1sat, a.w2sat, a.w3sat, a.w4sat,
        a.cc_flags, a.ext_flg, a.var_flg, a.ph_qual AS wise_ph_qual,
-       a.j_m_2mass, a.h_m_2mass, a.k_m_2mass,
-       DISTANCE(POINT('ICRS', u.ra, u.dec), POINT('ICRS', a.ra, a.dec)) * 3600 AS wise_sep
-FROM TAP_UPLOAD.u AS u
-JOIN allwise_p3as_psd AS a
-  ON CONTAINS(POINT('ICRS', a.ra, a.dec), CIRCLE('ICRS', u.ra, u.dec, {RADIUS_DEG})) = 1
+       a.j_m_2mass, a.h_m_2mass, a.k_m_2mass, u.ra AS u_ra, u.dec AS u_dec
+FROM TAP_UPLOAD.u AS u, allwise_p3as_psd AS a
+WHERE CONTAINS(POINT('ICRS', a.ra, a.dec), CIRCLE('ICRS', u.ra, u.dec, {RADIUS_DEG})) = 1
 """
 
 
@@ -62,6 +60,10 @@ def main():
                 time.sleep(20 * (k + 1))
         else:
             raise RuntimeError(f"batch {i} failed")
+        # IRSA rejects DISTANCE()/JOIN ON with uploads: separation computed here
+        dra = (d["wise_ra"] - d["u_ra"]) * np.cos(np.radians(d["u_dec"]))
+        d["wise_sep"] = 3600 * np.hypot(dra, d["wise_dec"] - d["u_dec"])
+        d = d.drop(columns=["u_ra", "u_dec"])
         print(f"batch {i}: {len(d)} matches in {time.time() - t0:.0f}s")
         d.to_parquet(f)
         parts.append(d)

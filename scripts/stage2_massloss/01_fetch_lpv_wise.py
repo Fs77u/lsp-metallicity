@@ -11,6 +11,11 @@ anonymous limit, so the AllWISE (+2MASS) photometry itself is fetched from
 IRSA in step 01b by position (Gaia DR3 best-neighbour designation kept to
 check the match).
 
+(2026-12-14: the DR3-neighbour / AllWISE-id joins made dense bulge chunks
+exceed the 60 s limit even at 1/8000 of the sky, so they were dropped part-way;
+chunks fetched before that still carry allwise_designation, which 01b uses only
+as a sanity check.)
+
 Also FLAME mass / luminosity / age from gaiadr4.ap_xp (needed to separate a
 metallicity effect from a mass effect).
 
@@ -35,16 +40,11 @@ SELECT lpv.source_id, lpv.score_lpv, lpv.chemical_type,
        rvs.mh_gspspec_calib AS mh_gspspec, rvs.flags_gspspec,
        xp.mh_gspphot, xp.teff_gspphot, xp.ag_gspphot,
        xp.mass_flame, xp.mass_flame_lower, xp.mass_flame_upper,
-       xp.lum_flame, xp.age_flame, xp.evolstage_flame, xp.flags_flame,
-       nb.dr3_source_id,
-       awx.original_ext_source_id AS allwise_designation, awx.angular_distance AS wise_sep_gaia
+       xp.lum_flame, xp.age_flame, xp.evolstage_flame, xp.flags_flame
 FROM gaiadr4.vari_long_period_variable AS lpv
 JOIN gaiadr4.gaia_source AS gs ON gs.source_id = lpv.source_id
 LEFT OUTER JOIN gaiadr4.ap_rvs AS rvs ON rvs.source_id = lpv.source_id
 LEFT OUTER JOIN gaiadr4.ap_xp AS xp ON xp.source_id = lpv.source_id
-LEFT OUTER JOIN gaiadr4.dr3_neighbourhood AS nb
-       ON nb.source_id = lpv.source_id AND nb.probable_match = 'true'
-LEFT OUTER JOIN gaiadr3.allwise_best_neighbour AS awx ON awx.source_id = nb.dr3_source_id
 WHERE lpv.score_lpv >= 3
   AND gs.parallax > 0.3333
   AND gs.parallax_over_error > 5
