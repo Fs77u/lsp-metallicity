@@ -10,7 +10,8 @@ red-giant temperatures, with CO cooling providing the thermal bifurcation
   d theta/dt = [ q - (N/theta) * Lambda(theta, Z) ] / tau_th
   d N/dt     = S - N / tau_d(theta)
 
-Lambda = a_H exp(-th_H/theta)                       hydrogen / H- cooling (Z-free)
+Lambda = a_H exp(-th_H/theta) [Z^e_z + b exp(-th_i/theta)]   H- cooling; its
+                                                    electrons come from metals when cool
        + Z a_CO exp(-th_e/theta) f_mol(theta)       CO (molecular) cooling, ∝ Z
 n ∝ N/theta (scale height ∝ T), so per-particle cooling ∝ N Lambda / theta.
 Warm gas is held up (tau_d = tau_hot); cool gas loses pressure support and
@@ -38,6 +39,17 @@ T0 = 3000.0
 class TNEParams:
     a_H: float = 1.0
     th_H: float = 4.0
+    # H- cooling needs free electrons.  Below ~5000 K they come from easily
+    # ionised metals (Na, K, Mg, Fe): n_e ∝ Z^e_z (Saha, e_z ~ 0.5).  Above that,
+    # hydrogen itself supplies them (b_ion * exp(-th_i/theta)).  e_z = 0 recovers
+    # the first (Z-free) version.
+    e_z: float = 0.5
+    # optional Z-free trigger: hydrogen-recombination cooling bump near th_r (~6000 K)
+    a_R: float = 0.0
+    th_r: float = 1.8
+    w_r: float = 0.2
+    b_ion: float = 7.0e6   # equals the solar-metal electron supply at ~5000 K
+    th_i: float = 26.3     # 13.6 eV / (2 k * 3000 K): Saha for hydrogen
     a_CO: float = 2.5
     th_e: float = 1.0
     th_d: float = 1.0     # CO dissociation temperature / T0
@@ -52,7 +64,10 @@ class TNEParams:
 def cooling(theta, Z, p: TNEParams):
     theta = np.asarray(theta, float)
     fmol = 1.0 / (1.0 + np.exp((theta - p.th_d) / p.w_d))
-    return p.a_H * np.exp(-p.th_H / theta) + Z * p.a_CO * np.exp(-p.th_e / theta) * fmol
+    electrons = np.asarray(Z, float) ** p.e_z + p.b_ion * np.exp(-p.th_i / theta)
+    hrec = p.a_R * np.exp(-(((theta - p.th_r) / p.w_r) ** 2))
+    return (p.a_H * np.exp(-p.th_H / theta) * electrons
+            + Z * p.a_CO * np.exp(-p.th_e / theta) * fmol + hrec)
 
 
 def n_eq(theta, Z, q, p: TNEParams):
