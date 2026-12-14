@@ -1,0 +1,7 @@
+numpy
+pandas
+pyarrow
+astropy
+pyvo
+matplotlib
+pytest
