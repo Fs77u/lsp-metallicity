@@ -4,3 +4,4 @@ data/*.parquet
 data/*_scored.csv.gz
 data/lsp_all.csv.gz
 data/*allwise.csv.gz
+__pycache__/
