@@ -1,0 +1,3 @@
+check,mh,n,slope,se,lo95,hi95,median_ratio,verdict
+D7 strict 1O per-tertile,mh_xgboost,0,0.0,0.0,0.0,0.0,,O7 stands
+D7 strict 1O per-tertile,mh_gspspec_strict,34,-1.1235022311781702,0.9739977097574546,-3.240392296216058,0.6066879234053832,10.369696383852613,O7 stands

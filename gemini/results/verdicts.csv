@@ -1,0 +1,29 @@
+kind,id,item,gemini_view,claude_verdict,basis
+literature,C1,LSP rate higher at low metallicity,NEW,partly known; conflicting DR3 [Fe/H] claim,Pawlak+2023 arXiv:2311.04314
+literature,C2,LSP amplitude higher at low metallicity,NEW,NEW,no prior found
+literature,C3,carbon stars reversed,partly known,partly known,Boyer+2015 arXiv:1507.07003; Pawlak+2023
+literature,C4,LSP IR excess metallicity independent,partly known,partly known (independence new),Wood & Nicholls 2009
+literature,C5,period ratio metallicity independent,partly known,partly known; possible tension,Soszynski+2007 arXiv:0710.2780 (LSP PL slope differs LMC vs SMC)
+literature,C6,integer ratio,partly known,claim is Kolaczek-Szymanski+2026; our refutation is new,arXiv:2610.00471
+literature,C7,structure clock + metal-limited saturation,NEW,NEW; competitors Fadeyev 2026 and Courtney-Barrer+2026,arXiv:2611.32117; arXiv:2604.06563
+literature,C8,globular clusters LSP vs [Fe/H] and mass loss,NEW,NEW,Frogel & Whitelock 1998; McDonald+2010 related
+literature,cite,Lebzelter & Wood 2011 omega Cen,cited,wrong: 2011 is NGC362/2808 (arXiv:1103.5299); omega Cen is 2016 A&A 585 A111,research search
+idea,M1,torsional Alfven,proposed,reject,same clock as M4; no tachocline
+idea,M2,equatorial Rossby wave,proposed,reject,v_rot 0.02 km/s vs needed 2-3
+idea,M3,core g-mode,proposed,reject,g 1e3x larger; hours periods; evanescent in envelope
+idea,M4,giant convection cell turnover,proposed,already published (Stothers 2010),period 680-3200 d depending on layer
+idea,M5,molecular condensation flip-flop,proposed,reject,restatement of R3/R5
+idea,M6,strange modes,proposed,reject,P_rad/P_gas ~3e-4
+idea,M7,magnetic reconnection cycle,proposed,reject,needs ~100 G over 2R*
+idea,M8,convective thermal valve,proposed,reject,period ratio 4.7 and L-dependent
+idea,M9,baroclinic vortex,proposed,reject,x10 arithmetic error; ratio would scale with rotation
+idea,M10,molecular radiative levitation,proposed,reject,kappa needed 7 vs 1e-3..1e-2; x10 arithmetic error
+critique,T1,metals insulate so radiative loss falls with Z,fatal,half right: holds only for optically thick layers,check_radiative_damping.py: exponent +0.7..+1 at tau<=1; -1 at tau>=10
+critique,T2,deep clock layers have weak Z dependence,fatal,valid; needs two-layer picture (deep clock + surface saturation),
+critique,T3,energy via kinetic energy -> astrometric wobble,fatal,reject; luminosity change need not be kinetic,dipole handled in theory/scripts/check_dipole.py
+critique,D9,P2 circular with O3,serious,already acknowledged; null model = front-runner,
+critique,D7,mode misidentification flattens period ratio,serious,to test: strict C' sequence,
+critique,D3,amplitude slope from truncation,serious,to test: A>0.10 mag truncated MLE,
+critique,D1,XP metallicity biased by TiO/Teff,serious,partly tested (dust-free; GSP-Spec strict); APOGEE pending,
+critique,D2,AGB positive slope from completeness,moderate,to test: injection-recovery,
+critique,D6,W3 confusion,moderate,to test: contamination flags,

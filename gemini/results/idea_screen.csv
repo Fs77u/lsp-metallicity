@@ -1,0 +1,36 @@
+mechanism,quantity,value,note
+fid,g [cm/s2],1.46,
+fid,P_1O [d],67.1,Q=0.04 d
+fid,P_LSP expected = 9 P_1O [d],604,
+conv,v_conv at rho=1e-09 [km/s],3.55,F=5 rho v^3
+conv,v_conv at rho=1e-08 [km/s],1.65,F=5 rho v^3
+conv,v_conv at rho=1e-07 [km/s],0.765,F=5 rho v^3
+conv,v_conv at rho=1e-06 [km/s],0.355,F=5 rho v^3
+M4,P = 2R/v_conv(bulk) [d],3.16e+03,rho=1e-7; Stothers 2010 already proposed this
+M4,P / P_1O,47.1,observed ~9
+M4,"P = 2R/v_conv(near surface, rho=1e-9) [d]",680,ratio depends on which layer sets v_conv
+M4,"t_rad kappa=0.001,rho=1e-10,lam=0.0R [d] (tau=0.01)",0.0472,thin: t_rad ~ 1/kappa (more metals = FASTER smoothing)
+M4,"t_rad kappa=0.001,rho=1e-09,lam=0.1R [d] (tau=1)",0.154,thick: t_rad grows with kappa (more metals = SLOWER smoothing)
+M4,"t_rad kappa=0.01,rho=1e-07,lam=1.0R [d] (tau=1e+04)",1.54e+06,thick: t_rad grows with kappa (more metals = SLOWER smoothing)
+M2,v_rot if J conserved in envelope [km/s],0.016,observed vsini mostly <~1-2
+M2,P_rot at v=1 km/s [yr],20.8,
+M9,c_s photosphere [km/s],6.09,Gemini used 25 km/s
+M9,Rossby v_conv(bulk)/(2 v_rot) at v_rot=0.1 km/s,3.82,geostrophy needs <<1
+M9,P = 4 pi v_rot R/c_s(phot)^2 at v_rot=0.1 km/s [d],41,P/P_puls proportional to v_rot -> ratio would scatter with rotation
+M9,Rossby v_conv(bulk)/(2 v_rot) at v_rot=1.0 km/s,0.382,geostrophy needs <<1
+M9,P = 4 pi v_rot R/c_s(phot)^2 at v_rot=1.0 km/s [d],410,P/P_puls proportional to v_rot -> ratio would scatter with rotation
+M9,Gemini formula 4 pi v_rot R/c_s^2 with its own numbers [d],48.6,Gemini wrote 480 d: extra x10 inserted
+M3,g at H shell [cm/s2],1.37e+07,Gemini used 1e4 at 0.05 R*
+M3,N ~ sqrt(g/H) with H~0.01 Rsun [1/s],0.14,g-mode periods ~hours
+M6,"P_rad/P_gas at Teff, rho=1e-10",0.017,photosphere of a 3500 K giant has P_gas ~ g/kappa
+M6,"P_rad/P_gas at Teff, rho=1e-09",0.0017,photosphere of a 3500 K giant has P_gas ~ g/kappa
+M6,P_gas(photosphere) ~ g/kappa(1e-3) [dyn/cm2],1.46e+03,
+M6,P_rad/P_gas (photosphere),0.000259,<<1: not radiation dominated
+M7,Delta E per cycle for 10% L over half of 450 d [erg],1.49e+43,
+M7,B needed to store it in 2R* shell [G],114,measured M-giant surface fields ~0.1-few G -> energy short by 1e3-1e4
+M8,tau_th (Gemini numbers) [d],1.5e+03,
+M8,sqrt(t_dyn_puls*tau_th) / P_1O,4.73,observed 9; also tau_th/P scales ~L^-1.7 -> ratio not constant
+M10,flux-mean kappa needed for Gamma=0.9 [cm2/g],7.05,gas-phase molecular kappa at 2000 K ~1e-3-1e-2
+M10,"Gemini ballistic 2v/g_eff (3.5 km/s, 0.15) [d]",54,Gemini wrote 540 d: extra x10 inserted
+M1,equipartition B at rho=1e-09 [G],39.8,v_A = v_conv by construction -> same clock as M4
+M1,equipartition B at rho=1e-07 [G],85.7,v_A = v_conv by construction -> same clock as M4
