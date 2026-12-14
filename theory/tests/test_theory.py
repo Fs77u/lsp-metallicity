@@ -102,3 +102,17 @@ def test_two_stage_cycles_at_very_low_z_and_brake_at_high_z():
     assert lab[0] == "lsp" and 5 < ratio[0] < 30
     amp = np.log(r.N_max / r.N_min)
     assert amp[2] < 0.6 * amp[0]   # metal lines shrink the cycle
+
+
+def test_mode_saturation_vs_growth_amplitude_slope():
+    from lsptheory.mode import population
+    rng = np.random.default_rng(0)
+    mh = rng.normal(-0.3, 0.35, 20000)
+    _, A_s = population(mh, 1.0, 0.6, 0.97, rng=np.random.default_rng(1), where="saturation")
+    det = A_s > 0.5
+    slope_s = np.polyfit(mh[det], np.log10(A_s[det]), 1)[0]
+    assert -0.5 < slope_s < -0.2          # metals set saturation -> smaller amplitude at high Z
+    _, A_g = population(mh, 1.0, 0.6, 3.6, rng=np.random.default_rng(1), where="growth")
+    det = A_g > 1.9
+    slope_g = np.polyfit(mh[det], np.log10(A_g[det]), 1)[0]
+    assert abs(slope_g) < 0.1             # metals in the growth rate -> amplitude slope ~ 0
