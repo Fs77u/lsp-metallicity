@@ -91,3 +91,14 @@ def test_tne_large_kicks_destroy_coherence():
     r = tsim(np.array([0.3, 0.3]), 0.4, 1.0, P, np.array([0.02, 0.4]), t_total=600, t_burn=100, seed=3)
     _, _, cv = tclassify(r, P)
     assert cv[1] > 3 * cv[0]
+
+
+def test_two_stage_cycles_at_very_low_z_and_brake_at_high_z():
+    from lsptheory.tne import classify as tclassify, simulate as tsim, two_stage
+    P = star.p_puls_in_tdyn()
+    Z = np.array([1e-3, 1e-3, 3.0])
+    r = tsim(Z, np.array([100.0, 100.0, 100.0]), 1.0, P, 0.0, p=two_stage(), t_total=500, t_burn=50)
+    lab, ratio, _ = tclassify(r, P)
+    assert lab[0] == "lsp" and 5 < ratio[0] < 30
+    amp = np.log(r.N_max / r.N_min)
+    assert amp[2] < 0.6 * amp[0]   # metal lines shrink the cycle

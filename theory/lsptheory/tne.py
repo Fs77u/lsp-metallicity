@@ -7,7 +7,7 @@ red-giant temperatures, with CO cooling providing the thermal bifurcation
   theta = T / 3000 K   temperature of the gas layer above the photosphere (fast)
   N                    column of gas held in that layer (slow, arbitrary units)
 
-  d theta/dt = [ q - (N/theta) * Lambda(theta, Z) ] / tau_th
+  d theta/dt = [ 1 - (N/theta) * Lambda(theta, Z) / q ] / tau_th
   d N/dt     = S - N / tau_d(theta)
 
 Lambda = a_H exp(-th_H/theta) [Z^e_z + b exp(-th_i/theta)]   H- cooling; its
@@ -48,6 +48,10 @@ class TNEParams:
     a_R: float = 0.0
     th_r: float = 1.8
     w_r: float = 0.2
+    # smooth metal-line cooling (Ca II, Mg II, Fe II): ∝ Z, no bump -> it fills in
+    # the hydrogen bump and removes the instability at high Z (the 'brake')
+    a_M: float = 0.0
+    th_M: float = 2.0
     b_ion: float = 7.0e6   # equals the solar-metal electron supply at ~5000 K
     th_i: float = 26.3     # 13.6 eV / (2 k * 3000 K): Saha for hydrogen
     a_CO: float = 2.5
@@ -59,6 +63,7 @@ class TNEParams:
     tau_cool: float = 0.5
     th_s: float = 1.2     # support switch temperature / T0
     w_s: float = 0.05
+    th_event: float | None = None  # collapse is counted when theta drops below this (default th_d)
 
 
 def cooling(theta, Z, p: TNEParams):
@@ -67,7 +72,8 @@ def cooling(theta, Z, p: TNEParams):
     electrons = np.asarray(Z, float) ** p.e_z + p.b_ion * np.exp(-p.th_i / theta)
     hrec = p.a_R * np.exp(-(((theta - p.th_r) / p.w_r) ** 2))
     return (p.a_H * np.exp(-p.th_H / theta) * electrons
-            + Z * p.a_CO * np.exp(-p.th_e / theta) * fmol + hrec)
+            + Z * p.a_CO * np.exp(-p.th_e / theta) * fmol + hrec
+            + Z * p.a_M * np.exp(-p.th_M / theta))
 
 
 def n_eq(theta, Z, q, p: TNEParams):
@@ -114,7 +120,8 @@ def simulate(Z, q, S, P, sigma, p: TNEParams | None = None, t_total=1500.0, t_bu
     th = np.full(n, 2.0)
     N = 0.5 * S * p.tau_hot
     t_next = rng.uniform(0, 1, n) * P
-    hot = th > p.th_d
+    th_ev = p.th_d if p.th_event is None else p.th_event
+    hot = th > th_ev
     ev = np.full((n, max_events), np.nan)
     nev = np.zeros(n, int)
     thmin = np.full(n, np.inf); thmax = np.zeros(n)
@@ -130,11 +137,11 @@ def simulate(Z, q, S, P, sigma, p: TNEParams | None = None, t_total=1500.0, t_bu
             N[i] *= np.exp(0.5 * sigma[i] * rng.standard_normal(i.size))
             t_next[i] += P[i]
         lam = cooling(th, Z, p)
-        dth = (q - N / th * lam) / p.tau_th
+        dth = (1.0 - N / th * lam / q) / p.tau_th   # thermal time measured against heating
         th = np.clip(th + dth * dt, 0.2, 5.0)
         dN = S - N / tau_drain(th, p)
         N = np.maximum(N + dN * dt, 1e-6)
-        now_hot = th > p.th_d
+        now_hot = th > th_ev
         down = hot & ~now_hot
         if t > t_burn:
             if down.any():
@@ -144,7 +151,7 @@ def simulate(Z, q, S, P, sigma, p: TNEParams | None = None, t_total=1500.0, t_bu
                 nev[i] += 1
             np.minimum(thmin, th, out=thmin); np.maximum(thmax, th, out=thmax)
             np.minimum(Nmin, N, out=Nmin); np.maximum(Nmax, N, out=Nmax)
-            ncool += ~now_hot; nrec += 1
+            ncool += th < p.th_d; nrec += 1
             np.maximum(vmax, np.abs(dN) / N, out=vmax)
         hot = now_hot
     t_cool = [ev[i, :nev[i]] for i in range(n)]
@@ -170,3 +177,18 @@ def classify(res: TNEResult, P, min_cycles=5, min_ratio=3.0, max_cv=0.3):
         cv[i] = iv.std() / iv.mean()
         lab[i] = "lsp" if (ratio[i] >= min_ratio and cv[i] <= max_cv) else "erratic"
     return lab, ratio, cv
+
+
+def two_stage(**kw) -> TNEParams:
+    """Two-stage version (2026-12-14, after the globular-cluster test).
+
+    Trigger: hydrogen-recombination cooling bump near 5400-6000 K (Z-free), so
+    the cycle exists at any metallicity.  Brake: smooth metal-line cooling
+    (Ca II, Mg II, Fe II; ∝ Z) fills in the bump, narrowing the bistable range,
+    so cycles get smaller, shorter and easier to scramble at high Z.  Warm gas
+    below ~5700 K loses support and drains; hot ionised gas is held up long.
+    """
+    base = dict(a_R=4.0, a_CO=100.0, a_M=10.0, th_s=1.9, w_s=0.05, th_event=1.9,
+                tau_hot=200.0, tau_cool=2.0)
+    base.update(kw)
+    return TNEParams(**base)
