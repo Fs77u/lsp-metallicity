@@ -37,3 +37,4 @@ Gaia アーカイブ（gea.esac.esa.int）への接続が必要。クラウド�
 - [docs/observed_facts.md](docs/observed_facts.md) 観測事実一覧
 - [docs/hypothesis_status.md](docs/hypothesis_status.md) 仮説状態表
 - [docs/stage1_report.md](docs/stage1_report.md) 第1段レポート
+- [docs/stage2_metal_report.md](docs/stage2_metal_report.md) 第2段 金属量効果の検証

@@ -11,9 +11,8 @@ removed). Distance moduli: LMC 18.477 (Pietrzynski+2019), SMC 18.977
 0.04; A_RP/E(B-V) ~1.9). Selection is matched by
   * comparing in M_RP bands, cut at M_RP < -2.5 so the SMC stars stay
     brighter than RP ~ 16.6, where the DR4 LPV detection is still high;
-  * a logistic model with cloud, M_RP, G and log n_obs, so remaining
-    differences in depth and cadence (both Clouds sit near the south ecliptic
-    pole but are scanned differently) are absorbed;
+  * a logistic model with cloud, M_RP, log n_obs and C-rich flag (no G term:
+    at fixed M_RP it is collinear with the cloud flag);
   * repeating with the brightest stars only (G < 16) and a big-amplitude cut.
 Writes results/stage2_metal/mc_compare.csv, mc_logit.csv, fig_mc_compare.png
 """
@@ -33,7 +32,9 @@ CLOUDS = {
     "LMC": dict(ra=80.89, dec=-69.76, r=8.0, pmra=1.85, pmdec=0.30, dm=18.477, arp=0.13),
     "SMC": dict(ra=13.19, dec=-72.83, r=4.0, pmra=0.73, pmdec=-1.23, dm=18.977, arp=0.08),
 }
-BANDS = [-6.5, -4.5, -3.8, -3.3, -2.9, -2.5]
+# The DR4 LPV sample in the Clouds is dominated by stars above the RGB tip
+# (LMC median M_RP = -4.2); below M_RP ~ -3.3 the counts collapse.
+BANDS = [-6.5, -5.0, -4.5, -4.1, -3.8, -3.3, -2.5]
 
 
 def angsep(ra1, dec1, ra2, dec2):
@@ -62,6 +63,7 @@ def load():
     df["G"] = df["phot_g_mean_mag"]
     df["n_obs"] = df["phot_g_n_obs"]
     df["smc"] = (df["cloud"] == "SMC").astype(float)
+    df["is_c"] = (df["chemical_type"].astype(str).str.strip() == "C").astype(float)
     return df[~df["ell"]]
 
 
@@ -85,13 +87,24 @@ def main():
 
     lrows = []
     for name, sel in [("all", np.ones(len(df), bool)), ("G<16", (df["G"] < 16).to_numpy()),
-                      ("big_amp", (df["a_dom"] > df["a_dom"].median()).to_numpy())]:
-        for bname, lo, hi in [("-3.8..-2.5 (upper RGB/early AGB)", -3.8, -2.5),
-                              ("<-3.8 (AGB)", -9, -3.8), ("all < -2.5", -9, -2.5)]:
+                      ("big_amp", (df["a_dom"] > df["a_dom"].median()).to_numpy()),
+                      ("O-rich only", (df["is_c"] == 0).to_numpy()),
+                      ("O-rich & G<16", ((df["is_c"] == 0) & (df["G"] < 16)).to_numpy())]:
+        for bname, lo, hi in [("-3.8..-2.5 (just below RGB tip)", -3.8, -2.5),
+                              ("-4.5..-3.8 (lower AGB)", -4.5, -3.8),
+                              ("-6.5..-4.5 (upper AGB)", -6.5, -4.5), ("all < -2.5", -9, -2.5)]:
             d = df[sel & (df["M_RP"] >= lo).to_numpy() & (df["M_RP"] < hi).to_numpy() & (df["n_obs"] > 0).to_numpy()]
-            X = np.column_stack([np.ones(len(d)), d["smc"], d["M_RP"] + 3, d["G"] - 16,
-                                 np.log10(d["n_obs"]) - 2.8])
+            # NB: no apparent-magnitude term. At fixed M_RP, G differs between
+            # the Clouds by the distance-modulus offset, so G and the cloud
+            # flag are collinear; depth is handled by the G<16 cut instead.
+            # C-rich stars (more common in the SMC) get their own term.
+            X = np.column_stack([np.ones(len(d)), d["smc"], d["M_RP"] + 3,
+                                 np.log10(d["n_obs"]) - 2.8, d["is_c"]])
+            if d["is_c"].std() == 0:      # O-rich-only subsets
+                X = X[:, :-1]
             for flag in ["lsp_dom", "lsp_any"]:
+                if d["smc"].sum() < 30 or (d["smc"] == 0).sum() < 30:
+                    continue   # e.g. G<16 leaves no SMC star below the RGB tip
                 b, se = logistic_irls(X, d[flag].astype(float))
                 lrows.append(dict(cut=name, band=bname, flag=flag, n_lmc=int((d["smc"] == 0).sum()),
                                   n_smc=int(d["smc"].sum()), beta_smc=b[1], se=se[1], z=b[1] / se[1],
