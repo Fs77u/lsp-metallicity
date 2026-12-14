@@ -99,7 +99,10 @@ def _run_one(task):
 
 
 def best(df):
-    ok = df[(df.frac_outer > 0.5) & df.omega_r.notna()]
+    # OCM: confined to the outer layers, below the radial fundamental (omega_F ~ 1.8),
+    # and violently/clearly growing (eta > 0.05); excludes unstable p modes and the
+    # slow (eta ~ 0.01) thermal family
+    ok = df[(df.frac_outer > 0.5) & df.omega_r.between(0.1, 1.3) & (df.eta > 0.05)]
     b = ok.sort_values("eta", ascending=False).groupby(["variant", "conv", "logL"]).head(1)
     b = b.assign(ratio_1O=b.omega_1O / b.omega_r, observable=b.omega_r <= b.eta)
     return b.sort_values(["variant", "conv", "logL"])

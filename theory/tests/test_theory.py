@@ -116,3 +116,32 @@ def test_mode_saturation_vs_growth_amplitude_slope():
     det = A_g > 1.9
     slope_g = np.polyfit(mh[det], np.log10(A_g[det]), 1)[0]
     assert abs(slope_g) < 0.1             # metals in the growth rate -> amplitude slope ~ 0
+
+
+def test_mlt_radiative_and_convective_limits():
+    from lsptheory.envelope import mlt
+    nab, nme = mlt(0.2, 0.4, 1.0)          # radiative
+    assert np.isclose(nab, 0.2) and nme == 0
+    nab, nme = mlt(10.0, 0.4, 1e-6)        # efficient convection -> nearly adiabatic
+    assert 0.4 < nab < 0.41
+    nab, nme = mlt(10.0, 0.4, 1e3)         # inefficient -> nearly radiative
+    assert nab > 9.0
+
+
+def test_chebyshev_derivative():
+    from lsptheory.oscill import cheb
+    D, x = cheb(24)
+    assert np.allclose(D @ np.sin(x), np.cos(x), atol=1e-8)
+
+
+def test_saio_example_reproduced():
+    """Saio+2015 Fig. 2 example: Pi=414 d (needs MESA tables; skipped otherwise)."""
+    import pytest
+    from lsptheory import microphys
+    if not (microphys.CACHE / "kap.npz").exists():
+        pytest.skip("MESA tables not fetched")
+    from lsptheory import envelope as en, oscill as osc
+    p = en.EnvParams(M=1.98, L=10 ** 3.509, alpha=1.2, Z=0.008)
+    env = en.model_at(p, 10 ** 3.483)
+    m = osc.find_ocm(env, conv="saio")[0]
+    assert abs(m["period_days"] - 414) < 25 and 0.5 < m["eta"] < 0.9
