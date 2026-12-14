@@ -11,7 +11,8 @@ Procedure (detect):
   2. amplitude S/N of each frequency = semi-amplitude / mean residual amplitude spectrum within
      +-df_noise of the frequency (local noise, so red noise at low frequency is accounted for);
   3. LSP = a frequency with S/N >= snr_min whose period lies in the sequence-D band supplied by
-     the caller (galaxy-specific ridge in log P vs M_I, +-half-width in dex).
+     the caller (galaxy-specific ridge in log P vs M_I, +-half-width in dex), excluding the
+     1-yr / half-yr windows in EXCLUDE.
 Returns the D-band frequency with the largest amplitude (if any), its amplitude and S/N.
 """
 from __future__ import annotations
@@ -20,6 +21,9 @@ import numpy as np
 from astropy.timeseries import LombScargle
 
 FMIN, FMAX = 1 / 3000.0, 1 / 8.0
+# periods excluded from the D band: 1-yr and 1/2-yr systematics of ground-based photometry
+# (spike at 350-375 d in a first SMC run, see docs/stage3_mc_report.md)
+EXCLUDE = [(340.0, 395.0), (176.0, 190.0)]
 
 
 def _design(t, freqs, t0):
@@ -82,6 +86,8 @@ def detect(t, m, e, dband, K=5, snr_min=4.0):
     snr = amps / noise
     P = 1 / freqs
     inD = (P >= dband[0]) & (P <= dband[1])
+    for a, b in EXCLUDE:
+        inD &= ~((P >= a) & (P <= b))
     # main (pulsation) signal = largest-amplitude frequency shorter than the D band
     sh = P < dband[0]
     j = np.argmax(np.where(sh, amps, -1)) if sh.any() else None

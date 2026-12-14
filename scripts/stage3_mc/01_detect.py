@@ -35,11 +35,15 @@ def main():
     ap.add_argument("galaxy")
     ap.add_argument("--degrade", action="store_true")
     ap.add_argument("--nproc", type=int, default=4)
+    ap.add_argument("--frac", type=float, default=1.0, help="random subsample (used for --degrade)")
     a = ap.parse_args()
     g = a.galaxy
     df = catalogue(g)
     c, s = d_ridge(df)
-    S = df[df.MI < -2.5].reset_index(drop=True)
+    S = df[df.MI < -2.5]
+    if a.frac < 1:
+        S = S.sample(frac=a.frac, random_state=7)
+    S = S.reset_index(drop=True)
     lo, hi = dband(c, s, S.MI.to_numpy())
     tag = f"{g}{'_degr' if a.degrade else ''}"
     cache = OUT / "cache" / tag
@@ -55,7 +59,6 @@ def main():
             print(tag, k, flush=True)
     R = pd.concat([pd.read_csv(f) for f in sorted(cache.glob("*.csv"))])
     R = S[["id", "galaxy", "I", "V", "MI", "type", "sp", "lsp_flag", "ell_flag", "field", "dbno", "P1", "A1"]].merge(R, on="id")
-    R["d_lo"], R["d_hi"] = lo[S.id.isin(R.id)], hi[S.id.isin(R.id)]
     R.to_csv(OUT / f"detect_{tag}.csv.gz", index=False)
     print(tag, "done", len(R), "detected", R.det.mean())
 
