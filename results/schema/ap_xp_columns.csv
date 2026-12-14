@@ -1,0 +1,133 @@
+column_name,datatype,arraysize,unit,description
+aj_gspphot,float,,mag,Extinction in 2MASS J band from GSP-Phot Aeneas best library using BP/RP spectra
+libname_gspphot,char,*,,Name of library that achieves the highest mean log-posterior in MCMC samples and was used to derive GSP-Phot parameters in this table
+flags_espels_halpha,char,*,,Quality flag of the Halpha pseudo-equivalent width from ESP-ELS
+flags_flame,char,*,,Flags indicating quality and processing information from FLAME
+flags_espels_spectraltype,char,*,,Quality flag of the spectraltype classification made by ESP-ELS
+spectraltype_espels,char,*,,Spectral type tag from ESP-ELS
+flags_espucd,char,*,,Quality flags of the ESP-UCD parameter estimates
+spectraltype_espels_processmode,char,*,,Processing mode adopted to derive the spectral type tag
+azero_gspphot_upper,float,,mag,Upper confidence level (84%) of extinction parameter from GSP-Phot Aeneas best library using BP/RP spectra
+solution_id,long,,,Solution Identifier
+logg_flame_model,float,,log(cm.s**-2),Model surface gravity from FLAME
+bc_flame_upper,float,,mag,Upper confidence level (84%) of the FLAME bolometric correction
+mass_gspphot,float,,solMass,Mass from GSP-Phot Aeneas best library using BP/RP spectra
+mh_flame_model_lower,float,,'dex',Lower confidence level (16%) of the model metallicity from FLAME
+aw1_gspphot,float,,mag,Extinction in WISE W1 band from GSP-Phot Aeneas best library using BP/RP spectra
+teff_espucd_uncertainty,float,,K,Uncertainty of the effective temperature estimate produced by ESP-UCD
+teff_flame_model_lower,float,,K,Lower confidence level (16%) of the model effective temperature from FLAME
+lum_flame_model_lower,float,,solLum,Lower confidence level (16%) of the model luminosity from FLAME
+gravredshift_flame_lower,float,,km.s**-1,Lower confidence level (16%) of the FLAME parameter gravredshift
+evolstage_flame,float,,,"Evolutionary stage of the star from FLAME using stellar models, see FLAME mass for details"
+logg_flame_model_lower,float,,log(cm.s**-2),Lower confidence level (16%) of the model surface gravity from FLAME
+radius_flame_lower,float,,solRad,Lower confidence level (16%) of FLAME radius
+azero_gspphot_lower,float,,mag,Lower confidence level (16%) of extinction parameter from GSP-Phot Aeneas best library using BP/RP spectra
+aks_gspphot_lower,float,,mag,Lower confidence level (16%) of extinction in 2MASS Ks band from GSP-Phot Aeneas best library using BP/RP spectra
+radius_flame,float,,solRad,Radius of the star from FLAME using effective temperature from GSP-Phot and luminosity from FLAME
+ew_espels_halpha,float,,nm,Halpha pseudo-equivalent width from ESP-ELS
+radius_gspphot_upper,float,,solRad,Upper confidence level (84%) of radius from GSP-Phot Aeneas best library using BP/RP spectra
+mh_flame_model_upper,float,,'dex',Upper confidence level (84%) of the model metallicity from FLAME
+aks_gspphot,float,,mag,Extinction in 2MASS Ks band from GSP-Phot Aeneas best library using BP/RP spectra
+evolstage_flame_upper,float,,,Upper confidence level (84%) of the FLAME evolutionary stage
+aj_gspphot_upper,float,,mag,Upper confidence level (84%) of extinction in 2MASS J band from GSP-Phot Aeneas best library using BP/RP spectra
+feh_gspphot_upper,float,,'dex',Upper confidence level (84%) of iron abundance from GSP-Phot Aeneas best library using BP/RP spectra
+teff_flame_model_upper,float,,K,Upper confidence level (84%) of the model effective temperature from FLAME
+ew_espels_halpha_uncertainty,float,,nm,Uncertainty of the Halpha pseudo-equivalent width from ESP-ELS
+ebminv_gspphot_lower,float,,mag,Lower confidence level (16%) of reddening in B minus V colour from GSP-Phot Aeneas best library using BP/RP spectra
+ah_gspphot,float,,mag,Extinction in 2MASS H band from GSP-Phot Aeneas best library using BP/RP spectra
+ag_gspphot_upper,float,,mag,Upper confidence level (84%) of extinction in G band from GSP-Phot Aeneas best library using BP/RP spectra
+bc_flame_lower,float,,mag,Lower confidence level (16%) of the FLAME bolometric correction
+distance_gspphot_lower,float,,pc,Lower confidence level (16%) of distance from GSP-Phot Aeneas best library using BP/RP spectra
+mcmcaccept_gspphot,float,,,MCMC acceptance rate of GSP-Phot Aeneas MCMC best library
+logg_gspphot_lower,float,,log(cm.s**-2),Lower confidence level (16%) of surface gravity from GSP-Phot Aeneas best library using BP/RP spectra
+lum_flame_lower,float,,solLum,Lower confidence level (16%) of FLAME luminosity
+ew_espels_halpha_probability,float,,,Probability that H-alpha is in emission
+teff_gspphot,float,,K,Effective temperature from GSP-Phot Aeneas best library using BP/RP spectra
+mh_gspphot,float,,'dex',Global metallicity from GSP-Phot Aeneas best library using BP/RP spectra
+radius_gspphot,float,,solRad,Radius from GSP-Phot Aeneas best library using BP/RP spectra
+loglikelihood_gspphot,float,,,mean likelihood of MCMC of GSP-Phot Aeneas MCMC best library
+logg_gspphot_upper,float,,log(cm.s**-2),Upper confidence level (84%) of surface gravity from GSP-Phot Aeneas best library using BP/RP spectra
+mass_gspphot_lower,float,,solMass,Lower confidence level (16%) of mass from GSP-Phot Aeneas best library using BP/RP spectra
+mass_gspphot_upper,float,,solMass,Upper confidence level (84%) of mass from GSP-Phot Aeneas best library using BP/RP spectra
+mh_flame_model,float,,'dex',"Model metallicity from FLAME using stellar models, see FLAME mass for details"
+lum_flame_model_upper,float,,solLum,Upper confidence level (84%) of the model luminosity from FLAME
+arp_gspphot_upper,float,,mag,Upper confidence level (84%) of extinction in RP band from GSP-Phot Aeneas best library using BP/RP spectra
+ah_gspphot_lower,float,,mag,Lower confidence level (16%) of extinction in 2MASS H band from GSP-Phot Aeneas best library using BP/RP spectra
+ebpminrp_gspphot,float,,mag,Reddening in BP minus RP colour from GSP-Phot Aeneas best library using BP/RP spectra
+lum_flame_model,float,,solLum,Model luminosity from FLAME
+mass_flame,float,,solMass,"Mass of the star from FLAME using stellar models, the FLAME luminosity and GSP-Phot parameters"
+arp_gspphot,float,,mag,Extinction in RP band from GSP-Phot Aeneas best library using BP/RP spectra
+logg_gspphot,float,,log(cm.s**-2),Surface gravity from GSP-Phot Aeneas best library using BP/RP spectra
+ah_gspphot_upper,float,,mag,Upper confidence level (84%) of extinction in 2MASS H band from GSP-Phot Aeneas best library using BP/RP spectra
+aw2_gspphot_upper,float,,mag,Upper confidence level (84%) of extinction in WISE W2 band from GSP-Phot Aeneas best library using BP/RP spectra
+ebminv_gspphot,float,,mag,Reddening in B minus V colour from GSP-Phot Aeneas best library using BP/RP spectra
+aks_gspphot_upper,float,,mag,Upper confidence level (84%) of extinction in 2MASS Ks band from GSP-Phot Aeneas best library using BP/RP spectra
+ew_espels_halpha_model,float,,nm,Halpha pseudo-equivalent width from ESP-ELS measured on the synthetic spectrum
+teff_gspphot_lower,float,,K,Lower confidence level (16%) of effective temperature from GSP-Phot Aeneas best library using BP/RP spectra
+av_gspphot,float,,mag,Extinction in Johnson V band from GSP-Phot Aeneas best library using BP/RP spectra
+youthindex_espucd,float,,,Youth index for ultracool dwarfs
+aw1_gspphot_lower,float,,mag,Lower confidence level (16%) of extinction in WISE W1 band from GSP-Phot Aeneas best library using BP/RP spectra
+mh_gspphot_upper,float,,'dex',Upper confidence level (84%) of global metallicity from GSP-Phot Aeneas best library using BP/RP spectra
+aj_gspphot_lower,float,,mag,Lower confidence level (16%) of extinction in 2MASS J band from GSP-Phot Aeneas best library using BP/RP spectra
+teff_espucd,float,,K,Effective temperature estimate from ESP-UCD based on the RP spectrum
+feh_gspphot_lower,float,,'dex',Lower confidence level (16%) of iron abundance from GSP-Phot Aeneas best library using BP/RP spectra
+gravredshift_flame_upper,float,,km.s**-1,Upper confidence level (84%) of the FLAME parameter gravredshift
+logpost_spread_gspphot,float,,,maximum minus minimum of log-posterior throughout MCMC chain for best library
+evolstage_flame_lower,float,,,Lower confidence level (16%) of the FLAME evolutionary stage
+logposterior_gspphot,float,,,mean log-posterior of MCMC of GSP-Phot Aeneas MCMC best library
+arp_gspphot_lower,float,,mag,Lower confidence level (16%) of extinction in RP band from GSP-Phot Aeneas best library using BP/RP spectra
+ag_gspphot_lower,float,,mag,Lower confidence level (16%) of extinction in G band from GSP-Phot Aeneas best library using BP/RP spectra
+source_id,long,,,Unique source identifier
+aw2_gspphot,float,,mag,Extinction in WISE W2 band from GSP-Phot Aeneas best library using BP/RP spectra
+mass_flame_upper,float,,solMass,Upper confidence level (84%) of FLAME mass
+bc_flame,float,,mag,Bolometric correction applied to derive the FLAME luminosity using GSP-Phot parameters
+abp_gspphot,float,,mag,Extinction in BP band from GSP-Phot Aeneas best library using BP/RP spectra
+abp_gspphot_lower,float,,mag,Lower confidence level (16%) of extinction in BP band band from GSP-Phot Aeneas best library using BP/RP spectra
+abp_gspphot_upper,float,,mag,Upper confidence level (84%) of extinction in BP band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_g_gspphot,float,,mag,Absolute magnitude in G band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_g_gspphot_lower,float,,mag,Lower confidence level (16%) of absolute magnitude in G band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_g_gspphot_upper,float,,mag,Upper confidence level (84%) of absolute magnitude G band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_h_gspphot,float,,mag,Absolute magnitude in 2MASS H band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_h_gspphot_lower,float,,mag,Lower confidence level (16%) of absolute magnitude in 2MASS H band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_h_gspphot_upper,float,,mag,Upper confidence level (84%) of absolute magnitude in 2MASS H band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_j_gspphot,float,,mag,Absolute magnitude in 2MASS J band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_j_gspphot_lower,float,,mag,Lower confidence level (16%) of absolute magnitude in 2MASS J band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_j_gspphot_upper,float,,mag,Upper confidence level (84%) of absolute magnitude in 2MASS J band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_ks_gspphot,float,,mag,Absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_ks_gspphot_lower,float,,mag,Lower confidence level (16%) of absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_ks_gspphot_upper,float,,mag,Upper confidence level (84%) of absolute magnitude in 2MASS Ks band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_w1_gspphot,float,,mag,Absolute magnitude in WISE W1 band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_w1_gspphot_lower,float,,mag,Lower confidence level (16%) of absolute magnitude in WISE W1 band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_w1_gspphot_upper,float,,mag,Upper confidence level (84%) of absolute magnitude in WISE W1 band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_w2_gspphot,float,,mag,Absolute magnitude in WISE W2 band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_w2_gspphot_lower,float,,mag,Lower confidence level (16%) of absolute magnitude in WISE W2 band from GSP-Phot Aeneas best library using BP/RP spectra
+absmag_w2_gspphot_upper,float,,mag,Upper confidence level (84%) of absolute magnitude in WISE W2 band from GSP-Phot Aeneas best library using BP/RP spectra
+age_flame,float,,Gyr,"Age of the star from FLAME using stellar models, see FLAME mass for details"
+age_flame_lower,float,,Gyr,Lower confidence level (16%) of FLAME age
+age_flame_upper,float,,Gyr,Upper confidence level (84%) of FLAME age
+age_gspphot,float,,Gyr,Age from GSP-Phot Aeneas best library using BP/RP spectra
+age_gspphot_lower,float,,Gyr,Lower confidence level (16%) of age from GSP-Phot Aeneas best library using BP/RP spectra
+age_gspphot_upper,float,,Gyr,Upper confidence level (84%) of age from GSP-Phot Aeneas best library using BP/RP spectra
+ag_gspphot,float,,mag,Extinction in G band from GSP-Phot Aeneas best library using BP/RP spectra
+av_gspphot_lower,float,,mag,Lower confidence level (16%) of extinction in Johnson V band from GSP-Phot Aeneas best library using BP/RP spectra
+av_gspphot_upper,float,,mag,Upper confidence level (84%) of extinction in Johnson V band from GSP-Phot Aeneas best library using BP/RP spectra
+aw1_gspphot_upper,float,,mag,Upper confidence level (84%) of extinction in WISE W1 band from GSP-Phot Aeneas best library using BP/RP spectra
+aw2_gspphot_lower,float,,mag,Lower confidence level (16%) of extinction in WISE W2 band from GSP-Phot Aeneas best library using BP/RP spectra
+azero_gspphot,float,,mag,Extinction parameter from GSP-Phot Aeneas best library using BP/RP spectra
+distance_gspphot,float,,pc,Distance from GSP-Phot Aeneas best library using BP/RP spectra
+distance_gspphot_upper,float,,pc,Upper confidence level (84%) of distance from GSP-Phot Aeneas best library using BP/RP spectra
+ebminv_gspphot_upper,float,,mag,Upper confidence level (84%) of reddening in B minus V colour from GSP-Phot Aeneas best library using BP/RP spectra
+ebpminrp_gspphot_lower,float,,mag,Lower confidence level (16%) of reddening in BP minus RP colour from GSP-Phot Aeneas best library using BP/RP spectra
+ebpminrp_gspphot_upper,float,,mag,Upper confidence level (84%) of reddening in BP minus RP colour from GSP-Phot Aeneas best library using BP/RP spectra
+gravredshift_flame,float,,km.s**-1,Radial velocity correction due to the gravitational redshift from FLAME using GSP-Phot logg and FLAME radius
+logg_flame_model_upper,float,,log(cm.s**-2),Upper confidence level (84%) of the model surface gravity from FLAME
+logposterior_flame,float,,,Median log-posterior of the MCMC samples from FLAME inference on model parameters
+lum_flame,float,,solLum,"Luminosity of the star from FLAME using G band magnitude, extinction, parallax or distance, and a bolometric correction"
+lum_flame_upper,float,,solLum,Upper confidence level (84%) of FLAME luminosity
+mass_flame_lower,float,,solMass,Lower confidence level (16%) of FLAME mass
+radius_flame_upper,float,,solRad,Upper confidence level (84%) of FLAME radius
+radius_gspphot_lower,float,,solRad,Lower confidence level (16%) of radius from GSP-Phot Aeneas best library using BP/RP spectra
+teff_flame_model,float,,K,Model effective temperature from FLAME
+teff_gspphot_upper,float,,K,Upper confidence level (84%) of effective temperature from GSP-Phot Aeneas best library using BP/RP spectra
+feh_gspphot,float,,'dex',Iron abundance from GSP-Phot Aeneas best library using BP/RP spectra
+mh_gspphot_lower,float,,'dex',Lower confidence level (16%) of global metallicity from GSP-Phot Aeneas best library using BP/RP spectra

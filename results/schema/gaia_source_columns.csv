@@ -1,0 +1,124 @@
+column_name,datatype,arraysize,unit,description
+ra,double,,deg,Right ascension
+ag,float,,mag,Extinction in G band
+bp_rp,float,,mag,BP - RP colour
+classprob_dsc_combmod_galaxy,float,,,Probability from DSC-Combmod of being a galaxy
+classprob_dsc_combmod_quasar,float,,,Probability from DSC-Combmod of being a quasar
+classprob_dsc_combmod_star,float,,,Probability from DSC-Combmod of being a single star
+dec,double,,deg,Declination
+distance_gspphot,float,,pc,Distance from GSP-Phot Aeneas best library using BP/RP spectra
+ebpminrp,float,,mag,Reddening in BP minus RP colour
+logg,float,,log(cm.s**-2),Stellar surface gravity
+mh,float,,'dex',Stellar metallicity
+parallax,double,,mas,Parallax
+parallax_error,float,,mas,Standard error of parallax
+phot_g_mean_mag,float,,mag,G-band mean magnitude
+radial_velocity,float,,km.s**-1,Radial velocity
+radial_velocity_error,float,,km.s**-1,Radial velocity error
+ruwe,float,,,Renormalised unit weight error
+source_id,long,,,Unique source identifier (unique within a particular Data Release)
+teff,float,,K,Stellar effective temperature
+tentative_parallax_bias,double,,mas,Parallax bias correction
+unreliable_astrometry,boolean,,,Unreliable AGIS astrometry
+unreliable_g_photometry,boolean,,,Unreliable G-band mean flux
+healpix_id,char,*,,Level 12 HEALPix identification string
+vbroad_origin,char,*,,Flag indicating which module provided the vbroad for this source
+radial_velocity_origin,char,*,,Flag indicating which module provided the radial velocity
+phot_variable_best_class,char,*,,Photometric best variability class
+designation,char,*,,Unique source designation (unique across all Data Releases)
+g_photometry_origin,char,*,,Flag indicating which module provided the G photometry
+astrometry_origin,char,*,,Flag indicating which module provided the astrometry for this source
+ap_origin,char,*,,"Origin of effective temperature, surface gravity, and metallicity"
+colour_origin,char,*,,Flag indicating which module provided the XP photometry
+extinction_origin,char,*,,Origin of extinction in G band and reddening
+phot_variable_flag,char,*,,Photometric variability flag
+ref_epoch,double,,yr,Reference epoch
+ecl_lat,double,,deg,Ecliptic latitude
+pmra_error,float,,mas.yr**-1,Standard error of proper motion in right ascension direction
+l,double,,deg,Galactic longitude
+dec_error,float,,mas,Standard error of declination
+grvs_mag_error,float,,mag,Grvs magnitude uncertainty
+vbroad_error,float,,km.s**-1,Uncertainty on the spectral line broadening
+b,double,,deg,Galactic latitude
+ecl_lon,double,,deg,Ecliptic longitude
+grvs_mag,float,,mag,Integrated Grvs magnitude
+pmdec,double,,mas.yr**-1,Proper motion in declination direction
+pmdec_error,float,,mas.yr**-1,Standard error of proper motion in declination direction
+pmra,double,,mas.yr**-1,Proper motion in right ascension direction
+ra_error,float,,mas,Standard error of right ascension
+rv_used_in_astrometry,float,,km.s**-1,Assumed radial velocity used in the astrometric solution
+vbroad,float,,km.s**-1,Spectral line broadening parameter
+astrometric_chi2_al,float,,,AL chi-square value
+astrometric_excess_noise,float,,mas,Rescaled Excess noise of the source
+phot_g_mean_flux_error,float,,'electron'.s**-1,Error on G-band mean flux
+astrometric_matched_transits,short,,,Matched FOV transits used in the AGIS solution
+rvs_spec_sig_to_noise,float,,,Signal to noise ratio in the mean RVS spectrum
+dec_pmra_corr,float,,,Correlation between declination and proper motion in right ascension
+nu_eff_used_in_astrometry,float,,um**-1,Effective wavenumber of the source used in the astrometric solution
+vbroad_nb_transits,short,,,Number of transits used to compute vbroad
+phot_bp_n_obs,short,,,Number of observations contributing to BP photometry
+phot_rp_mean_mag,float,,mag,Integrated RP mean magnitude
+rv_single_outlier_probability,float,,,Probability for radial velocity to be an outlier
+dec_parallax_corr,float,,,Correlation between declination and parallax
+healpix29,long,,,Level 29 HEALPix index for HATS
+winning_source_id_astro,long,,,Identifier of the source that provided the astrometry
+pmra_pseudocolour_corr,float,,,Correlation between proper motion in right asension and pseudocolour
+phot_rp_mean_flux,double,,'electron'.s**-1,Integrated RP mean flux
+astrometric_primary_flag,boolean,,,Primary or secondary
+solution_id,long,,,Solution Identifier
+rv_expected_sig_to_noise,float,,,Expected signal to noise in the spectrum used for radial velocity
+phot_bp_mean_flux_over_error,float,,,Integrated BP mean flux divided by its error
+parallax_pmra_corr,float,,,Correlation between parallax and proper motion in right ascension
+grvs_mag_nb_transits,short,,,Number of transits used to compute Grvs
+external_apparent_grvs,float,,mag,Apparent Grvs obtained from non-RVS data
+random_index,long,,,Random index for use when selecting subsets
+phot_g_mean_flux,double,,'electron'.s**-1,G-band mean flux
+astrometric_n_obs_al,short,,,Total number of observations in the along-scan (AL) direction
+ra_pmra_corr,float,,,Correlation between RA and proper motion in RA
+pseudocolour_error,float,,um**-1,Standard error of the pseudocolour of the source
+pmdec_pseudocolour_corr,float,,,Correlation between proper motion in declination and pseudocolour
+fraction_double_lined,float,,,Ratio of occurrences of multiple components in radial velocity
+astrometric_n_obs_ac,short,,,Total number of observations in the across-scan (AC) direction
+phot_g_mean_flux_over_error,float,,,G-band mean flux divided by its error
+parallax_pmdec_corr,float,,,Correlation between parallax and proper motion in declination
+pm,float,,mas.yr**-1,Total proper motion
+phot_bp_mean_mag,float,,mag,Integrated BP mean magnitude
+ra_parallax_corr,float,,,Correlation between right ascension and parallax
+phot_rp_mean_flux_over_error,float,,,Integrated RP mean flux divided by its error
+dec_pmdec_corr,float,,,Correlation between declination and proper motion in declination
+phot_g_n_obs,short,,,Number of observations contributing to G photometry
+ipd_gof_harmonic_phase,float,,deg,Phase of the IPD GoF versus position angle of scan
+rv_nb_transits,short,,,Number of transits used to compute the radial velocity
+phot_variable_score,float,,,Photometric variability score between 0 and 1
+astrometric_gof_al,float,,,Goodness of fit statistic of model wrt along-scan observations
+astrometric_n_good_obs_al,short,,,Number of good observations in the along-scan (AL) direction
+astrometric_params,short,,,Bitwise code describing which astrometric parameters are provided
+astrometric_sigma5d_max,float,,mas,The longest semi-major axis of the 5-d error ellipsoid
+blended,short,,,Source update flag indicating use of blended transits
+dec_pseudocolour_corr,float,,,Correlation between declination and pseudocolour
+external_apparent_grvs_origin,short,,,Origin of external apparent Grvs
+fraction_emission_lines,float,,,ratio of occurrences of emission lines
+grvs_mag_invalid_reason,short,,,The reason why Grvs magnitude is set as invalid
+has_systemic_rv,boolean,,,Indicates whether the source has a systemic radial velocity
+ipd_frac_high_gof,short,,,Percent of successful-IPD windows with only one peak but high GoF
+ipd_frac_multi_peak,short,,,Percent of successful-IPD windows with more than one peak
+ipd_frac_odd_win,short,,,Percent of transits with truncated windows or multiple gate
+ipd_gof_harmonic_amplitude,float,,,Amplitude of the IPD GoF versus position angle of scan
+parallax_over_error,float,,,Parallax divided by its standard error
+parallax_pseudocolour_corr,float,,,Correlation between parallax and pseudocolour
+phot_bp_mean_flux,double,,'electron'.s**-1,Integrated BP mean flux
+phot_bp_mean_flux_error,float,,'electron'.s**-1,Error on the integrated BP mean flux
+phot_proc_flag,short,,,Source-level processing information for photometry
+phot_rp_mean_flux_error,float,,'electron'.s**-1,Error on the integrated RP mean flux
+phot_rp_n_obs,short,,,Number of observations contributing to RP photometry
+pmra_pmdec_corr,float,,,Correlation between proper motion in RA and proper motion in Dec
+pseudocolour,float,,um**-1,Astrometrically estimated pseudocolour of the source
+ra_dec_corr,float,,,Correlation between right ascension and declination
+ra_pmdec_corr,float,,,Correlation between right ascension and proper motion in declination
+ra_pseudocolour_corr,float,,,Correlation between right ascension and pseudocolour
+rv_assumed_sb2,boolean,,,the star is assumed to be an SB2
+rv_invalid_reason,long,,,The reason why the radial velocity is set as invalid
+rv_renormalised_gof,float,,,Radial velocity renormalised goodness of fit
+vbroad_invalid_reason,short,,,The reason why vbroad is set as invalid
+visibility_periods_used,short,,,Number of visibility periods used in Astrometric solution
+winning_source_id_phot,long,,,Identifier of the source that provided the G-band photometry

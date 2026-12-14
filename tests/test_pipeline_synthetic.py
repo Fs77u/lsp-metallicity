@@ -30,9 +30,9 @@ def synth(n=20000, slope=1.0, seed=1):
         amps.append(a)
     plx = rng.uniform(0.4, 2.0, n)
     return pd.DataFrame(dict(
-        source_id=np.arange(n), model_g_frequencies=freqs, model_g_amplitudes=amps,
+        source_id=np.arange(n), model_phot_frequency=freqs, model_g_amplitude=amps,
         phot_g_mean_mag=rng.uniform(8, 14, n), phot_bp_mean_mag=rng.uniform(6, 8, n),
-        phot_rp_mean_mag=rng.uniform(3.0, 4.5, n), parallax=plx, phot_g_n_obs=rng.integers(100, 400, n),
+        phot_rp_mean_mag=rng.uniform(3.0, 4.5, n), parallax=plx, b=rng.uniform(-30, 30, n), phot_g_n_obs=rng.integers(100, 400, n),
         mh_gspspec=mh, flags_gspspec="0" * 41))
 
 
@@ -41,7 +41,7 @@ def test_recovers_slope():
     d = tally.prepare(df, "gspspec", strict=True)
     assert d["lsp_dom"].mean() > 0.3
     lg = tally.rough_logit(d, "lsp_dom")
-    b = lg.set_index("term").loc["mh"]
+    b = lg[lg["model"] == "no_colour"].set_index("term").loc["mh"]
     assert abs(b["beta"] - 1.0) < 3 * b["se"] + 0.05
     t = tally.tally(d, "lsp_dom")
-    assert set(t["cut"]) == {"all", "bright", "many_obs"}
+    assert {"all", "bright", "many_obs"} <= set(t["cut"])  # big_amp can be empty in this toy set
