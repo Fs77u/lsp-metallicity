@@ -15,7 +15,8 @@ from lspml.tap import run  # noqa: E402
 OUT = Path(__file__).resolve().parents[1] / "results" / "schema"
 TABLES = [
     "gaiadr4.vari_long_period_variable",
-    "gaiadr4.astrophysical_parameters",
+    "gaiadr4.ap_rvs",          # GSP-Spec (DR4 splits DR3's astrophysical_parameters)
+    "gaiadr4.ap_xp",           # GSP-Phot
     "gaiadr4.gaia_source",
     "gaiadr4.vari_summary",
 ]

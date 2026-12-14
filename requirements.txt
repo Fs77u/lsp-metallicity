@@ -5,3 +5,4 @@ astropy
 pyvo
 matplotlib
 pytest
+requests

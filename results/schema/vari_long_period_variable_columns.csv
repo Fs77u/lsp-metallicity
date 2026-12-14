@@ -1,0 +1,48 @@
+column_name,datatype,arraysize,unit,description
+model_rv_amplitude,float,*,km.s**-1,Amplitude in the Fourier Series model of the radial velocity time series
+model_phot_multiband_info,int,*,,"A four digit integer array indicating a compatible frequency detection in G, RP, BP, RV time series, respectively"
+model_bp_phase_error,float,*,,Uncertainty on the phase in the Fourier Series model of the BP time series
+model_rv_amplitude_error,float,*,km.s**-1,Uncertainty on the amplitude in the Fourier Series model of the radial velocity time series
+model_g_phase_error,float,*,,Uncertainty on the phase in the Fourier Series model of the G FoV time series
+model_rp_phase_error,float,*,,Uncertainty on the phase in the Fourier Series model of the RP time series
+model_bp_amplitude_error,float,*,mag,Uncertainty on the amplitude in the Fourier Series model of the BP time series
+model_rp_amplitude_error,float,*,mag,Uncertainty on the amplitude in the Fourier Series model of the RP time series
+model_rv_phase_error,float,*,,Uncertainty on the phase in the Fourier Series model of the radial velocity time series
+model_rp_amplitude,float,*,mag,Amplitude in the Fourier Series model of the RP time series
+model_bp_amplitude,float,*,mag,Amplitude in the Fourier Series model of the BP time series
+chemical_type,char,*,,Character indicating whether it is a O-rich or C-rich star
+model_rv_frequency,double,*,d**-1,Frequency in the Fourier Series model of the radial velocity time series
+model_bp_phase,float,*,,Phase in the Fourier Series model of the BP time series
+model_rp_phase,float,*,,Phase in the Fourier Series model of the RP time series
+model_phot_frequency,double,*,d**-1,"Frequency in the Fourier Series model of the photometric time series (G FoV, RP, BP)"
+model_g_phase,float,*,,Phase in the Fourier Series model of the G FoV time series
+model_phot_frequency_error,float,*,d**-1,"Uncertainty on the frequency in the model of the photometric time series (G FoV, RP, BP)"
+model_g_amplitude,float,*,mag,Amplitude in the Fourier Series model of the G FoV time series
+model_g_amplitude_error,float,*,mag,Uncertainty on the amplitude in the Fourier Series model of the G FoV time series
+model_rv_frequency_error,float,*,d**-1,Uncertainty on the frequency in the model of the radial velocity time series
+model_rv_phase,float,*,,Phase in the Fourier Series model of the radial velocity time series
+model_rp_qr5_residuals,float,,mag,Trimmed range of the RP residual time series
+model_rp_mean_mag,float,,mag,The constant term in the Fourier Series modeling the RP time series
+model_phot_num_frequencies,short,,,"Number of frequencies included in the models of the photometric time series (G FoV, RP, BP)"
+median_wl_rp_maximum,float,,,Median of the pseudo-wavelengths of the maximum in RP spectra
+median_rp_flux_ratio_max_min,float,,,Median of the flux ratio between the highest maximum and the minimum between the two highest maxima
+model_g_mean_mag_error,float,,mag,Uncertainty on the constant term in the Fourier Series modeling the G FoV time series
+model_rv_mean,float,,km.s**-1,The constant term in the Fourier Series modeling the radial velocity time series
+model_g_mean_mag,float,,mag,The constant term in the Fourier Series modeling the G FoV time serie
+source_id,long,,,Unique source identifier
+model_bp_qr5_residuals,float,,mag,Trimmed range of the BP residual time series
+model_g_qr5_residuals,float,,mag,Trimmed range of the G FoV residual time series
+median_wl_rp_minimum,float,,,Median of the pseudo-wavelengths of the minimum in RP spectra located between the two highest maxima
+num_rp_spectra_two_valid_maxima,short,,,Number of RP spectra having valid pseudo-wavelength locations of the two highest peaks
+median_delta_wl_rp,float,,,Median of the pseudo-wavelength separations between the two highest peaks in RP spectra
+model_rp_mean_mag_error,float,,mag,Uncertainty on the constant term in the Fourier Series modeling the RP time series
+model_rv_num_frequencies,short,,,Number of frequencies included in the model of the radial velocity time series
+model_bp_mean_mag_error,float,,mag,Uncertainty on the constant term in the Fourier Series modeling the BP time series
+num_rp_spectra_valid_abbe,short,,,"Number of overall valid RP spectra, based on Abbe value"
+model_reference_time,float,,d,"Reference time used in the Fourier Series models of the time series (G FoV, RP, BP, and RV where applicable)"
+model_bp_mean_mag,float,,mag,The constant term in the Fourier Series modeling the BP time series
+median_rp_flux_ratio_max_max,float,,,Median of the flux ratio between the two highest maxima
+solution_id,long,,,Solution Identifier
+model_rv_mean_error,float,,km.s**-1,Uncertainty on the constant term in the Fourier Series modeling the radial velocity time series
+model_rv_qr5_residuals,float,,km.s**-1,Trimmed range of the radial velocity residual time series
+score_lpv,short,,,A score reflecting the consistency of periodicity detections

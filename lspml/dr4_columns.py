@@ -41,8 +41,10 @@ def g_periods_amplitudes(df: pd.DataFrame):
     """Return (P, A): arrays (n, 3) of fundamental periods [d] and G semi-amplitudes [mag]."""
     cols = list(df.columns)
 
-    # Layout 1: array columns, e.g. model_g_frequencies / model_g_amplitudes
-    fcol = _find(cols, r"model_g_freq\w*", r"g_freq\w*", r"frequencies_g")
+    # Layout 1 (actual DR4 layout, checked 2026-12-14): array columns
+    # model_phot_frequency (shared by G/BP/RP) and model_g_amplitude, ordered
+    # (f1, 2f1, f2, 2f2, f3, 2f3).
+    fcol = _find(cols, r"model_phot_frequency", r"model_g_freq\w*", r"g_freq\w*", r"frequencies_g")
     acol = _find(cols, r"model_g_ampl\w*", r"g_ampl\w*", r"amplitudes_g")
     if fcol and acol:
         F = _as_matrix(df[fcol[0]], 2 * NMAX)[:, 0::2]   # fundamentals
