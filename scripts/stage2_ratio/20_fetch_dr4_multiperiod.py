@@ -37,9 +37,14 @@ def main():
     def fetch(lo, hi, depth=0):
         f = cache / f"{lo}_{hi}.parquet"
         if f.exists():
-            return [pd.read_parquet(f)]
+            d = pd.read_parquet(f)
+            if len(d) < 50000:
+                return [d]
+            f.unlink()
         try:
             d = run(ADQL.format(lo=lo, hi=hi)).to_pandas()
+            if len(d) >= 50000:            # archive row cap reached -> result truncated
+                raise RuntimeError("row cap")
         except Exception as e:             # 60 s limit or drop -> split the range
             if depth >= 8:
                 raise
