@@ -41,7 +41,7 @@ def main():
     RAW.mkdir(parents=True, exist_ok=True)
     # usage: 01_fetch_epochs.py TAG [TARGET_CSV] [MAX_CHUNKS]
     tag = sys.argv[1] if len(sys.argv) > 1 else "rv"
-    if len(sys.argv) > 2:
+    if len(sys.argv) > 2 and sys.argv[2]:
         ids = pd.read_csv(sys.argv[2]).source_id.tolist()
         pre = tag + "T"
     else:
