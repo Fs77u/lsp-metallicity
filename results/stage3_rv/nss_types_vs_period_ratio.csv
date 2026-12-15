@@ -1,0 +1,10 @@
+solution_type,"(0.0, 0.45]","(0.45, 0.55]","(0.55, 0.9]","(0.9, 1.1]","(1.1, 1.9]","(1.9, 2.1]","(2.1, 100.0]"
+AstroSpectroSB1,0,0,0,4,0,2,1
+Orbital,0,1,0,10,6,9,16
+OrbitalAlternative,1,0,0,0,0,0,0
+OrbitalPoorlyConstrained,0,0,0,0,0,0,3
+Pulsation,11,1,34,870,24,0,0
+PulsationScanAngleK1,0,1,1,21,2,0,0
+PulsationScanAngleK12,0,0,0,1,0,0,0
+SB1,10,0,0,40,0,0,2
+SB1ScanAngleK1,1,0,1,2,0,0,0
