@@ -64,7 +64,7 @@ def main():
         ax[1].errorbar(x, g.amp_slope, g.amp_se, color=c, marker=mk, capsize=2, label=lab)
     for a in ax:
         a.axhline(0, color="k", lw=0.6); a.axvline(0, color="k", lw=0.6, ls=":")
-        a.set_xlabel("M_Ks − TRGB([M/H])   (← brighter: AGB | fainter: RGB →)")
+        a.set_xlabel("M_Ks − TRGB([M/H])   (← fainter: RGB | brighter: AGB →)")
         a.invert_xaxis()
     ax[0].set_ylabel("β = d logit P(LSP) / d[M/H]"); ax[0].legend(fontsize=8)
     ax[1].set_ylabel("d log10 A_LSP / d[M/H]")
