@@ -3,3 +3,6 @@ data/*
 __pycache__/
 *.pyc
 .pytest_cache/
+results/stage3_mc/cache/
+results/stage3_mc/maps_rg_*.csv.gz
+results/stage3_mc/detect_*.csv.gz
