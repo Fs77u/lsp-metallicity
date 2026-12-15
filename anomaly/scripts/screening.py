@@ -14,7 +14,7 @@ import pandas as pd
 
 name = sys.argv[1]
 D = "anomaly/data"
-src = {"lpv": "lpv_rv", "near": "near100pc", "lsp": "lpv_rv"}[name]
+src = {"lpv": "lpv_rv", "near": "near100pc", "lsp": "lpv_rv"}[name.split("_")[0]]
 base = pd.read_parquet(f"{D}/{src}.parquet").rename(columns=str.lower)
 base = base[["source_id", "l", "b", "ruwe", "ipd_gof_harmonic_amplitude", "ipd_frac_multi_peak"]
             + (["pearson_mag_g_rp"] if "pearson_mag_g_rp" in base else [])]
@@ -37,7 +37,7 @@ def triage(r):
     if r.phot_g_mean_mag < 8:
         labels.append("artifact_bright")
     mg = r.get("f_M_G", np.nan)
-    if np.isfinite(mg) and (mg < -9 or (name != "near" and mg > 3)):
+    if np.isfinite(mg) and (mg < -9 or (not name.startswith("near") and mg > 3)):
         labels.append("bad_parallax")
     if r.ruwe > 2:
         labels.append("binary_astrometric" + ("(NSS既知)" if r.get("in_gaia_nss", False) else ""))
