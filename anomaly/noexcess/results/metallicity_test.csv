@@ -1,0 +1,9 @@
+mh,sample,n,model,coef,se,z
+mh_xgboost,all_A>0.1,3153,ir_excess ~ [M/H] + 補正,-0.2533,0.02878,-8.803
+mh_xgboost,all_A>0.1,2670,P(NX vs EX) ロジット,2.733,0.3613,7.564
+mh_xgboost,ir_excess<0.3,1584,ir_excess ~ [M/H] + 補正,-0.1124,0.01755,-6.403
+mh_xgboost,ir_excess<0.3,1101,P(NX vs EX) ロジット,2.405,0.4171,5.766
+mh_gspspec_strict,all_A>0.1,78,ir_excess ~ [M/H] + 補正,-0.06213,0.1105,-0.5623
+mh_gspspec_strict,all_A>0.1,61,P(NX vs EX) ロジット,1.975,1.129,1.749
+mh_gspspec_strict,ir_excess<0.3,42,ir_excess ~ [M/H] + 補正,-0.1153,0.05352,-2.153
+mh_gspspec_strict,ir_excess<0.3,25,P(NX vs EX) ロジット,2.402,1.477,1.626
