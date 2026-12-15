@@ -1,0 +1,52 @@
+"""Download Gaia DR4 epoch RVs (EPOCH_PARAMETERS_RVS_SINGLE) and epoch photometry
+for the stars selected by 00_select.py, via the DataLink data server.
+~2 s per star per product; 6 parallel requests of 25 stars. Resumable.
+Output: /home/user/work/rv/raw/{rv,ph}_{chunk}.zip
+"""
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+W = Path("/home/user/work/rv")
+RAW = W / "raw"
+URL = "https://gea.esac.esa.int/data-server/data"
+TYPES = {"rv": "EPOCH_PARAMETERS_RVS_SINGLE", "ph": "EPOCH_PHOTOMETRY"}
+
+
+def job(args):
+    tag, i, ids = args
+    f = RAW / f"{tag}_{i:04d}.zip"
+    if f.exists() and f.stat().st_size > 1000:
+        return
+    p = dict(ID=",".join(f"Gaia DR4 {s}" for s in ids), RETRIEVAL_TYPE=TYPES[tag],
+             LINKING_PARAMETER="SOURCE_ID", FORMAT="csv")
+    for k in range(6):
+        try:
+            r = requests.post(URL, data=p, timeout=900)
+            if r.status_code == 200 and r.content[:2] == b"PK":
+                f.write_bytes(r.content)
+                print(tag, i, "ok", len(r.content), flush=True)
+                return
+            print(tag, i, "status", r.status_code, flush=True)
+        except requests.RequestException as e:
+            print(tag, i, "err", type(e).__name__, flush=True)
+        time.sleep(10 * (k + 1))
+
+
+def main():
+    RAW.mkdir(parents=True, exist_ok=True)
+    s = pd.read_parquet(W / "sample.parquet")
+    ids = s.loc[s.sel_lsp | s.sel_mira, "source_id"].tolist()
+    chunks = [ids[i:i + 25] for i in range(0, len(ids), 25)]
+    tags = sys.argv[1:] or ["rv", "ph"]
+    jobs = [(t, i, c) for t in tags for i, c in enumerate(chunks)]
+    with ThreadPoolExecutor(6) as ex:
+        list(ex.map(job, jobs))
+
+
+if __name__ == "__main__":
+    main()
