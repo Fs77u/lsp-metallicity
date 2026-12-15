@@ -21,7 +21,7 @@ top = pd.read_csv(f"{D}/{name}_top200.csv")
 
 # Gaia DR4 の基準元期(2017.5想定)→J2000 に固有運動で戻す（近傍星は数秒角動くため）
 EPOCH = float(sys.argv[2]) if len(sys.argv) > 2 else 2017.5
-sc = pd.read_parquet(f"{D}/{'lpv_rv' if name == 'lpv' else 'near100pc'}.parquet",
+sc = pd.read_parquet(f"{D}/{'lpv_rv' if name.startswith('lpv') else 'near100pc'}.parquet",
                      ).rename(columns=str.lower)[["source_id", "pmra", "pmdec"]]
 top = top.merge(sc, on="source_id", how="left")
 dt = EPOCH - 2000.0
