@@ -18,7 +18,8 @@ from lpvlib import lpv_periods  # noqa: E402
 
 D = "anomaly/data"
 which = sys.argv[1]
-CROWD = len(sys.argv) > 2 and sys.argv[2] == "crowd"
+CROWD = "crowd" in sys.argv[2:]
+CLEAN = "clean" in sys.argv[2:]  # 第3回: ミラ型のRV当てはめ系を外し、変光が雑音並みの星を除く
 
 
 def wrap(x):
@@ -113,6 +114,17 @@ for c in df.columns:  # 区画ごとに型が揺れた列（数値なのに文�
             df[c] = pd.to_numeric(df[c].replace({"None": None, "nan": None, "--": None}), errors="coerce")
 F = lpv_features(df) if which == "lpv" else near_features(df)
 F = F.replace([np.inf, -np.inf], np.nan)
+if CLEAN and which == "lpv":
+    # (1) ミラ型（主周期の片振幅 > 0.5 等＝全振幅 > 約1等）は速度変化が正弦波でないため、
+    #     RV の当てはめの良さ・振幅比・残差ばらつきが「型どおりに」外れる → これらの特徴量を欠損扱い（=典型値）に
+    mira = (10 ** F["log_ampG"]) > 0.5
+    for c in ["rv_gof", "mm_rvamp_resid", "mm_rvscatter", "mm_phase_rv_g", "log_rvamp"]:
+        if c in F:
+            F.loc[mira, c] = np.nan
+    # (2) 変光が雑音並みの星（G のばらつき/測光誤差 < 5）は形・位相の特徴量が雑音に振り回される → リストから除外
+    quiet = pd.to_numeric(df.std_dev_over_rms_err_mag_g_fov, errors="coerce") < 5
+    print(f"clean: ミラ型 {int(mira.sum())} 星の RV 系特徴量を無効化、雑音並み {int(quiet.sum())} 星を除外")
+    df, F = df[~quiet].reset_index(drop=True), F[~quiet].reset_index(drop=True)
 if CROWD:
     from crowding import crowd_features  # noqa: E402
     cf = crowd_features(df.source_id, df.phot_g_mean_mag)
@@ -176,7 +188,7 @@ out["anomaly_score"] = scores
 out["top_features"] = top_feats
 out = out.sort_values("anomaly_score", ascending=False)
 out["rank"] = np.arange(1, len(out) + 1)
-name = ("lpv" if which == "lpv" else "near") + ("_crowd" if CROWD else "")
+name = ("lpv" if which == "lpv" else "near") + ("_crowd" if CROWD else "") + ("_clean" if CLEAN else "")
 out.to_csv(f"{D}/{name}_scored.csv.gz", index=False)
 out.head(200).to_csv(f"{D}/{name}_top200.csv", index=False)
 print(name, len(out), "features:", list(C.columns))

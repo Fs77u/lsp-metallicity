@@ -16,11 +16,15 @@
                       GCNS は「100pc以内の星の名簿」で特異さの既知を意味しないのでランクには使わない
 注意: SIMBAD の文献数による「研究済みか」の判定の代わりにはならない（あくまで代用）
 """
-import io, sys, requests, pandas as pd
+import io, sys, time, requests, pandas as pd
 
 URL = "https://gea.esac.esa.int/tap-server/tap/sync"
 def q(query):
-    r = requests.post(URL, data=dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=query), timeout=120)
+    for a in range(6):  # アーカイブが一時的に 503 を返すことがあるので待って再試行
+        r = requests.post(URL, data=dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=query), timeout=120)
+        if r.status_code not in (500, 502, 503):
+            break
+        time.sleep(30)
     r.raise_for_status()
     if not r.text.startswith(tuple("abcdefghijklmnopqrstuvwxyz_")):
         raise RuntimeError(r.text[:800])
