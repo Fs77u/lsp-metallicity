@@ -22,15 +22,17 @@ d['group']=np.where(lsp,'lsp',np.where(ctl,'control',''))
 rng=np.random.default_rng(1)
 c=d[ctl].copy()
 # controls matched loosely in G and parallax: take up to 500 nearest-in-(G,plx) draws
-c=c.sample(min(500,len(c)),random_state=1)
+c=c.sample(min(250,len(c)),random_state=1)
 # fake period for controls drawn from LSP period distribution
 c['P_test']=rng.choice(d.loc[lsp,'P_lsp'].values,len(c))
 s=d[lsp].copy(); s['P_test']=s.P_lsp
 out=pd.concat([s,c]); out.drop(columns=['model_phot_frequency','model_g_amplitude','model_bp_amplitude','model_rp_amplitude','model_g_phase','model_rv_frequency','model_rv_amplitude','model_rv_phase']).to_csv(f'{W}/sample.csv',index=False)
 print(out.group.value_counts())
 os.makedirs(f'{W}/ep',exist_ok=True)
-ids=out.source_id.astype('int64').tolist()
+# priority: LSP with RV-K first, then by parallax (nearest first); controls interleaved
+out['prio']=np.where(out.group=='lsp',-out.parallax-10*out.K_lsp.notna(),-out.parallax+0.5)
+ids=out.sort_values('prio').source_id.astype('int64').tolist()
 def job(i):
-    a=download(i,'EPOCH_ASTROMETRY',cache=f'{W}/ep'); p=download(i,'EPOCH_PHOTOMETRY',cache=f'{W}/ep'); return a is not None and p is not None
-with ThreadPoolExecutor(8) as ex: ok=list(ex.map(job,ids))
+    return download(i,'EPOCH_ASTROMETRY',cache=f'{W}/ep') is not None
+with ThreadPoolExecutor(12) as ex: ok=list(ex.map(job,ids))
 print('downloaded',sum(ok),'/',len(ok))
