@@ -80,5 +80,33 @@ def main():
         print(out.round(4).T.to_string())
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--label" not in sys.argv:
     main()
+
+
+def within_label():
+    """Control: OGLE separates RGB/AGB OSARGs by small period offsets, and RGB-labelled stars have more LSP
+    (07_lmc_rgb_agb.py). Repeat the LMC fit inside each label so the proxy cannot just be the label."""
+    idt = pd.read_fwf("/home/user/ogle/lmc/ident.dat", colspecs=[(0, 18), (43, 46)], header=None, names=["id", "evo"])
+    d = pd.read_csv("/mnt/project-files/stage3_mc/detect_lmc.csv.gz").merge(idt, on="id")
+    d = d[(d.sp == "O") & ~d.ell_flag & d.P_main.notna() & d.V.notna() & (d.MI > -4.05) & (d.MI < -3.1)].copy()
+    d["lp"] = np.log10(d.P_main); d["VI"] = d.V - d.I - EVI["lmc"]
+    rows = []
+    for ver, c in [("colour fixed 0.14", C_FIXED), ("colour fitted", None)]:
+        delta, keep, _ = ridge(d, c)
+        s = d[keep].copy(); s["logM"] = -2 * delta[keep]
+        for lab, t in s.groupby("evo"):
+            X = np.column_stack([np.ones(len(t)), t.logM, t.MI + 3.6, t.VI - 2.0, np.log10(t.n) - 2.5])
+            bb, se = logistic_irls(X, t.det.astype(float))
+            q = t[t.A_main > 0]
+            Xq = np.column_stack([np.ones(len(q)), q.logM, q.MI + 3.6, q.VI - 2.0])
+            be, *_ = np.linalg.lstsq(Xq, np.log10(q.A_main), rcond=None)
+            rows.append(dict(galaxy="lmc", version=ver, label=lab, n=len(t), beta_logM=bb[1], se_logM=se[1],
+                             dlogA_main_dlogM=be[1], frac_of_label=len(t)))
+    out = pd.DataFrame(rows)
+    out.to_csv(ROOT / "results" / "stage3_mwmc" / "pulsation_mass_within_label.csv", index=False)
+    print(out.round(3).to_string(index=False))
+
+
+if __name__ == "__main__" and "--label" in sys.argv:
+    within_label()
