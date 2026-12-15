@@ -1,0 +1,252 @@
+% Draft for Astronomy & Astrophysics. Requires aa.cls (https://www.aanda.org/for-authors/latex-issues/macros-and-files).
+% Status: first full draft, 2026-12-15. Numbers are taken from the reports listed in paper/README.md.
+\documentclass[longauth]{aa}
+\usepackage{graphicx}
+\usepackage{txfonts}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\newcommand{\feh}{[\mathrm{Fe/H}]}
+\newcommand{\mh}{[\mathrm{M/H}]}
+\newcommand{\Msun}{\mathrm{M}_\odot}
+
+\begin{document}
+
+\title{Metal-poor red giants are more likely to show long secondary periods}
+\subtitle{Evidence from \textit{Gaia} DR4, APOGEE, and globular clusters}
+
+\author{F. [surname to be completed]\inst{1}}
+\institute{[Affiliation to be completed]\\ \email{[to be completed]}}
+
+\date{Received ...; accepted ...}
+
+\abstract
+{About a third or more of luminous red giants show a long secondary period (LSP), a slow photometric and radial-velocity cycle roughly ten times longer than the pulsation period. Its origin, a low-mass dusty companion or an intrinsic mode of the star, is still debated.}
+{We test whether the occurrence of LSPs depends on the chemical composition of the star at fixed luminosity, a dependence that both families of models should be able to predict but that has not been measured in a controlled way.}
+{We combine the third \textit{Gaia} catalogue of long-period variables (DR4) with three metallicity scales: APOGEE DR17 [Fe/H], \textit{Gaia} XP metallicities calibrated on APOGEE, and \textit{Gaia} RVS GSP-Spec abundances with strict flags. We model the probability that the dominant photometric period is an LSP with logistic regression at fixed absolute magnitude, correct for the detection efficiency of the \textit{Gaia} pipeline with injection--recovery tests, and repeat the test in kinematically selected Galactic populations, in the nearly coeval Galactic bulge, and in globular clusters, whose metallicities do not depend on the spectra of the variables themselves. Several of the tests were pre-registered.}
+{At fixed luminosity, metal-poor giants are more likely to show an LSP. With APOGEE [Fe/H] the logit slope is $\beta=-0.36\pm0.12$~dex$^{-1}$ (2\,723 stars). With \textit{Gaia} XP metallicities for 174\,290 LPVs it is $\beta=-0.44\pm0.02$, unchanged within the thin disc, thick disc, and halo-like populations, and strongest within 0.3~mag of the tip of the red giant branch ($\beta\approx-0.86$). The detection bias of the \textit{Gaia} pipeline works in the opposite direction; correcting for it steepens the slope to $-0.8$ to $-1.1$. Globular-cluster LPVs, whose masses are nearly identical, show the same sign ($\beta=-1.05\pm0.23$, cluster bootstrap). The opposite trend reported with \textit{Gaia} DR3 metallicities arises from the GSP-Phot scale, which does not track the metallicity of LPVs.}
+{Metallicity, or a quantity tightly linked to it, regulates how often LSPs appear. In the binary scenario this would require close low-mass companions to be more common around metal-poor giants; in intrinsic scenarios it constrains the excitation of the mode. A simple thermostat model in which metal-line cooling of the upper atmosphere damps the oscillation fails by orders of magnitude. The physical cause remains open.}
+
+\keywords{stars: AGB and post-AGB -- stars: variables: general -- stars: oscillations -- stars: abundances -- Galaxy: stellar content}
+
+\maketitle
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+Long secondary periods (LSPs) are photometric cycles of several hundred to a few thousand days, about five to fifteen times longer than the pulsation periods, seen in a large fraction of luminous red giants \citep{Wood1999,Nicholls2009,Soszynski2007}. They define sequence~D in the period--luminosity diagram. The new \textit{Gaia} DR4 catalogue of long-period variables (LPVs) finds LSP signatures in 45--60\% of LPVs with a radial-velocity model \citep{Mowlavi2026}, so LSPs are a common state of evolved low-mass stars rather than a curiosity.
+
+The origin of LSPs is still debated. The binary scenario explains them as the orbit of a low-mass companion surrounded by a dusty cloud \citep{Soszynski2021,Decin2025}, while intrinsic scenarios invoke oscillatory convective modes or other non-radial oscillations of the envelope \citep{Saio2015,Takayama2020,CourtneyBarrer2026}. Astrometry has recently become decisive: \textit{Gaia} DR4 epoch astrometry excludes co-periodic companions above $\sim0.08\,\Msun$ in most nearby LSP giants \citep{LiWang2026}, after a series of conflicting results from summary astrometry \citep{Shariat2026,Iwanek2026}, and in HD~56159 a companion with the LSP period is dynamically impossible \citep{KolaczekSzymanski2026}. Other recent work shows that LSP stars and Miras share the same phase offset between light and velocity \citep{Skowron2026}.
+
+Much less is known about which stars develop LSPs. Pawlak (\citeyear{Pawlak2021}) found that LSPs concentrate near the tip of the red giant branch (RGB) and on the upper asymptotic giant branch (AGB) of the Large Magellanic Cloud (LMC). On composition the evidence is sparse and contradictory. In ASAS-SN variables with APOGEE spectra, the median [Fe/H] of LSP stars was 0.2~dex lower than that of other LPVs \citep{Pawlak2019}, but the comparison did not control luminosity and was not followed up. \citet{Jayasinghe2021} found no spectroscopic property that separated semi-regular variables with and without LSPs. \citet{Pawlak2023} reported that LSP stars are kinematically older yet more metal-rich than their non-LSP counterparts in \textit{Gaia} DR3.
+
+Metallicity is a useful lever because the two scenarios make different kinds of predictions. If LSPs require a close low-mass companion, their incidence should follow the close-binary fraction, which rises steeply towards low metallicity in solar-type stars \citep{Moe2019}. If they are an intrinsic mode, metallicity enters through the opacity and cooling of the envelope and atmosphere, and through the dust that forms during the cycle \citep{Wood2009}. In both cases the comparison must be made at fixed luminosity, because LSP incidence changes strongly along the giant branches.
+
+In this paper we measure the dependence of LSP incidence on metallicity at fixed luminosity, using \textit{Gaia} DR4 and three independent metallicity scales, and we test whether the dependence is a selection effect, an age or mass effect, or a metallicity-scale artefact. Section~\ref{sec:data} describes the data, Sect.~\ref{sec:method} the method, Sect.~\ref{sec:results} the results, Sect.~\ref{sec:caveats} the limitations, and Sect.~\ref{sec:discussion} what the result implies for LSP models.
+
+% =====================================================================
+\section{Data}\label{sec:data}
+
+\subsection{Long-period variables and LSP classification}
+We use the third \textit{Gaia} catalogue of LPV candidates from DR4 \citep{Mowlavi2026}, which provides up to three photometric periods with Fourier models in $G$, $G_\mathrm{BP}$ and $G_\mathrm{RP}$, the first period being longer than 35~d. We keep candidates with the highest LPV classification score ($\mathrm{score\_lpv}\geq3$), remove ellipsoidal candidates with the photometric versus radial-velocity amplitude criterion, and exclude the Magellanic Clouds and, except where stated, the bulge.
+
+A star is an LSP star when its dominant photometric period lies in the LSP region of the period--amplitude plane defined by Eq.~10 of \citet{GaiaFPR2023}. This is the definition used throughout; as a check we also use a looser definition in which any of the published periods satisfies the criterion (``any-period'' LSP).
+
+\subsection{Metallicities}
+Spectra of cool, variable giants are hard to analyse, and we found that several large metallicity catalogues are unusable for LPVs (Appendix~\ref{app:scales}). We use three scales:
+\begin{enumerate}
+\item \textbf{APOGEE DR17} [Fe/H] from ASPCAP \citep{Abdurrouf2022}. After quality cuts, $\varpi/\sigma_\varpi>5$ and $M_{K_s}<-4.5$, 2\,723 DR4 LPVs remain. This is our reference scale.
+\item \textbf{\textit{Gaia} XP metallicities} from the XGBoost model of \citet{Andrae2023}, trained on APOGEE. For 2\,557 LPVs in common with APOGEE the correlation is $r=0.92$, with an offset of $+0.03$~dex and a scatter of 0.11~dex, and the offset does not change with $J-K_s$ (Fig.~\ref{fig:apogee}, left). This scale provides the large samples.
+\item \textbf{\textit{Gaia} RVS GSP-Spec} [M/H] in DR4, restricted to stars whose first 13 quality flags are all zero. Without this restriction the GSP-Spec values of LPVs are uncorrelated with the other scales ($r=0.08$); with it, $r=0.50$.
+\end{enumerate}
+For globular clusters we use the cluster metallicities of \citet{Harris1996}, which do not depend on the spectra of the variables.
+
+\subsection{Samples}
+\paragraph{Volume-limited sample.} LPVs within 3~kpc with XP metallicities and $-5<M_{G_\mathrm{RP}}<-1$ (14\,108 stars), used for the injection--recovery tests.
+\paragraph{Wide sample.} LPVs with $\varpi/\sigma_\varpi>5$ (or $>10$ as a check) and 2MASS $K_s$ \citep{Skrutskie2006}, corrected for extinction with a three-dimensional map built from \textit{Gaia} GSP-Phot $A_0$ of field stars. We measure luminosity as the distance $\Delta K=M_{K_s}-M_{K_s}^\mathrm{TRGB}([\mathrm{M/H}])$ from the metallicity-dependent RGB tip of \citet{Ferraro2006}. With kinematics from DR4 proper motions and radial velocities, this sample contains 174\,290 stars with $M_{K_s}<-3$.
+\paragraph{Bulge sample.} 71\,000 OGLE-III bulge LPVs \citep{Soszynski2013} with XP metallicities and 2MASS photometry. The bulge is old and nearly coeval, so mass is approximately fixed while metallicity spans $-0.5$ to $+0.3$ (16th--84th percentiles).
+\paragraph{Globular clusters.} 394 DR4 LPVs with $M_{G_\mathrm{RP}}<-2$ in 101 clusters, selected by proper motion, parallax and radial velocity relative to the cluster means of \citet{Vasiliev2021}.
+
+% =====================================================================
+\section{Method}\label{sec:method}
+
+\subsection{Logistic regression at fixed luminosity}
+We model the probability that a star is an LSP star as
+\begin{equation}
+\mathrm{logit}\,P(\mathrm{LSP}) = \alpha_{j} + \beta\,[\mathrm{M/H}] + \boldsymbol{\gamma}\cdot\mathbf{x},
+\end{equation}
+where $\alpha_j$ is a free intercept for each luminosity bin $j$ (0.25--0.3~mag bins in $M_{G_\mathrm{RP}}$ or $\Delta K$), and $\mathbf{x}$ contains nuisance terms: apparent magnitude $G$ and the logarithm of the number of epochs, which govern detectability. $\beta$ is the change of the log-odds of LSP per dex of metallicity; $\beta<0$ means that metal-poor stars are more likely to show an LSP. Uncertainties are from the inverse Hessian and, where stated, from bootstrap resampling.
+
+\subsection{Detection efficiency}\label{sec:inj}
+A star is classified as an LSP star only if the LSP is detected and is the largest-amplitude period. Both steps can depend on metallicity through the pulsation amplitude and brightness. We reproduced the DR4 period search \citep[][Appendix B]{Mowlavi2026}: least-squares periodogram from 0.00034 to 0.03~d$^{-1}$, up to three prewhitened periods, Baluev false-alarm probability $<0.01$, agreement in at least two of three bands. Synthetic light curves use the actual DR4 observation times of each star (from the epoch astrometry), the catalogue Fourier model without the LSP component, white noise matched to the catalogue scatter, and red noise from an Ornstein--Uhlenbeck process with a time scale of 0.3 times the main period, matched to the residual scatter. This time scale reproduces the catalogue LSP classification of a calibration set in 95\% of the stars with no false LSP detections. On the full set of 1\,291 stars spread over six metallicity bins, the emulator agrees with the catalogue classification in 86\% of the stars, without dependence on metallicity.
+
+We injected 26\,000 sinusoidal LSPs (period ratio log-normal around 9, $G$ amplitudes 0.003--0.14~mag, band ratios from the catalogue LSPs) and modelled the recovery probability as a function of amplitude, magnitude, number of epochs, pulsation amplitude and period, luminosity, and metallicity. Corrected values of $\beta$ weight each detected LSP by the inverse of its recovery probability (Horvitz--Thompson), with the weights capped at 3.3 or 10.
+
+\subsection{Pre-registration}
+The APOGEE test, the population test, and the globular-cluster and wide-binary tests (Sects.~\ref{sec:apogee}, \ref{sec:pops}, \ref{sec:gc}) were specified, including the pass/fail criteria, in documents committed to a public repository before the corresponding data were examined.\footnote{\url{https://github.com/fs77u/lsp-massloss}, commits 994deea (APOGEE), 14ab9e3 (populations) and 64e7d0a (clusters and wide binaries). The globular-cluster test re-examined a sample we had inspected earlier and is therefore not blind.} We report all outcomes, including the tests that failed or could not be carried out.
+
+% =====================================================================
+\section{Results}\label{sec:results}
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_fraction.png}
+\caption{Raw fraction of LPVs whose dominant period is an LSP, as a function of XP metallicity, for three kinematic populations. No luminosity adjustment has been applied; the dip at $\mh\approx-1.25$ in the discs reflects the different luminosity distribution of those stars. Error bars are binomial.}
+\label{fig:fraction}
+\end{figure}
+
+\subsection{The trend in the raw data}
+Figure~\ref{fig:fraction} shows the fraction of LSP stars in the wide sample as a function of XP metallicity. Above $\mh=-1$, where most stars lie, the fraction decreases from 0.47--0.48 at $\mh\approx-0.85$ to 0.39--0.40 at solar metallicity, in all three kinematic populations. Below $-1$ the samples are small and the luminosity mix changes, so we rely on the regression in what follows.
+
+\subsection{APOGEE metallicities}\label{sec:apogee}
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig2_apogee.png}
+\caption{Left: \textit{Gaia} XP (XGBoost) versus APOGEE metallicities for 2\,557 DR4 LPVs. Right: logit coefficients at fixed $M_{K_s}$ from APOGEE (top three rows: [Fe/H] for all stars, then APOGEE and XGBoost for the same stars). The lower rows show a test of oxygen versus magnesium (Sect.~\ref{sec:disc_mech}); error bars are $2\sigma$.}
+\label{fig:apogee}
+\end{figure*}
+
+With APOGEE [Fe/H], the pre-registered test gives $\beta=-0.36\pm0.12$ (3.1$\sigma$; Fig.~\ref{fig:apogee}). For the same stars, XGBoost metallicities give $-0.64\pm0.12$ and APOGEE $-0.47\pm0.12$, consistent at the 1$\sigma$ level. Using [M/H] instead of [Fe/H] gives $-0.34\pm0.11$; the any-period definition gives $-0.31\pm0.12$; adding $J-K_s$ gives $-0.33\pm0.13$; and the band within 0.3~mag of the RGB tip gives $-0.42\pm0.13$. Adding the ASPCAP effective temperature reduces the slope to $-0.22\pm0.16$. Because metal-poor giants are hotter at fixed luminosity, this last model partly removes the effect it is meant to measure, and we do not adopt it.
+
+The size of the effect is modest. At fixed luminosity, LSP stars are on average 0.04~dex more metal-poor than non-LSP stars in APOGEE. We take $\beta=-0.36\pm0.12$ as our headline value because it rests on the best-calibrated metallicities, and we use the XP metallicities for the larger tests below.
+
+\subsection{Large samples and luminosity dependence}\label{sec:lum}
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_luminosity.png}
+\caption{Left: $\beta$ in bins of distance from the metallicity-dependent RGB tip, $\Delta K$ (negative is brighter). Grey: all stars; blue: Miras removed; orange: GSP-Spec with strict flags. Right: dependence of the LSP amplitude on metallicity in the same bins.}
+\label{fig:lum}
+\end{figure}
+
+In the wide sample, $\beta=-0.441\pm0.016$ over all luminosities, and $-0.59\pm0.02$ for $\varpi/\sigma_\varpi>10$ (117\,022 stars). The effect depends on luminosity (Fig.~\ref{fig:lum}). It is strongest close to the RGB tip ($|\Delta K|<0.3$: $\beta=-0.86\pm0.04$; $\beta\approx-0.8$ from 0.9~mag above to 0.9~mag below the tip), weaker on the AGB ($-0.13\pm0.02$ for $\Delta K<-0.3$, $-0.2$ to $-0.3$ after removing Miras), and absent more than 0.9~mag below the tip. The luminosity at which LSPs are most common in the LMC also lies near the RGB tip \citep{Pawlak2021}.
+
+Miras matter on the AGB: they rarely have an LSP as the dominant period, and nearby AGB stars with Mira-like amplitudes are relatively metal-rich. Without removing them, the AGB slope is close to zero or positive. Several alternative luminosity scales give consistent results: $M_{K_s}$ alone ($\beta=-0.66$), bolometric magnitudes from $K_s$ with a bolometric correction ($-0.64$), and $\Delta K$ ($-0.70$), in the band $-3.8<M_{G_\mathrm{RP}}<-2$ of the volume-limited sample.
+
+\subsection{Detection efficiency}\label{sec:selection}
+The injection--recovery tests show that, at a given LSP amplitude, metal-poor stars are \emph{less} likely to be classified as LSP stars: for an injected amplitude of 0.04~mag, 26\% of the injections are recovered as the dominant period in stars with $\mh<-0.75$, compared with 59--78\% for $-0.5<\mh<0.25$. The reason is that, in the Galactic field, metal-poor giants at a given luminosity have larger pulsation amplitudes (median 0.037 versus 0.013~mag), so an LSP is less often the largest signal. If LSP incidence were independent of metallicity, detection alone would produce $\beta=+0.2$ to $+0.6$. Correcting for the recovery probability gives $\beta=-0.8$ to $-1.1$ over all luminosities and $-1.3$ to $-1.8$ for $-3.8<M_{G_\mathrm{RP}}<-2$, for all choices of noise model, weight cap and observation times that we tried. The observed slope is therefore a conservative estimate of the underlying one.
+
+\subsection{Populations: metallicity, not age}\label{sec:pops}
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_beta_summary.png}
+\caption{Summary of the metallicity coefficient $\beta$ in all tests ($1\sigma$ error bars; purple bars show the range of corrected values over the variants of the injection--recovery correction).}
+\label{fig:summary}
+\end{figure}
+
+In the Milky Way, metal-poor stars are on average older and therefore less massive. Since lower mass could itself favour LSPs, we separated the wide sample into kinematic populations using Galactic velocities and orbits computed with \texttt{galpy} \citep{Bovy2015}. The pre-registered criterion for an effect of metallicity itself was that population terms should change $\beta$ by less than 30\%, that $\beta$ should be significant within the thin disc, and that populations should not differ at fixed metallicity.
+
+All three criteria are met (Fig.~\ref{fig:summary}). Adding population terms changes $\beta$ from $-0.441\pm0.016$ to $-0.433\pm0.017$. Within populations, $\beta=-0.40\pm0.03$ (thin disc, 13$\sigma$), $-0.44\pm0.03$ (thick disc) and $-0.49\pm0.03$ (halo-like kinematics). Without metallicity in the model, halo-like stars are more likely to show LSPs than thin-disc stars ($+0.17\pm0.01$ in log-odds); at fixed metallicity the difference disappears ($+0.02\pm0.02$; $-0.01\pm0.03$ for stars with unambiguous membership and $-0.08\pm0.04$ for retrograde stars). Continuous orbital parameters ($z_\mathrm{max}$, eccentricity, peculiar velocity, Galactocentric radius, $|z|$) leave $\beta$ between $-0.39$ and $-0.43$. With APOGEE chemistry, high-$\alpha$ stars (median astroNN age 10~Gyr) are only marginally more likely to show LSPs than low-$\alpha$ stars of the same [Fe/H] ($+0.15\pm0.10$). The metallicity dependence is therefore not a consequence of population membership.
+
+The OGLE-III bulge provides a complementary test at nearly constant age. Within 1~mag below the RGB tip, the any-period LSP fraction gives $\beta=-0.42\pm0.05$, and $-0.59\pm0.03$ over 0--1.8~mag; the LSP fraction falls from 63\% at $\mh=-1.2$ to 41\% at $+0.3$. Results are unchanged for $|b|>3^\circ$.
+
+\subsection{Globular clusters}\label{sec:gc}
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig5_gc.png}
+\caption{Left: LSP fraction of globular-cluster LPVs ($M_{G_\mathrm{RP}}<-2$, $\mathrm{score\_lpv}\geq3$) in bins of cluster [Fe/H]. Right: $\beta$ from metallicities that do not use the spectrum of the variable, compared with APOGEE. The disc-gradient rows are described in Appendix~\ref{app:indep}.}
+\label{fig:gc}
+\end{figure*}
+
+A metallicity measured from the spectrum of a variable star could depend on its variability. Globular clusters avoid this: the metallicity is a property of the cluster, and all giants near the tip have nearly the same mass ($\approx0.8\,\Msun$). The LSP fraction decreases from 73\% at $\feh\approx-2.2$ to 40\% at $-0.6$ (Fig.~\ref{fig:gc}), and the logistic slope is $\beta=-1.05\pm0.23$ with a cluster bootstrap (4.6$\sigma$; 394 stars, 101 clusters), or $-0.52\pm0.16$ when each cluster carries equal weight. Requiring $E(B-V)<0.3$ gives $-0.98\pm0.27$.
+
+Two limitations apply. First, the clusters constrain the metal-poor regime: for $\feh>-1.5$ the slope is $-0.71\pm0.40$ and above $-1$ it is unconstrained. Second, the sign depends on the quality of the LPV candidates: including the lowest-score candidates ($\mathrm{score\_lpv}=1$, 75\% of cluster members, with an LSP fraction of only 3\%) reverses it ($+0.26\pm0.18$). The field results use the same $\mathrm{score\_lpv}\geq3$ selection.
+
+\subsection{The opposite trend with \textit{Gaia} DR3 metallicities}\label{sec:pawlak}
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig6_pawlak.png}
+\caption{(a) Difference in mean metallicity between LSP stars and matched non-LSP stars, with the procedure of \citet{Pawlak2023} applied to the same stars and only the metallicity scale changed. (b) Comparison of \textit{Gaia} metallicities with APOGEE for LPVs in the \textit{Kepler} field. (c) Metallicity coefficient in the \textit{Kepler} field when luminosity, effective temperature, and an asteroseismic mass are held fixed.}
+\label{fig:pawlak}
+\end{figure*}
+
+\citet{Pawlak2023} found LSP stars to be more metal-rich than matched non-LSP stars using \textit{Gaia} DR3 metallicities. We reproduced their procedure (LSP stars matched to the non-LSP star closest in pulsation period and $W_{JK}$) on 89\,000 DR4 LPVs with both DR3 GSP-Phot and XP metallicities. With GSP-Phot, LSP stars are $+0.037\pm0.006$~dex more metal-rich, as reported. With XGBoost they are $-0.043\pm0.003$~dex more metal-poor, and with GSP-Spec (DR3 without flags, or DR4 with strict flags) $-0.076\pm0.008$ and $-0.078\pm0.018$ (Fig.~\ref{fig:pawlak}a). GSP-Phot does not track the metallicity of LPVs: it correlates with XGBoost at $r=0.10$, and with APOGEE at $r=-0.09$ in the \textit{Kepler} field (Fig.~\ref{fig:pawlak}b). It also reads LSP stars as 0.03--0.045~dex more metal-rich at fixed XP metallicity, colour and dust content, which is enough to set the sign of the difference. \citet{Pawlak2023} do not state which DR3 metallicity they used; GSP-Phot is the only one available for almost all of their stars.
+
+In the \textit{Kepler} field we can also include an asteroseismic mass estimate, $M\propto\nu_\mathrm{max}\,L\,T_\mathrm{eff}^{-3.5}$, for 1\,367 giants with $\log L>2.6$ from APOKASC-3 \citep{Pinsonneault2025}. With luminosity, temperature and mass held fixed, the APOGEE metallicity coefficient is $-2.9\pm0.9$ (Fig.~\ref{fig:pawlak}c). Without the temperature term the mass term absorbs the effect, because this mass estimate itself depends on temperature. We consider this test supportive but not decisive.
+
+% =====================================================================
+\section{Limitations}\label{sec:caveats}
+
+\paragraph{Metallicity bias tied to variability.} The effect corresponds to a mean metallicity difference of only 0.04~dex between LSP and non-LSP stars at fixed luminosity. XP metallicities read LSP stars $0.020\pm0.005$~dex lower than APOGEE does, at fixed temperature, colour and luminosity, and the offset grows with LSP amplitude. A correction of 0.03~dex reduces the XP slope in the $-3.8<M_{G_\mathrm{RP}}<-2$ band from $-0.89$ to $-0.24$. For this reason we quote the APOGEE value as the main result. We cannot exclude a similar bias of 0.04~dex in APOGEE itself. The globular clusters are free of this bias but only constrain $\feh<-1.5$; wide binaries, whose main-sequence companions would provide independent metallicities, could not be used because none of the 37 candidate companions has an XP metallicity (the list is given in the repository).
+
+\paragraph{Carbon-to-oxygen ratio.} Adding APOGEE [C/O] to the regression reduces the [Fe/H] coefficient to $-0.08\pm0.17$, with a [C/O] coefficient of $-0.89\pm0.40$. The two quantities are correlated ($r=0.70$) in our sample and the [C/O] coefficient varies in sign between temperature bins, which suggests a temperature systematic. With 2\,700 stars we cannot separate the two. We restrict our claims to O-rich giants and to ``metallicity or a quantity tightly linked to it''.
+
+\paragraph{Mass.} The kinematic test, the coeval bulge and the globular clusters argue against a pure mass effect, but none provides a direct mass for field LPVs. Within the LMC and SMC, pulsation masses show that lighter giants are much more likely to show LSPs (Appendix~\ref{app:mc}), so mass is a plausible second variable.
+
+\paragraph{The Magellanic Clouds.} In OGLE-III data, the metal-poor SMC does not show more LSPs than the LMC in the band where the Milky Way effect is strongest. O-rich giants in the SMC have pulsation and LSP amplitudes about half those in the LMC at the same luminosity, and once this is taken into account in the detection efficiency, the LSP incidence is the same in both galaxies (Appendix~\ref{app:mc}). We therefore restrict our conclusions to the Milky Way.
+
+\paragraph{Synthetic light curves.} The DR4 epoch photometry was not accessible for this work, so the detection efficiency was measured on synthetic light curves built from the catalogue models (Sect.~\ref{sec:inj}). The direction of the correction was the same in every variant, but its size depends on the weight cap.
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What the result is}
+Across three metallicity scales, three Galactic populations, the coeval bulge and the globular clusters, metal-poor red giants near the RGB tip are more likely to show an LSP than metal-rich giants of the same luminosity (Fig.~\ref{fig:summary}). The detection bias of the \textit{Gaia} pipeline works against this result. The size of the effect is a factor of about $e^{0.36}\approx1.4$ in the odds per dex with APOGEE, and up to $e^{1.1}\approx3$ after correcting for detection. For a typical LSP fraction of 0.4, the APOGEE slope corresponds to a change from about 0.44 at $\feh=-0.5$ to 0.40 at solar metallicity.
+
+\subsection{Implications for the binary scenario}
+Close binaries are more frequent among metal-poor solar-type stars \citep{Moe2019}, so a rising LSP fraction towards low metallicity is what one would naively expect if LSPs were binaries. This interpretation, however, conflicts with the \textit{Gaia} DR4 epoch-astrometry limits, which exclude co-periodic companions of $\geq0.08\,\Msun$ in most nearby LSP giants \citep{LiWang2026}. We reached the same conclusion independently with a different sample of 1\,059 LSP stars, calibrated against the red noise of convective photocentre motion with fake periods: the photocentre wobble at the LSP period is $0.10$ (95\% interval 0.06--0.13) of the minimum expected from a companion. Unless the companions responsible for LSPs are below $\sim0.05\,\Msun$, which the observed velocity amplitudes make difficult, the metallicity dependence is unlikely to be inherited from the binary fraction. The dependence of LSP incidence on luminosity, peaking near the RGB tip and fading on the upper AGB, is also not expected from a companion population.
+
+\subsection{Implications for intrinsic scenarios}\label{sec:disc_mech}
+In intrinsic scenarios, metallicity affects the opacity of the envelope, the temperature of the atmosphere, and the cooling of the outer layers. Pulsation onset in luminous red giants is known to depend on composition \citep{Trabucchi2025}. We explored one specific idea before writing this paper: that radiative cooling of a thin upper layer, which scales with metal abundance, damps the LSP mode. Computing the cooling time of the optically thin layers in MARCS model atmospheres \citep{Gustafsson2008} shows that it is 2.5--3 orders of magnitude shorter than the LSP period, so this ``thermostat'' cannot set the incidence. A related prediction, that oxygen (through molecules) rather than magnesium controls the cooling, also failed: at fixed [Fe/H], the LSP fraction increases with [O/Fe] and decreases with [Mg/Fe] (Fig.~\ref{fig:apogee}, right), although [O/Mg] varies by only 0.05~dex in our sample.
+
+Two further observations may help future models. First, LSP amplitudes are larger in metal-poor field giants ($\mathrm{d}\log A_\mathrm{LSP}/\mathrm{d}\mh\approx-0.3$ near the tip), but smaller in metal-poor bulge giants ($+0.24$), suggesting that amplitude follows mass while incidence follows metallicity. Second, the infrared excess associated with LSPs does not depend on metallicity, which argues against dust opacity as the controlling factor.
+
+\subsection{Further tests}
+Independent metallicities for metal-rich field giants would remove the remaining doubt about a variability-dependent bias. They could come from spectroscopy of the wide-binary companions identified here, from open clusters (only 14 LPVs in 9 OCCAM clusters were available), or from repeated APOGEE visits at different LSP phases. Asteroseismic masses that use $\Delta\nu$ as well as $\nu_\mathrm{max}$ would test the role of mass directly. Once DR4 epoch photometry is accessible, the detection-efficiency correction should be repeated on the real light curves.
+
+% =====================================================================
+\section{Conclusions}\label{sec:conclusions}
+\begin{enumerate}
+\item At fixed luminosity, metal-poor Galactic red giants are more likely to show a long secondary period. With APOGEE [Fe/H], $\beta=-0.36\pm0.12$~dex$^{-1}$; with \textit{Gaia} XP metallicities for 174\,290 LPVs, $\beta=-0.44\pm0.02$.
+\item The effect is strongest within $\sim$1~mag of the RGB tip and weak or absent far below the tip and on the upper AGB.
+\item The \textit{Gaia} detection bias goes the other way; correcting for it strengthens the slope to between $-0.8$ and $-1.8$, depending on the luminosity range.
+\item The effect is the same within the thin disc, thick disc and halo-like populations, and is present in the coeval bulge and in globular clusters ($\beta=-1.05\pm0.23$), so it is not a consequence of age or population.
+\item The opposite trend reported with \textit{Gaia} DR3 is caused by the GSP-Phot metallicity scale.
+\item The main open issues are a possible 0.02--0.04~dex metallicity bias tied to variability in the metal-rich regime, the degeneracy with C/O, and the absence of the effect in the SMC relative to the LMC.
+\end{enumerate}
+
+\begin{acknowledgements}
+This work has made use of data from the European Space Agency (ESA) mission \textit{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the \textit{Gaia} Data Processing and Analysis Consortium (DPAC). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the \textit{Gaia} Multilateral Agreement. This work uses SDSS-IV APOGEE DR17, OGLE-III, 2MASS, and AllWISE data. [AI-use statement to be completed: data analysis code, text and figures were drafted with the assistance of large language models (Anthropic Claude; Google Gemini for critical review), and checked by the author.]
+\end{acknowledgements}
+
+\bibliographystyle{aa}
+\bibliography{refs}
+
+\begin{appendix}
+
+\section{Metallicity scales for LPVs}\label{app:scales}
+Table~\ref{tab:scales} summarises the agreement between metallicity scales for LPVs. Unflagged GSP-Spec, DR3 GSP-Phot and RAVE DR6 values are not usable for these stars; RAVE DR6 gives a mean of $-1.1$ and values as low as $-5.7$ for LPVs.
+
+\begin{table}
+\caption{Agreement of metallicity scales for DR4 LPVs.}
+\label{tab:scales}
+\centering
+\begin{tabular}{lcc}
+\hline\hline
+Comparison & $N$ & $r$ \\
+\hline
+XGBoost vs APOGEE (all sky) & 2\,557 & 0.92 \\
+XGBoost vs APOGEE (\textit{Kepler} field) & 214 & 0.89 \\
+GSP-Spec strict vs XGBoost & -- & 0.50 \\
+GSP-Spec unflagged vs XGBoost & -- & 0.08 \\
+GSP-Phot (DR3) vs XGBoost & 89\,000 & 0.10 \\
+GSP-Phot (DR3) vs APOGEE (\textit{Kepler} field) & 51 & $-0.09$ \\
+RAVE DR6 vs XGBoost & 1\,762 & 0.1 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Other spectrum-independent tests}\label{app:indep}
+\paragraph{Galactic metallicity gradient.} Using the radial gradient of OCCAM open clusters \citep{Myers2022}, $-0.065\pm0.007$~dex~kpc$^{-1}$, the radial dependence of LSP incidence translates into $\beta_R=-0.25\pm0.08$, in agreement with APOGEE. However, the result is not stable between subsamples (it vanishes for $|z|<0.2$~kpc and within 4~kpc, and changes sign towards the anticentre), and the LPVs' own metallicity gradient is only $-0.026$~dex~kpc$^{-1}$. We regard this test as inconclusive.
+\paragraph{Wide binaries.} Around 22\,000 nearby LPVs we found 143 probable comoving companions (11\% chance alignments) and 37 with $M_{K_s}<-4.5$ for the LPV. None of the companions has an XP metallicity.
+
+\section{The Magellanic Clouds}\label{app:mc}
+[To be expanded.] In \textit{Gaia} DR4, the SMC shows more LSP stars than the LMC on the lower AGB (odds ratio 1.42, 2.70 for O-rich stars), but the comparison is limited by the faintness of SMC giants below the RGB tip. In OGLE-III, with a common detection algorithm, O-rich SMC giants have pulsation and LSP amplitudes about half those of LMC giants at the same luminosity, while carbon stars and Miras are similar. Shrinking the LMC LSP amplitudes by the SMC/LMC pulsation-amplitude ratio and applying the SMC detection efficiency reproduces the SMC LSP fraction (observed/expected 0.92--1.10). Within each galaxy, giants with lower pulsation masses (longer period at fixed $M_I$ and $V-I$) are much more likely to show LSPs ($\mathrm{d\,logit}/\mathrm{d}\log M\approx-4.8$ in the LMC, $-2.9$ to $-3.5$ in the SMC).
+
+\end{appendix}
+
+\end{document}
