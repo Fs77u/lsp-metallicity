@@ -30,9 +30,18 @@ WHERE lpv.score_lpv >= 3 AND gs.parallax > 0.3333 AND gs.parallax_over_error > 5
 SID_MAX = 6_917_528_997_577_384_320
 
 
+CACHE = ROOT / "data" / "chunks_xgb"
+
+
 def fetch(lo, hi, depth=0):
+    CACHE.mkdir(parents=True, exist_ok=True)
+    f = CACHE / f"{lo}_{hi}.parquet"
+    if f.exists():
+        return [pd.read_parquet(f)]
     try:
-        return [run(ADQL.format(lo=lo, hi=hi)).to_pandas()]
+        d = run(ADQL.format(lo=lo, hi=hi)).to_pandas()
+        d.to_parquet(f)
+        return [d]
     except RuntimeError:
         if depth >= 6:
             raise
