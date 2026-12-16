@@ -1,6 +1,6 @@
 # Paper draft: metal-poor red giants are more likely to show LSPs
 
-First full draft for A&A (English, LaTeX). Compile with the A&A class `aa.cls` and `aa.bst`
+Final pre-submission draft (2026-12-16) for A&A (English, LaTeX). Compile with the A&A class `aa.cls` and `aa.bst`
 (not included; download from the A&A author pages), e.g. `latexmk -pdf main.tex`.
 
 - `main.tex` — text. Placeholders: author, affiliation, AI-use statement.
