@@ -9,6 +9,8 @@ First full draft for A&A (English, LaTeX). Compile with the A&A class `aa.cls` a
 - `refs.bib` — references. arXiv-only entries and `Ferraro2006` must be checked on ADS before submission.
 - `make_figures.py` — draws Figs. 1, 3, 4, 5 (`python paper/make_figures.py`; Fig. 3/5 read `figures/*.csv`).
 - `figures/` — Figs. 2 and 6 are copied from the analysis branches.
+- `referee_round2.md` — two harsh referee passes and an external report, with responses.
+- `checks/referee2_checks.py`, `checks/referee3_checks.py` — checks for those reports.
 - `checks/referee_checks.py` — robustness checks requested by the internal (Gemini) referee:
   small-amplitude, multi-visit, RGB-only + [C/O], and globular-cluster RUWE / radius cuts
   (`python paper/checks/referee_checks.py <stage4_apogee_stars.parquet> <gc_lpv_members.csv>`).
@@ -30,11 +32,11 @@ First full draft for A&A (English, LaTeX). Compile with the A&A class `aa.cls` a
 PRs #18–#26 were still open when this draft was written; the figures were copied from their branches.
 
 ## Known gaps before submission
-1. Check the literature on ADS (arxiv.org and ADS were not reachable from the analysis environment).
-   Verify `Ferraro2006` (the source of M_K,TRGB = -6.92 - 0.62[M/H]; it agrees with Bellazzini+2004),
-   `Bellazzini2004`, `Clement2001` page numbers, and arXiv-only entries.
+1. Check the literature on ADS (arxiv.org and ADS were not reachable from the analysis environment):
+   page numbers of `Bellazzini2004`, `Valenti2004`, `Clement2001`, and whether arXiv-only entries are now published.
+   `Ferraro2006` was removed: it is the mixing-length paper, not the source of the TRGB relation.
 2. Compile with the real `aa.cls` / `aa.bst` and check figure placement.
-3. Fill in author, affiliation and the AI-use statement required by A&A.
+3. Add the contact e-mail at submission (author F. S., independent researcher; AI-use statement written).
 4. Optional analyses suggested by the internal referee: APOGEE visit-by-visit [Fe/H] versus LSP phase;
    a joint Milky Way + Magellanic Cloud model (mass and metallicity separately);
    cross-match of cluster members with Clement et al. (2001).
