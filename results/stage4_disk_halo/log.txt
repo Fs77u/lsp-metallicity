@@ -1,0 +1,80 @@
+/usr/local/lib/python3.13/site-packages/pandas/core/arraylike.py:402: RuntimeWarning: divide by zero encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.13/site-packages/pandas/core/arraylike.py:402: RuntimeWarning: divide by zero encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+                             model      n  n_lsp  frac     mh  mh_se  thick  thick_se   halo  halo_se  mixed  mixed_se  retro  retro_se  lzmax  lzmax_se   ecc  ecc_se  vpec100  vpec100_se    Rg  Rg_se   absz  absz_se
+                    poe5 T0 pooled 174290  75536 0.433 -0.441  0.016    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+              poe5 T1 +pop dummies 174290  75536 0.433 -0.433  0.017 -0.032     0.012  0.020    0.015 -0.043     0.019    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+               poe5 T2 within thin  75939  32044 0.422 -0.398  0.030    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+              poe5 T2 within thick  48423  20989 0.433 -0.437  0.033    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+               poe5 T2 within halo  36549  16871 0.462 -0.485  0.033    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+          poe5 T1 no-mh (pop only) 174290  75536 0.433    NaN    NaN  0.037     0.012  0.170    0.014 -0.014     0.019    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+                 poe5 T3 +zmax,ecc 174290  75536 0.433 -0.393  0.018    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN  0.038     0.012 0.061   0.028      NaN         NaN   NaN    NaN    NaN      NaN
+                     poe5 T3 +vpec 174290  75536 0.433 -0.427  0.018    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN     0.01       0.006   NaN    NaN    NaN      NaN
+                    poe5 T3 +R,|z| 174290  75536 0.433 -0.417  0.017    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN 0.022  0.001 -0.002    0.004
+                      poe5 T3 +all 174290  75536 0.433 -0.408  0.018  0.000     0.015  0.028    0.026 -0.028     0.020    NaN       NaN -0.052     0.017 0.127   0.038      NaN         NaN 0.024  0.001 -0.000    0.005
+                 poe5 lsp_any +pop 174290 111604 0.640 -0.436  0.018 -0.047     0.013 -0.107    0.015 -0.025     0.020    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+      poe5 band AGB dK<-0.3 pooled  84700  36863 0.435 -0.130  0.025    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+        poe5 band AGB dK<-0.3 +pop  84700  36863 0.435 -0.128  0.026 -0.109     0.018 -0.000    0.020 -0.088     0.029    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+        poe5 band AGB dK<-0.3 thin  32030  13878 0.433 -0.134  0.048    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+     poe5 band tip |dK|<0.3 pooled  50291  22305 0.444 -0.858  0.043    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+       poe5 band tip |dK|<0.3 +pop  50291  22305 0.444 -0.854  0.046  0.009     0.023  0.006    0.030 -0.007     0.035    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+       poe5 band tip |dK|<0.3 thin  23073   9705 0.421 -0.822  0.071    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+poe5 band upperRGB 0.3<dK<2 pooled  38460  16078 0.418 -0.378  0.040    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+  poe5 band upperRGB 0.3<dK<2 +pop  38460  16078 0.418 -0.387  0.043 -0.018     0.026 -0.022    0.040 -0.031     0.037    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+  poe5 band upperRGB 0.3<dK<2 thin  20192   8246 0.408 -0.183  0.065    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+           poe5 T2 thin & zmax<0.5  25944  10915 0.421 -0.279  0.054    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+    poe5 T1 window -1.2..-0.4 +pop  92984  42244 0.454 -0.360  0.042 -0.014     0.017  0.038    0.019 -0.063     0.028    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+        poe5 T4 confident pop only  57087  25100 0.440    NaN    NaN  0.083     0.021  0.286    0.024    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+             poe5 T4 confident +mh  57087  25100 0.440 -0.626  0.032 -0.041     0.022 -0.012    0.028    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+   poe5 T4 retrograde only (poe10) 117022  51003 0.436    NaN    NaN    NaN       NaN    NaN      NaN    NaN       NaN  0.199     0.037    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+    poe5 T4 retrograde +mh (poe10) 117022  51003 0.436 -0.602  0.021    NaN       NaN    NaN      NaN    NaN       NaN -0.082     0.038    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+                   poe10 T0 pooled 117022  51003 0.436 -0.591  0.020    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+             poe10 T1 +pop dummies 117022  51003 0.436 -0.609  0.023 -0.032     0.015 -0.031    0.021 -0.033     0.022    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+              poe10 T2 within thin  61188  25881 0.423 -0.582  0.034    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+             poe10 T2 within thick  31709  14047 0.443 -0.591  0.043    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+              poe10 T2 within halo  14449   6943 0.481 -0.670  0.054    NaN       NaN    NaN      NaN    NaN       NaN    NaN       NaN    NaN       NaN   NaN     NaN      NaN         NaN   NaN    NaN    NaN      NaN
+pop_kin          mhb     n   lsp    MKs   zmax     R
+   halo (-3.0, -1.5]  1101 0.606 -6.780 16.442 7.241
+   halo (-1.5, -1.0]  3871 0.490 -6.930  9.573 6.070
+   halo (-1.0, -0.7]  8994 0.482 -7.076  5.760 5.455
+   halo (-0.7, -0.4] 15072 0.457 -7.169  6.165 6.501
+   halo (-0.4, -0.1]  5419 0.414 -7.249  4.860 8.277
+   halo  (-0.1, 1.0]  2092 0.402 -7.112  2.752 5.339
+  mixed (-3.0, -1.5]     8 0.250 -6.451  3.085 6.657
+  mixed (-1.5, -1.0]   167 0.341 -7.042  1.970 7.061
+  mixed (-1.0, -0.7]  1348 0.441 -7.056  1.792 7.267
+  mixed (-0.7, -0.4]  4940 0.441 -6.902  1.539 7.409
+  mixed (-0.4, -0.1]  4343 0.408 -6.848  1.053 6.804
+  mixed  (-0.1, 1.0]  2573 0.398 -6.593  0.744 6.123
+  thick (-3.0, -1.5]   146 0.486 -6.643  4.351 6.920
+  thick (-1.5, -1.0]  1344 0.394 -6.949  2.747 5.957
+  thick (-1.0, -0.7]  7764 0.474 -6.914  2.333 6.024
+  thick (-0.7, -0.4] 20819 0.453 -6.868  2.012 6.118
+  thick (-0.4, -0.1] 12285 0.398 -6.863  1.392 5.757
+  thick  (-0.1, 1.0]  6065 0.393 -6.705  0.952 5.155
+   thin (-3.0, -1.5]    28 0.643 -6.626  3.541 7.070
+   thin (-1.5, -1.0]   608 0.373 -7.306  1.327 8.205
+   thin (-1.0, -0.7]  5648 0.479 -7.135  1.181 8.948
+   thin (-0.7, -0.4] 24743 0.439 -6.923  0.974 9.250
+   thin (-0.4, -0.1] 28380 0.410 -6.851  0.622 7.708
+   thin  (-0.1, 1.0] 16532 0.398 -6.650  0.484 6.774
+                          model    n  n_lsp  frac   FE_H  FE_H_se   hia  hia_se  thick  thick_se  halo  halo_se  mixed  mixed_se  lzmax  lzmax_se   lage  lage_se
+                 A0 pooled FE_H 2720   1289 0.474 -0.362    0.115   NaN     NaN    NaN       NaN   NaN      NaN    NaN       NaN    NaN       NaN    NaN      NaN
+  A1 +high-alpha (all FeH>-1.2) 2576   1217 0.472 -0.454    0.164 0.047   0.095    NaN       NaN   NaN      NaN    NaN       NaN    NaN       NaN    NaN      NaN
+A1 overlap -1..-0.3 +high-alpha 1963    925 0.471 -0.555    0.300 0.150   0.103    NaN       NaN   NaN      NaN    NaN       NaN    NaN       NaN    NaN      NaN
+              A2 low-alpha only 1645    747 0.454 -0.393    0.213   NaN     NaN    NaN       NaN   NaN      NaN    NaN       NaN    NaN       NaN    NaN      NaN
+             A2 high-alpha only  887    440 0.496 -0.215    0.339   NaN     NaN    NaN       NaN   NaN      NaN    NaN       NaN    NaN       NaN    NaN      NaN
+                    A3 +kin pop 2715   1287 0.474 -0.356    0.127   NaN     NaN  0.112     0.103 0.020    0.105  0.041     0.161    NaN       NaN    NaN      NaN
+               A3 kin thin only 1185    539 0.455 -0.622    0.267   NaN     NaN    NaN       NaN   NaN      NaN    NaN       NaN    NaN       NaN    NaN      NaN
+        A3 +high-alpha +kin pop 2572   1215 0.472 -0.448    0.166 0.026   0.107  0.091     0.111 0.014    0.117  0.019     0.162    NaN       NaN    NaN      NaN
+                       A3 +zmax 2715   1287 0.474 -0.328    0.135   NaN     NaN    NaN       NaN   NaN      NaN    NaN       NaN  0.047     0.085    NaN      NaN
+                A4 +astroNN age 2720   1289 0.474 -0.361    0.129   NaN     NaN    NaN       NaN   NaN      NaN    NaN       NaN    NaN       NaN -0.005    0.209
+        n    lsp     fe     age   zmax
+hia                                   
+0.0  1157  0.454 -0.551   6.919  2.027
+1.0   806  0.496 -0.644  10.173  2.794
+pop_kin  halo  mixed  norv  thick  thin
+hia                                    
+0.0       310    139     2    284  1070
+1.0       434     44     3    319   115
