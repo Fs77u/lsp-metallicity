@@ -37,4 +37,4 @@ PRs #18–#26 were still open when this draft was written; the figures were copi
   Build: `pdflatex main; bibtex main; pdflatex main; pdflatex main`. The tarball contains `main.tex`, `main.bbl`, `aa.cls`, `linenoaa.sty`, `figures/`.
 - Preprint header ("Preprint, not peer reviewed"), line numbers off, placeholder e-mail removed.
 - References checked against arXiv metadata and publisher pages: CourtneyBarrer2026, Pawlak2023 (now A&A 682, A88, 2024), Pinsonneault2025, Trabucchi2025, Ahmad2025 updated; Mowlavi2026 in press; five 2026 preprints still unpublished.
-- Before posting: replace the author initials with the full name, and make this repository public (the paper cites it for code and pre-registrations).
+- Author: Shoya Fukumoto (independent researcher). Before posting: make this repository public (the paper cites it for code and pre-registrations).
