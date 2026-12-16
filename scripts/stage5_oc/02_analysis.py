@@ -159,11 +159,16 @@ def main():
                  slope=float(np.polyfit(j.FE_H, j.mh_cl, 1)[0]) if len(j) > 2 else None)
     print("OCCAM check", occam)
 
+    # prereg rule: |median diff| > 0.1 -> put the cluster values on the OCCAM (APOGEE) scale for test I
+    c1, c0 = np.polyfit(j.FE_H, j.mh_cl, 1)
+    occam["calibration"] = dict(c0=float(c0), c1=float(c1), applied=bool(abs(occam["median_diff"]) > 0.1))
+    s["mh_cal"] = (s.mh_cl - c0) / c1
     res = dict(n_members=len(s), occam=occam)
     rb = test_b(s)
     rb["verdict"] = verdict_b(rb)
     res["B"] = rb
-    ri = test_i(s)
+    ri = test_i(s, xcol="mh_cal" if occam["calibration"]["applied"] else "mh_cl")
+    ri["raw_xp_scale"] = test_i(s)["beta"]
     ri["pass"] = bool(ri["beta"] / ri["sigma"] < -1.64)
     ri["consistent_with_apogee"] = bool(abs(ri["beta"] + 0.36) < 2 * ri["sigma"])
     res["I"] = ri
@@ -176,7 +181,7 @@ def main():
     def addi(name, dd, **kw):
         r = test_i(dd, **kw); rows.append(dict(test="I", variant=name, est=r["beta"], sigma=r["sigma"], n=r["n"], n_lsp=r["n_lsp"], n_cl=r["n_cl"]))
     s["bprp"] = s.phot_bp_mean_mag - s.phot_rp_mean_mag
-    addb("main", s); addi("main", s)
+    addb("main", s); addi("main (XP scale)", s); addi("main (OCCAM scale)", s, xcol="mh_cal")
     addb("+ BP-RP", s, extra=("bprp",))
     addb("+ log age", s, extra=("log_age",)); addi("+ log age", s, extra=("log_age",))
     addi("UCC isochrone met", s, xcol="met")
@@ -199,6 +204,12 @@ def main():
         if len(a) >= 15 and 3 <= a.lsp_dom.sum() <= len(a) - 3:
             addb("APOGEE own [Fe/H]", a)
         print("APOGEE members", res["B_apogee"])
+    g = pd.read_csv(D / "gc_lpv_members.csv")
+    g = g[g.member & (g.score_lpv >= 3) & ~g.ell & (g.M_RP < -2) & np.isfinite(g.feh) & np.isfinite(g.M_RP)]
+    jt = pd.concat([s.assign(mh=s.mh_cal, gc=0.0)[["name", "lum", "mh", "gc", "lsp_dom"]],
+                    g.assign(name=g.cluster, lum=g.M_RP, mh=g.feh, gc=1.0)[["name", "lum", "mh", "gc", "lsp_dom"]]], ignore_index=True)
+    addi("joint OC+GC (+GC indicator)", jt, xcol="mh", extra=("gc",))
+    addi("joint OC+GC (no indicator)", jt, xcol="mh")
     v = pd.DataFrame(rows)
     v.to_csv(OUT / "variants.csv", index=False)
     print(v.round(3).to_string())
