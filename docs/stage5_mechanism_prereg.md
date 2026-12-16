@@ -95,3 +95,11 @@ std_dev_rv = 10^f_mm_rvscatter × (10^f_log_rvamp + 0.1)、rvamp は最大RV成�
 予言: Teff ≳ 3600 K で LSP が段差的に増え、Teff と logg を固定すると金属効果の大半が消える。
 同じ APOGEE 標本で lsp_dom ~ FE_H + MKs(3次) + LOGG + step、step = 1[TEFF > 3600]。
 - 合格: step 係数 > 0（3σ）かつ FE_H 縮み ≥50%。外れ: step 係数 ≤ 0、または縮み <20%。
+
+### P20 対流マッハ数の尾根（Gemini 4周目 G45）
+予言: 不透明度の温度微分の符号が約3550 Kで反転し、そこで対流が最も強く（尾根）LSPが最も起きやすい。
+→ LSP率は Teff≈3550 K で山形になり、低Zの星は尾根に近いので多い。
+同じ APOGEE 標本で lsp_dom ~ FE_H + MKs(3次) + LOGG + t_lo + t_hi、
+t_lo = min(TEFF−3550, 0)/100、t_hi = max(TEFF−3550, 0)/100。
+- 合格: t_lo 係数 > 0 かつ t_hi 係数 < 0（それぞれ 2σ以上）かつ FE_H 縮み ≥30%。
+- 外れ: 山形にならない（どちらかが逆符号、または両方 2σ未満）、または縮み <10%。
