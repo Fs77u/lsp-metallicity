@@ -32,15 +32,9 @@ Final pre-submission draft (2026-12-16) for A&A (English, LaTeX). Compile with t
 
 PRs #18–#26 were still open when this draft was written; the figures were copied from their branches.
 
-## Known gaps before submission
-1. Check the literature on ADS (arxiv.org and ADS were not reachable from the analysis environment):
-   page numbers of `Bellazzini2004`, `Valenti2004`, `Clement2001`, and whether arXiv-only entries are now published.
-   `Ferraro2006` was removed: it is the mixing-length paper, not the source of the TRGB relation.
-2. Compile with the real `aa.cls` / `aa.bst` and check figure placement.
-3. Add the contact e-mail at submission (author F. S., independent researcher; AI-use statement written).
-4. Optional analyses suggested by the internal referee: APOGEE visit-by-visit [Fe/H] versus LSP phase;
-   a joint Milky Way + Magellanic Cloud model (mass and metallicity separately);
-   cross-match of cluster members with Clement et al. (2001).
-
-Done since the first draft: Appendix C expanded, Appendix D (O/Mg, moved out of the main text),
-Figs. 3 and 5 redrawn, mechanism tests of PR #28 summarised in Sect. 6.3, Galactic restriction in the title.
+## arXiv version (2026-12-16)
+- Compiled with the real `aa.cls` (A&A package v9.x, with `linenoaa.sty`; both bundled in the arXiv tarball, not in this repo): 12 pages, no errors or overfull boxes.
+  Build: `pdflatex main; bibtex main; pdflatex main; pdflatex main`. The tarball contains `main.tex`, `main.bbl`, `aa.cls`, `linenoaa.sty`, `figures/`.
+- Preprint header ("Preprint, not peer reviewed"), line numbers off, placeholder e-mail removed.
+- References checked against arXiv metadata and publisher pages: CourtneyBarrer2026, Pawlak2023 (now A&A 682, A88, 2024), Pinsonneault2025, Trabucchi2025, Ahmad2025 updated; Mowlavi2026 in press; five 2026 preprints still unpublished.
+- Before posting: replace the author initials with the full name, and make this repository public (the paper cites it for code and pre-registrations).

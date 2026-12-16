@@ -1,10 +1,17 @@
-% Draft for Astronomy & Astrophysics. Requires aa.cls (https://www.aanda.org/for-authors/latex-issues/macros-and-files).
-% Status: final pre-submission draft, 2026-12-16 (to be recompiled with the real aa.cls). Numbers are taken from the reports listed in paper/README.md.
-\documentclass[longauth]{aa}
+% Preprint in the Astronomy & Astrophysics style (aa.cls v9.x and linenoaa.sty are bundled in the arXiv package).
+% Status: arXiv version, 2026-12-16. Numbers are taken from the reports listed in paper/README.md.
+\documentclass{aa}
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{txfonts}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
+
+% Preprint header instead of the journal's manuscript line (not yet submitted to a journal).
+\makeatletter
+\journalname{Preprint}
+\renewcommand*\aa@manuscriptname{not peer reviewed\hspace{\stretch{1}}}
+\renewcommand*\aa@textidlineempty{Preprint, not peer reviewed}
+\makeatother
 
 \newcommand{\feh}{[\mathrm{Fe/H}]}
 \newcommand{\mh}{[\mathrm{M/H}]}
@@ -16,9 +23,9 @@
 \subtitle{\textit{Gaia} DR4, APOGEE, and globular clusters}
 
 \author{F. S.\inst{1}}
-\institute{Independent researcher\\ \email{[contact e-mail to be added at submission]}}
+\institute{Independent researcher}
 
-\date{Received ...; accepted ...}
+\date{Version 1, December 2026}
 
 \abstract
 {About a third or more of luminous red giants show a long secondary period (LSP), a slow photometric and radial-velocity cycle roughly ten times longer than the pulsation period. Its origin, a low-mass dusty companion or an intrinsic mode of the star, is still debated.}
@@ -30,6 +37,7 @@
 \keywords{stars: AGB and post-AGB -- stars: variables: general -- stars: oscillations -- stars: abundances -- Galaxy: stellar content}
 
 \maketitle
+\nolinenumbers
 
 % =====================================================================
 \section{Introduction}\label{sec:intro}
@@ -83,7 +91,7 @@ A star is classified as an LSP star only if the LSP is detected and is the large
 We injected 26\,000 sinusoidal LSPs (period ratio log-normal around 9, $G$ amplitudes 0.003--0.14~mag, band ratios from the catalogue LSPs) and modelled the recovery probability as a function of amplitude, magnitude, number of epochs, pulsation amplitude and period, luminosity, and metallicity. Corrected values of $\beta$ weight each detected LSP by the inverse of its recovery probability (Horvitz--Thompson), with the weights capped at 3.3 or 10.
 
 \subsection{Pre-registration}
-The APOGEE test, the population test, the globular-cluster and wide-binary tests, and the two direct bias tests (Sects.~\ref{sec:apogee}, \ref{sec:pops}, \ref{sec:gc}, \ref{sec:within}) were specified, including the pass/fail criteria, in documents committed to a public repository before the corresponding data were examined.\footnote{\url{https://github.com/fs77u/lsp-massloss}, commits 994deea (APOGEE), 14ab9e3 (populations), 64e7d0a (clusters and wide binaries), 45e088b (APOGEE visits) and c8543aa (open clusters; the within-globular-cluster comparison was added in 39a891f, after the open-cluster result but before the globular-cluster metallicities were retrieved). The globular-cluster test re-examined a sample we had inspected earlier and is therefore not blind.} We report all outcomes, including the tests that failed or could not be carried out. All other analyses in this paper, including the robustness checks in Sects.~\ref{sec:apogee} and \ref{sec:gc}, are exploratory.
+The APOGEE test, the population test, the globular-cluster and wide-binary tests, and the two direct bias tests (Sects.~\ref{sec:apogee}, \ref{sec:pops}, \ref{sec:gc}, \ref{sec:within}) were specified, including the pass/fail criteria, in documents committed to the project's git repository (private during the analysis and made public with this paper) before the corresponding data were examined.\footnote{\url{https://github.com/fs77u/lsp-massloss}, commits 994deea (APOGEE), 14ab9e3 (populations), 64e7d0a (clusters and wide binaries), 45e088b (APOGEE visits) and c8543aa (open clusters; the within-globular-cluster comparison was added in 39a891f, after the open-cluster result but before the globular-cluster metallicities were retrieved). The globular-cluster test re-examined a sample we had inspected earlier and is therefore not blind.} We report all outcomes, including the tests that failed or could not be carried out. All other analyses in this paper, including the robustness checks in Sects.~\ref{sec:apogee} and \ref{sec:gc}, are exploratory.
 
 % =====================================================================
 \section{Results}\label{sec:results}
@@ -202,6 +210,8 @@ In the \textit{Kepler} field we can also include an asteroseismic mass estimate,
 \caption{APOGEE slope $\beta$ under assumed variability biases.}
 \label{tab:bias}
 \centering
+\small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcc}
 \hline\hline
 Assumed bias & $\beta$ & significance \\
@@ -211,7 +221,7 @@ step $\Delta_0=+0.02$~dex & $-0.19\pm0.11$ & $1.6\sigma$ \\
 step $\Delta_0=+0.04$~dex & $-0.01\pm0.11$ & -- \\
 linear in $\log A$, centred & $-0.53\pm0.12$ & $4.5\sigma$ \\
 linear, centred, $+\Delta_0=0.02$ & $-0.34\pm0.12$ & $2.9\sigma$ \\
-non-parametric, zero for quietest 20\% & $+0.17\pm0.12$ & -- \\
+non-param., zero for quietest 20\% & $+0.17\pm0.12$ & -- \\
 \hline
 \end{tabular}
 \end{table}
@@ -271,6 +281,8 @@ Table~\ref{tab:scales} summarises the agreement between metallicity scales for L
 \caption{Agreement of metallicity scales for DR4 LPVs.}
 \label{tab:scales}
 \centering
+\small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcc}
 \hline\hline
 Comparison & $N$ & $r$ \\
@@ -280,7 +292,7 @@ XGBoost vs APOGEE (\textit{Kepler} field) & 214 & 0.89 \\
 GSP-Spec strict vs XGBoost & -- & 0.50 \\
 GSP-Spec unflagged vs XGBoost & -- & 0.08 \\
 GSP-Phot (DR3) vs XGBoost & 89\,000 & 0.10 \\
-GSP-Phot (DR3) vs APOGEE (\textit{Kepler} field) & 51 & $-0.09$ \\
+GSP-Phot (DR3) vs APOGEE (\textit{Kepler}) & 51 & $-0.09$ \\
 RAVE DR6 vs XGBoost & 1\,762 & 0.1 \\
 \hline
 \end{tabular}
