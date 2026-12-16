@@ -3,10 +3,15 @@
 First full draft for A&A (English, LaTeX). Compile with the A&A class `aa.cls` and `aa.bst`
 (not included; download from the A&A author pages), e.g. `latexmk -pdf main.tex`.
 
-- `main.tex` — text. Placeholders: author, affiliation, AI-use statement, Appendix C (to be expanded).
+- `main.tex` — text. Placeholders: author, affiliation, AI-use statement.
+  Compiled without errors (13 pages) with a stand-in class (article + natbib + plainnat) because `aa.cls`
+  is not in TeX Live and the A&A site was not reachable; layout must be rechecked with the real class.
 - `refs.bib` — references. arXiv-only entries and `Ferraro2006` must be checked on ADS before submission.
-- `make_figures.py` — draws Fig. 1 and Fig. 4 (`python paper/make_figures.py`).
-- `figures/` — Figs. 2, 3, 5, 6 are copied from the analysis branches.
+- `make_figures.py` — draws Figs. 1, 3, 4, 5 (`python paper/make_figures.py`; Fig. 3/5 read `figures/*.csv`).
+- `figures/` — Figs. 2 and 6 are copied from the analysis branches.
+- `checks/referee_checks.py` — robustness checks requested by the internal (Gemini) referee:
+  small-amplitude, multi-visit, RGB-only + [C/O], and globular-cluster RUWE / radius cuts
+  (`python paper/checks/referee_checks.py <stage4_apogee_stars.parquet> <gc_lpv_members.csv>`).
 
 ## Where each number comes from
 
@@ -26,7 +31,13 @@ PRs #18–#26 were still open when this draft was written; the figures were copi
 
 ## Known gaps before submission
 1. Check the literature on ADS (arxiv.org and ADS were not reachable from the analysis environment).
-2. Expand Appendix C (Magellanic Clouds) or move it to a separate paper.
-3. Fig. 3 and Fig. 5 were made for internal reports; redraw in a common style.
-4. Decide whether the oxygen/magnesium test (Sect. 6.3) stays in the paper.
-5. Fill in author, affiliation and the AI-use statement required by A&A.
+   Verify `Ferraro2006` (the source of M_K,TRGB = -6.92 - 0.62[M/H]; it agrees with Bellazzini+2004),
+   `Bellazzini2004`, `Clement2001` page numbers, and arXiv-only entries.
+2. Compile with the real `aa.cls` / `aa.bst` and check figure placement.
+3. Fill in author, affiliation and the AI-use statement required by A&A.
+4. Optional analyses suggested by the internal referee: APOGEE visit-by-visit [Fe/H] versus LSP phase;
+   a joint Milky Way + Magellanic Cloud model (mass and metallicity separately);
+   cross-match of cluster members with Clement et al. (2001).
+
+Done since the first draft: Appendix C expanded, Appendix D (O/Mg, moved out of the main text),
+Figs. 3 and 5 redrawn, mechanism tests of PR #28 summarised in Sect. 6.3, Galactic restriction in the title.

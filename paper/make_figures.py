@@ -84,3 +84,65 @@ fig.tight_layout()
 fig.savefig(FIG / "fig4_beta_summary.png", dpi=200)
 plt.close(fig)
 print("wrote", FIG / "fig1_fraction.png", FIG / "fig4_beta_summary.png")
+
+# ---------------------------------------------------------------- Fig. 3
+prof = pd.read_csv(FIG / "beta_profile.csv")
+prof["x"] = 0.5 * (prof.dK_lo + prof.dK_hi)
+fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.9))
+sty3 = [("mh_xgboost", "all", "#9aa5b8", "o", "XP [M/H], all"),
+        ("mh_xgboost", "noMira", "#2a6fdb", "o", "XP [M/H], Miras removed"),
+        ("mh_gspspec_strict", "all", "#c0392b", "s", "GSP-Spec (strict flags)")]
+for mh, sel, c, m, lab in sty3:
+    d = prof[(prof.mh == mh) & (prof.sel == sel)].sort_values("x")
+    axs[0].errorbar(d.x, d.beta, yerr=d.se, color=c, marker=m, ms=4, lw=1.2, capsize=2, label=lab)
+    axs[1].errorbar(d.x, d.amp_slope, yerr=d.amp_se, color=c, marker=m, ms=4, lw=1.2, capsize=2)
+for ax in axs:
+    ax.axhline(0, color="k", lw=0.8)
+    ax.axvline(0, color="k", lw=0.6, ls=":")
+    ax.invert_xaxis()
+    ax.set_xlabel(r"$\Delta K = M_{K_s} - M_{K_s}^{\rm TRGB}$ (mag; brighter $\rightarrow$)")
+axs[0].set_ylabel(r"$\beta$ (per dex)")
+axs[0].set_title("LSP incidence", fontsize=9)
+axs[1].set_ylabel(r"$\mathrm{d}\log A_{\rm LSP}/\mathrm{d}[\mathrm{M/H}]$")
+axs[1].set_title("LSP amplitude", fontsize=9)
+axs[0].legend(frameon=False, fontsize=7, loc="lower left")
+fig.tight_layout()
+fig.savefig(FIG / "fig3_luminosity.png", dpi=200)
+plt.close(fig)
+
+# ---------------------------------------------------------------- Fig. 5
+bins = pd.read_csv(FIG / "gc_bins.csv")
+bx = {"(-2.5, -1.8]": -2.15, "(-1.8, -1.5]": -1.65, "(-1.5, -1.2]": -1.35,
+      "(-1.2, -0.9]": -1.05, "(-0.9, -0.3]": -0.6}
+bins["x"] = bins.feh.map(bx)
+bins["err"] = np.sqrt(bins.lsp * (1 - bins.lsp) / bins.n)
+rc = pd.read_csv(FIG / "gc_recheck.csv")
+pick = [("G main (score>=3, lsp_dom)", "main (score $\\geq$3, dominant period)"),
+        ("G lsp_any", "any-period LSP"),
+        ("G score>=2", "score $\\geq$2"),
+        ("G E(B-V)<0.3", "$E(B-V)<0.3$"),
+        ("G one cluster one vote (n>=2)", "one cluster, one vote"),
+        ("G [Fe/H]>-1.5", "[Fe/H] $>-1.5$"),
+        ("G score>=1", "score $\\geq$1 (low-quality candidates)")]
+fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.9), gridspec_kw={"width_ratios": [1, 1.25]})
+ax = axs[0]
+ax.errorbar(bins.x, bins.lsp, yerr=bins.err, color="#c0392b", marker="o", ms=4, lw=1.2, capsize=2)
+for _, r in bins.iterrows():
+    ax.annotate(f"{r.n}/{r.ncl}", (r.x, r.lsp), textcoords="offset points", xytext=(4, 4), fontsize=6.5)
+ax.set_xlabel("cluster [Fe/H] (Harris 1996, 2010 ed.)")
+ax.set_ylabel("LSP fraction (dominant period)")
+ax.set_title("Globular-cluster LPVs, $M_{G_{\\rm RP}}<-2$", fontsize=9)
+ax = axs[1]
+yy = np.arange(len(pick) + 1)[::-1]
+ax.errorbar(-0.36, yy[0], xerr=0.12, fmt="o", color="#555555", ms=4, capsize=2)
+for yi, (key, lab) in zip(yy[1:], pick):
+    r = rc[rc.model == key].iloc[0]
+    ax.errorbar(r.beta, yi, xerr=r.se_boot, fmt="o", color="#c0392b", ms=4, capsize=2)
+ax.set_yticks(yy)
+ax.set_yticklabels(["field, APOGEE (reference)"] + [p[1] for p in pick], fontsize=7)
+ax.axvline(0, color="k", lw=0.8)
+ax.set_xlabel(r"$\beta$ (per dex; cluster bootstrap)")
+fig.tight_layout()
+fig.savefig(FIG / "fig5_gc.png", dpi=200)
+plt.close(fig)
+print("wrote figs 3 and 5")

@@ -18,6 +18,8 @@ import urllib.error
 import urllib.request
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+# Streaming keeps bytes flowing; long silent responses get cut by the egress proxy.
+API_STREAM = "https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse"
 HERE = pathlib.Path(__file__).resolve().parent
 DEFAULT_MODEL = "gemini-3.8-flash"  # free tier: Pro models and google_search grounding are blocked
 
@@ -31,12 +33,33 @@ def ask(prompt: str, model: str = DEFAULT_MODEL, temperature: float = 1.0,
             "generationConfig": {"temperature": temperature}}
     if search:
         body["tools"] = [{"google_search": {}}]
-    req = urllib.request.Request(API.format(model=model), data=json.dumps(body).encode(),
+    req = urllib.request.Request(API_STREAM.format(model=model), data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json", "x-goog-api-key": key})
     for i in range(retries):
         try:
             with urllib.request.urlopen(req, timeout=600) as r:
-                return json.load(r)
+                parts, last = [], {}
+                for line in r:
+                    line = line.decode().strip()
+                    if not line.startswith("data:"):
+                        continue
+                    chunk = json.loads(line[5:])
+                    last = chunk
+                    for c in chunk.get("candidates", []):
+                        parts += c.get("content", {}).get("parts", [])
+                last.setdefault("candidates", [{}])[0]["content"] = {"parts": parts}
+                return last
+        except (ConnectionError, OSError) as e:
+            if not isinstance(e, urllib.error.HTTPError) and i < retries - 1:
+                time.sleep(20)
+                continue
+            if not isinstance(e, urllib.error.HTTPError):
+                raise
+            msg = e.read().decode(errors="replace")
+            if e.code in (429, 500, 503) and i < retries - 1:
+                time.sleep(30 * (i + 1))
+                continue
+            raise RuntimeError(f"HTTP {e.code}: {msg[:500]}") from None
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors="replace")
             if e.code in (429, 500, 503) and i < retries - 1:
@@ -66,7 +89,7 @@ def main():
     resp = ask(prompt, a.model, a.temperature)
     out = text_of(resp)
     tag = a.tag or pathlib.Path(a.prompt_file).stem
-    stamp = dt.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     log = {"utc": stamp, "model": a.model, "modelVersion": resp.get("modelVersion"),
            "temperature": a.temperature, "usage": resp.get("usageMetadata"),
            "prompt": prompt, "response": out}
