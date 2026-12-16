@@ -1,0 +1,5 @@
+model,n
+W1 XGBoost,0
+W1 XGBoost s_max/2,0
+W1 GSP-Spec strict,0
+W1 GSP-Spec strict s_max/2,0
