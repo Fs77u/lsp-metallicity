@@ -1,0 +1,7 @@
+formula,lsp_offset,se
+mh_gspphot_dr3 ~ lspd,0.03677204438435334,0.005866934035778548
+mh_gspphot_dr3 ~ lspd + mh_xgboost,0.04503136912711014,0.005844364963135476
+mh_gspphot_dr3 ~ lspd + mh_xgboost + bprp + jk + E_KW3,0.03152514434046974,0.005654009574061817
+mh_gspphot_dr3 ~ lspd + mh_xgboost + bprp + jk + E_KW3 + teff_gspphot_dr3,0.03034548791703538,0.0056102197427491275
+slope of GSP-Phot on XGBoost (all common stars),0.16879080523891424,0.00584401257304355
+"Pearson r(GSP-Phot, XGBoost)",0.0965721314550716,
