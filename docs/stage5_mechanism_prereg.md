@@ -80,3 +80,13 @@ std_dev_rv = 10^f_mm_rvscatter × (10^f_log_rvamp + 0.1)、rvamp は最大RV成�
 - **P16a**: LSPでない星（lsp_dom=False）で OLS log10 σ_res ~ [M/H] + M_RP(3次) + G(3次)。合格: [M/H]係数 < 0 で 3σ以上。外れ: ≥0 または 2σ未満。
 - **P16b**: 全星で lsp_dom ~ [M/H] + M_RP(3次) + G(3次) に log10 σ_res を加え、β の縮み ≥30% かつ σ_res 係数 > 0（3σ）で合格、縮み <10% で外れ。
   注意（登録時点で既知）: LSP星では最大RV成分がLSP自身のことが多く、残りに脈動の速度が入る。P16b はこの循環を含むので P16a を主判定とする。
+
+### P17 乱流速度（APOGEE のマクロ乱流 VMACRO）で対流の勢いを測る（G12/G29 の三度目、Gemini 2周目批判の提案）
+標本: P15 と同じ APOGEE 2,723星（allStarLite の VMACRO を APOGEE_ID+TELESCOPE で付与、重複は SNR 最大）。
+- P17a: OLS VMACRO ~ FE_H + MKs(3次)。低Zほど乱流が強いなら FE_H係数 < 0（3σ）。
+- P17b: ロジスティック lsp_dom ~ FE_H + MKs(3次) + VMACRO。合格: β縮み ≥30% かつ VMACRO係数 > 0（3σ）。外れ: 縮み <10%。主判定は P17b。
+
+### P18 水素分子の潜熱クッション（Gemini 2周目 G32）
+予言: Teff ≲ 3350 K で外側に H2 ができると LSP が抑えられ、金属効果の大半はこの温度の段差で説明される。
+同じ APOGEE 標本で lsp_dom ~ FE_H + MKs(3次) + h、h = max(0, 3350 − TEFF)/100。
+- 合格: h の係数 < 0（3σ）かつ FE_H 係数の縮み ≥50%。外れ: h 係数 ≥ 0 または縮み <20%。
