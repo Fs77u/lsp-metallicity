@@ -24,7 +24,8 @@ First full draft for A&A (English, LaTeX). Compile with the A&A class `aa.cls` a
 | 4.4 detection efficiency | #20 `docs/stage3_selection_report.md` |
 | 4.5 populations, bulge | #25 `docs/stage4_disk_halo_report.md` (`rates_gaia.csv` → Fig. 1); bulge #13 `docs/stage3_mwmc_report.md` (addendum 5) |
 | 4.6 globular clusters | #26 `docs/stage4_indep_report.md`, Fig. 5 = `results/stage4_indep/fig_indep_summary.png` |
-| 4.7 Pawlak+2023, APOKASC | #18 `docs/stage3_pawlak_report.md`, Fig. 6 = `results/stage3_pawlak/fig_pawlak_apokasc.png` |
+| 4.7 direct bias tests (APOGEE visits; within-cluster XP; open clusters), Fig. 6 = `figures/fig7_within_clusters.png` | #29 `docs/stage5_visit_report.md`; this branch `docs/stage5_oc_report.md` (`results/stage5_oc/`) |
+| 4.8 Pawlak+2023, APOKASC | #18 `docs/stage3_pawlak_report.md`, Fig. 6 = `results/stage3_pawlak/fig_pawlak_apokasc.png` |
 | 5 limitations | #21 `docs/pillar_referee_review.md`, #22 (C/O), #9/#13/#20 (Magellanic Clouds) |
 | 6 discussion | #15 (astrometry), #19 (O vs Mg), #23 (thermostat), #5 (IR excess) |
 | Appendix A | #1 `docs/stage2_metal_report.md`, #18 |
