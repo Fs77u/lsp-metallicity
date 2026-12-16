@@ -67,3 +67,16 @@ APOGEE標本（stage4_apogee_stars.parquet、PR #19 と同じ品質条件: ASPCA
 - 大きさ型を支持: TEFF係数 > 0（2σ以上）かつ FE_H 係数が TEFF なし版の半分以下に縮む。
 - 大きさ型を否定: TEFF係数 ≤ 0、または FE_H 係数の縮みが 25% 未満。
 - 注意（登録時点で既知）: 脈動質量では軽い星（同光度ではやや低温・大きい）ほどLSP多なので、大きさ型は質量効果と逆向きの緊張を抱える。
+
+---
+## 第2部 追加登録（2026-12-16 03:30 UTC、Geminiとの往復ラウンド中、結果を見る前）
+往復の記録は gemini/rounds/（round{N}_prompt.md / round{N}_answer.md / graveyard.md）。
+
+### P16 対流の勢い型の再挑戦：速度のばらつき（G12 の復活戦, Gemini指摘「位置ノイズはセルの大きさで勢いではない」への対応）
+対流の速度（マッハ数）の代理 = Gaia RV時系列の、周期成分を除いた残りのばらつき
+σ_res = sqrt(max(std_dev_rv² − rvamp²/2, 0.01))  [km/s]、
+std_dev_rv = 10^f_mm_rvscatter × (10^f_log_rvamp + 0.1)、rvamp は最大RV成分の片振幅（lpv_scored.csv.gz）。
+標本: P11 と同じ条件だが距離条件は parallax_over_error > 5 のみ（速度は距離に依らない）、−3.8<M_RP<−2、ミラ除外、mc/bulge/ell除外。
+- **P16a**: LSPでない星（lsp_dom=False）で OLS log10 σ_res ~ [M/H] + M_RP(3次) + G(3次)。合格: [M/H]係数 < 0 で 3σ以上。外れ: ≥0 または 2σ未満。
+- **P16b**: 全星で lsp_dom ~ [M/H] + M_RP(3次) + G(3次) に log10 σ_res を加え、β の縮み ≥30% かつ σ_res 係数 > 0（3σ）で合格、縮み <10% で外れ。
+  注意（登録時点で既知）: LSP星では最大RV成分がLSP自身のことが多く、残りに脈動の速度が入る。P16b はこの循環を含むので P16a を主判定とする。

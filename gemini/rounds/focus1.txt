@@ -1,0 +1,1 @@
+magnetic fields (small-scale/fossil/convective dynamo, starspots), rotation and rotation-convection coupling, angular momentum dredged from the core, stellar wind/mass-loss rate as a regulator (not as a pump), pre-dust molecules and dust-precursor chemistry (TiO, SiO, AlO, alumina) as an absorber/heater, a simplified time-dependent-convection (TDC) view of l=1 modes
