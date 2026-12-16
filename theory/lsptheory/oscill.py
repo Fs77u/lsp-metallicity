@@ -61,7 +61,8 @@ class Mode:
 
 
 class Operator:
-    def __init__(self, env: Envelope, l=1, N=160, logT_in=5.6, conv="saio", lnP_top=None, kscale=1.0, stretch=6.0):
+    def __init__(self, env: Envelope, l=1, N=160, logT_in=5.6, conv="saio", lnP_top=None, kscale=1.0, stretch=6.0,
+                 tdc_Xmax=1e3, tdc_tscale=1.0, tdc_alpha=None):
         self.env, self.l, self.N, self.conv = env, l, N, conv
         pr = env.prof
         p = env.p
@@ -122,10 +123,12 @@ class Operator:
         dg = np.diag
         # variable blocks: 0 xi(=xi_r/R), 1 ur(=u_r td/R), 2 uh, 3 d(=rho'/rho), 4 e(=s'/cp)
         # helpers: pi = p'/P = G1 d + chiT gam e ; tau = T'/T = G3m1 d + gam e
-        Pi = [Z, Z, Z, dg(G1), dg(chiT * gam)]
-        Tau = [Z, Z, Z, dg(G3m1), dg(gam)]
-        A = [[Z] * 5 for _ in range(5)]
-        B = [[Z] * 5 for _ in range(5)]
+        nb = 6 if conv == "tdc" else 5   # block 5 (tdc only): f = Lagrangian delta F_c / F_c (radial)
+        self.nb = nb
+        Pi = [Z, Z, Z, dg(G1), dg(chiT * gam)] + [Z] * (nb - 5)
+        Tau = [Z, Z, Z, dg(G3m1), dg(gam)] + [Z] * (nb - 5)
+        A = [[Z] * nb for _ in range(nb)]
+        B = [[Z] * nb for _ in range(nb)]
         # (1) lambda xi = ur
         B[0][0] = I
         A[0][1] = I
@@ -135,29 +138,50 @@ class Operator:
         A[1][2] = dg(R * L2 / r)
         # (3) radial momentum: lambda ur = (td^2/R) [ -(1/rho)(P dpi/dr + pi dP/dr) - g d ]
         B[2][1] = I
-        for k in range(5):
+        for k in range(nb):
             A[2][k] = (td2 / R) * (-(dg(P / rho) @ Dr @ Pi[k]) - dg(P * dlnPdr / rho) @ Pi[k])
         A[2][3] = A[2][3] - dg(td2 / R * g)
         if l == 0:
             A[2][0] = A[2][0] + dg(4 * np.pi * G * rho * td2)
         # (4) horizontal momentum
         B[3][2] = I
-        for k in range(5):
+        for k in range(nb):
             A[3][k] = -(td2 / R) * dg(P / (rho * r)) @ Pi[k]
         # (5) energy: lambda e = td [ -u_r (nab-nad) dlnP/dr - divF'/(rho T cp) + xi_r * conv term ]
         B[4][4] = I
         A[4][1] = dg(-R * (nab - nad) * dlnPdr)
         # F'_r = -K T dtau/dr + Frad0 [ (4-kT) tau - (1+kr) d ]
-        Fr = [-(dg(K * T) @ Dr @ Tau[k]) + dg(Frad0 * (4 - kT)) @ Tau[k] for k in range(5)]
+        Fr = [-(dg(K * T) @ Dr @ Tau[k]) + dg(Frad0 * (4 - kT)) @ Tau[k] for k in range(nb)]
         Fr[3] = Fr[3] - dg(Frad0 * (1 + kr))
         if conv == "dLc":
             # delta L_c = 0  ->  F_c,r' = -xi_r dF_c0/dr  (radial Eulerian conv. flux), horizontal part ignored
             Fc0 = Lc / (4 * np.pi * r ** 2)
             dFc0 = CubicSpline(lnPn, Fc0)(lnPn, 1) * dlnPdr
             Fr[0] = Fr[0] + dg(-dFc0 * R)  # Lagrangian delta F_c,r = 0 -> F_c' = -xi dF_c0/dr
-        divF = [Dr @ Fr[k] + dg(2 / r) @ Fr[k] + L2 * dg(K * T / r ** 2) @ Tau[k] for k in range(5)]
+        if conv == "tdc":
+            # simplified local time-dependent convection (Unno-type relaxation):
+            # (1 + lambda tau_c) f = f_QS,  f_QS from MLT F_c ~ rho^1/2 T P^1/2 (nab-nad)^3/2
+            Fc0 = Lc / (4 * np.pi * r ** 2)
+            dFc0 = CubicSpline(lnPn, Fc0)(lnPn, 1) * dlnPdr
+            Fr[0] = Fr[0] + dg(-dFc0 * R)
+            Fr[5] = Fr[5] + dg(Fc0)
+            lagT = [Tau[k] for k in range(nb)]; lagT[0] = lagT[0] + dg(R * dlnT_dr)
+            lagP = [Pi[k] for k in range(nb)]; lagP[0] = lagP[0] + dg(R * dlnPdr)
+            lagR = [Z] * nb; lagR[3] = I; lagR[0] = dg(R * dlnrho_dr)
+            sad = nab - nad
+            X = np.where((Lc / Lr > 1e-3) & (sad > 0), np.minimum(1.5 / np.maximum(sad, 1e-30), tdc_Xmax), 0.0)
+            Hp_n, vc_n = sp("Hp"), np.maximum(sp("vc"), 1.0)
+            alp = env.p.alpha if tdc_alpha is None else tdc_alpha
+            tauc = tdc_tscale * alp * Hp_n / vc_n
+            self.store.update(tauc=tauc, X=X)
+            B[5][5] = dg(tauc / td)
+            A[5][5] = -I
+            for k in range(5):
+                dnab = dg(1 / dlnPdr) @ (Dr @ lagT[k] - dg(nab) @ Dr @ lagP[k])
+                A[5][k] = 0.5 * lagR[k] + lagT[k] + 0.5 * lagP[k] + dg(X) @ dnab
+        divF = [Dr @ Fr[k] + dg(2 / r) @ Fr[k] + L2 * dg(K * T / r ** 2) @ Tau[k] for k in range(nb)]
         coef = dg(kscale * td / (rho * T * Cp))
-        for k in range(5):
+        for k in range(nb):
             A[4][k] = A[4][k] - coef @ divF[k]
         if conv == "saio":
             A[4][0] = A[4][0] + dg(kscale * td / (rho * T * Cp) * ddivFc_dr * R)
@@ -180,7 +204,7 @@ class Operator:
         rr = row(4, top_i)
         A[rr] = 0
         B[rr] = 0
-        for k in range(5):
+        for k in range(nb):
             A[rr, k * n:(k + 1) * n] += Fr[k][top_i] / Frad0[top_i]
             A[rr, k * n + top_i] -= 4 * np.diag(Tau[k])[top_i]
         A[rr, 0 * n + top_i] += -2 * R / r[top_i] - 4 * R * dlnT_dr[top_i]
@@ -248,7 +272,7 @@ def radial_periods(env: Envelope, N=160, logT_in=6.3, nmodes=3):
 
 
 def find_ocm(env: Envelope, l=1, Ns=(200, 240), logT_in=4.5, tau_top=0.01, stretch=6.0,
-             conv="saio", tol=0.04, max_abs=4.0):
+             conv="saio", tol=0.04, max_abs=4.0, min_eta=0.0, **kw):
     """Oscillatory convective modes converged between two resolutions.
 
     Returns a list of dicts (lam, omega_r, eta, period_days, frac_outer) sorted by
@@ -258,9 +282,9 @@ def find_ocm(env: Envelope, l=1, Ns=(200, 240), logT_in=4.5, tau_top=0.01, stret
     lnPt = float(np.interp(np.log(tau_top), np.log(pr["tau"]), pr["lnP"]))
     sols = []
     for N in Ns:
-        op = Operator(env, l=l, N=N, logT_in=logT_in, lnP_top=lnPt, stretch=stretch, conv=conv)
+        op = Operator(env, l=l, N=N, logT_in=logT_in, lnP_top=lnPt, stretch=stretch, conv=conv, **kw)
         w, v = op.solve()
-        sel = (np.abs(w) < max_abs) & (w.imag > 0.02) & (w.real > 0.0)
+        sel = (np.abs(w) < max_abs) & (w.imag > 0.02) & (w.real > min_eta)
         sols.append((w[sel], v[:, sel], op))
     (w1, _, _), (w2, v2, op2) = sols[0], sols[1]
     out = []
