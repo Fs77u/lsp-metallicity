@@ -1,40 +1,57 @@
-# lsp-massloss
+# lsp-metallicity
 
-赤色巨星の長周期二次変光（LSP）を「質量放出のエンジン」として説明する理論の検証用リポジトリ。
+Code, pre-registrations and reports behind the preprint
+**"Evidence that long secondary periods are more common in metal-poor Galactic red giants"** (S. Fukumoto, 2026; arXiv identifier to be added).
 
-## 本線の構成
+**Main result.** At fixed luminosity, metal-poor Galactic red giants are more likely to show a long secondary period (LSP).
+With APOGEE DR17 [Fe/H] the pre-registered logit slope is β = −0.36 ± 0.12 dex⁻¹ (2,723 stars); with Gaia XP metallicities for
+174,290 long-period variables β = −0.44 ± 0.02; globular clusters give the same sign (β = −1.05 ± 0.23). A metallicity bias tied to
+variability amplitude cannot be fully excluded, and the physical cause of the effect is open. See `paper/` for the full text and caveats.
 
-| 段 | 内容 | 状態 |
-|---|---|---|
-| 1 | Gaia DR4 LPVカタログ×金属量の粗い集計（同光度でのLSP出現率の金属量依存） | 完了（[レポート](docs/stage1_report.md)） |
-| 2 | OGLE-III 整数比超過の再現（旧スクリプト消失のため作り直し） | 未着手 |
-| 3 | 選択関数込み階層ロジスティック回帰（注入回収テスト） | 未着手 |
-| 4 | ガス殻3変数力学モデル | 第1版 `theory/`（結論と予測は theory/README.md） |
-| 5 | 母集団合成 | 未着手 |
+**About the name.** The repository was created as `lsp-massloss` to test the idea that LSPs drive mass loss from red giants.
+That idea, and several others, were rejected along the way (`docs/hypothesis_status.md`); the result that survived is the metallicity
+dependence, so the repository was renamed. The Python package keeps its original name `lspml`.
 
-宝くじ枠（Gaia DR4 異常検知）は `anomaly/` に別系統で置く。
+**AI use.** The research question, hypotheses, tests, analysis code, figures and text were produced with large language models
+(Anthropic Claude; Google Gemini for ideas and critical review). The author, a non-specialist, set the aims and approved choices.
+Details are in the paper's acknowledgements. Prompts and Gemini replies are in `gemini/`.
 
-## 使い方
+## Layout
+
+| Path | Contents |
+|---|---|
+| `paper/` | LaTeX source, bibliography, figure scripts and referee responses. Build: `pdflatex main; bibtex main; pdflatex main; pdflatex main` with the A&A class (`aa.cls`, `linenoaa.sty`, not included). |
+| `docs/` | Reports for every analysis step (`stage*_report.md`), the pre-registrations written before the data were examined (`preregistration_*.md`, `stage*_prereg.md`), the decision log and a literature check. Reports are in Japanese. |
+| `scripts/` | Analysis scripts, one folder per step. Some scripts contain absolute paths such as `/home/user/lsp-massloss`; clone the repository there or edit the path. |
+| `lspml/` | Shared code: Gaia DR4 column mapping, LSP classification, regression helpers. |
+| `results/` | Tables and figures produced by the scripts (large inputs are not committed; scripts re-download them from the Gaia, SDSS and OGLE archives). |
+| `theory/` | Exploratory envelope models (oscillatory convective modes, thermostat layer). Not part of the paper's claims. |
+| `anomaly/` | A separate side project: anomaly detection in Gaia DR4 (not used in the paper). |
+| `gemini/` | Prompts, logs and checks from the Gemini runs. |
+| `tests/` | Unit tests (`python -m pytest -q tests`). |
+
+## Where the paper's numbers come from
+
+See the table in `paper/README.md`. Pre-registration commits cited in the paper: 994deea (APOGEE), 14ab9e3 (populations),
+64e7d0a (clusters and wide binaries), 45e088b (APOGEE visits), c8543aa and 39a891f (open and globular clusters), 836a2db (amplitude bias).
+
+## Reproducing the first step
 
 ```bash
 pip install -r requirements.txt
-python scripts/00_discover_schema.py      # DR4のテーブル定義を results/schema/ に記録
-python scripts/01_fetch_dr4_lpv.py        # 3 kpc 体積制限サンプル → data/（コミットしない）
-python scripts/01b_fetch_xgboost_mh.py    # 検証用 [M/H]（APOGEE 学習 XGBoost）
-python scripts/02_lsp_metallicity_tally.py --strict      # 主: GSP-Spec 品質フラグ厳格版
-python scripts/02_lsp_metallicity_tally.py --mh xgboost  # 主な検証
-python scripts/02_lsp_metallicity_tally.py               # 参考: フラグなし GSP-Spec
-python scripts/02_lsp_metallicity_tally.py --mh gspphot  # 参考
-python scripts/03_validate_mh.py                         # 金属量の信頼性比較
+python scripts/00_discover_schema.py      # record the DR4 table definitions in results/schema/
+python scripts/01_fetch_dr4_lpv.py        # 3 kpc volume-limited sample -> data/ (not committed)
+python scripts/01b_fetch_xgboost_mh.py    # XP [M/H] (XGBoost trained on APOGEE)
+python scripts/02_lsp_metallicity_tally.py --mh xgboost
 python -m pytest -q tests
 ```
 
-Gaia アーカイブ（gea.esac.esa.int）への接続が必要。クラウド環境は「lsp-massloss」を使う。
+Needs access to the Gaia archive (gea.esac.esa.int).
 
-## ドキュメント
+---
 
-- [docs/decision_log.md](docs/decision_log.md) 決定ログ
-- [docs/observed_facts.md](docs/observed_facts.md) 観測事実一覧
-- [docs/hypothesis_status.md](docs/hypothesis_status.md) 仮説状態表
-- [docs/stage1_report.md](docs/stage1_report.md) 第1段レポート
-- [docs/stage2_metal_report.md](docs/stage2_metal_report.md) 第2段 金属量効果の検証
+### 日本語の概要
+
+赤色巨星の長周期二次変光（LSP）が、同じ明るさなら金属の少ない星ほど起きやすいことを示した論文のコード・事前登録・レポート一式です。
+最初は「LSPは質量放出のエンジン」という仮説を調べるために作ったので旧名は `lsp-massloss` でしたが、その仮説は否定され、残った結論（金属量依存）に合わせて改名しました。
+各段階のレポートは `docs/` にあります（日本語）。古い仮説の記述は経緯として残してあり、現在の結論は `paper/` が正です。

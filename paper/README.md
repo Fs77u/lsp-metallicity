@@ -1,12 +1,11 @@
-# Paper draft: metal-poor red giants are more likely to show LSPs
+# Paper: metal-poor red giants are more likely to show LSPs
 
-Final pre-submission draft (2026-12-16) for A&A (English, LaTeX). Compile with the A&A class `aa.cls` and `aa.bst`
-(not included; download from the A&A author pages), e.g. `latexmk -pdf main.tex`.
+arXiv version (2026-12-16), in the A&A style (English, LaTeX). Compile with the A&A class `aa.cls`, `linenoaa.sty` and `aa.bst`
+(not included; download from the A&A author pages): `pdflatex main; bibtex main; pdflatex main; pdflatex main`
+(`latexmk -halt-on-error` can stop on the first pass with an "Output loop" error).
 
-- `main.tex` — text. Placeholders: author, affiliation, AI-use statement.
-  Compiled without errors (13 pages) with a stand-in class (article + natbib + plainnat) because `aa.cls`
-  is not in TeX Live and the A&A site was not reachable; layout must be rechecked with the real class.
-- `refs.bib` — references. arXiv-only entries and `Ferraro2006` must be checked on ADS before submission.
+- `main.tex` — text. Author: Shoya Fukumoto (independent researcher); AI use is described in the acknowledgements.
+- `refs.bib` — references, checked against arXiv metadata and publisher pages on 2026-12-16.
 - `make_figures.py` — draws Figs. 1, 3, 4, 5 (`python paper/make_figures.py`; Fig. 3/5 read `figures/*.csv`).
 - `figures/` — Figs. 2 and 6 are copied from the analysis branches.
 - `referee_round2.md` — two harsh referee passes and an external report, with responses.
@@ -30,11 +29,12 @@ Final pre-submission draft (2026-12-16) for A&A (English, LaTeX). Compile with t
 | 6 discussion | #15 (astrometry), #19 (O vs Mg), #23 (thermostat), #5 (IR excess) |
 | Appendix A | #1 `docs/stage2_metal_report.md`, #18 |
 
-PRs #18–#26 were still open when this draft was written; the figures were copied from their branches.
 
 ## arXiv version (2026-12-16)
 - Compiled with the real `aa.cls` (A&A package v9.x, with `linenoaa.sty`; both bundled in the arXiv tarball, not in this repo): 12 pages, no errors or overfull boxes.
   Build: `pdflatex main; bibtex main; pdflatex main; pdflatex main`. The tarball contains `main.tex`, `main.bbl`, `aa.cls`, `linenoaa.sty`, `figures/`.
 - Preprint header ("Preprint, not peer reviewed"), line numbers off, placeholder e-mail removed.
 - References checked against arXiv metadata and publisher pages: CourtneyBarrer2026, Pawlak2023 (now A&A 682, A88, 2024), Pinsonneault2025, Trabucchi2025, Ahmad2025 updated; Mowlavi2026 in press; five 2026 preprints still unpublished.
-- Author: Shoya Fukumoto (independent researcher). Before posting: make this repository public (the paper cites it for code and pre-registrations).
+
+## Status
+All analysis branches cited above are merged into the default branch together with this version. The repository was renamed from `lsp-massloss` to `lsp-metallicity` (old URLs redirect).
