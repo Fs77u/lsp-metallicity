@@ -57,3 +57,9 @@ BG と同じ比較を APOGEE DR17 の [Fe/H] で行い、看板の APOGEE 値に
 - 変種: + APOGEE TEFF（温度）、[Fe/H] > −1.5 の団のみ、M_H を使う、SNR > 100。
 - 参考（記述）: 同じ団の APOGEE 非変光巨星（団中心から rmax 以内、VHELIO が団の速度と 3σ_cl + 5 km/s 以内、Gaia EDR3 固有運動が団と 1 mas/yr 以内、
   DR4 LPV 表に無い）の [Fe/H] 中央値を基準にした Δ = FE_H(LPV) − 中央値 の、LSP 星・非 LSP 星それぞれの平均（LPV 一般が低く読まれるか）。
+
+## 追記 3（2026-12-16 12:25 UTC、BA の主結果を見た後。事前登録外の頑健性確認として扱う）
+球状星団では AGB 星の Fe I 由来 [Fe/H] が RGB 星より 0.1〜0.2 dex 低く出る例が知られている（Lapenna+2015 M62、Mucciarelli+2019 NGC 6752）。
+LSP 星と非 LSP 星で AGB/RGB の混ざり方が違えば δ に混入しうるので、BG（XP）と BA（APOGEE）に次の変種を足す:
+(a) 光度ビンを 0.25 等に細かく、(b) 温度（XP: teff_xgboost、APOGEE: TEFF）を共変量、(c) APOGEE は LOGG も、
+(d) RGB 先端より明るい星だけ（M_RP < −4.1、ほぼ AGB のみ）、(e) 先端より暗い星だけ。あわせて、光度と団をそろえたときの LSP 星と非 LSP 星の温度差（AGB の割合の目安）を出す。
