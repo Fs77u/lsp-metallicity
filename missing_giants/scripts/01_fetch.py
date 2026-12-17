@@ -33,17 +33,20 @@ def fetch(lo, hi, depth=0):
     f = CACHE / f"{lo}_{hi}.parquet"
     if f.exists():
         return pd.read_parquet(f)
-    for _ in range(3 if depth < 4 else 6):
+    for _ in range(3 if depth < 6 else 6):
         try:
             df = run(Q.format(lo=lo, hi=hi), sync=True).to_pandas()
+            if len(df) >= 50000:  # sync results are capped at 50,000 rows: split the range
+                print(depth, lo, "row cap, splitting", flush=True)
+                break
             df.to_parquet(f)
             return df
         except Exception as e:  # noqa: BLE001
             msg = str(e)
             print(depth, lo, msg[-120:].replace("\n", " "), flush=True)
-            if depth < 4 and ("time" in msg.lower() or "abort" in msg.lower() or "limit" in msg.lower()):
+            if depth < 6 and ("time" in msg.lower() or "abort" in msg.lower() or "limit" in msg.lower()):
                 break
-    if depth >= 4:
+    if depth >= 6:
         return None
     mid = (lo + hi) // 2
     a, b = fetch(lo, mid, depth + 1), fetch(mid, hi, depth + 1)
