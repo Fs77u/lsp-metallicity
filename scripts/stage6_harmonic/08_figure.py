@@ -28,7 +28,7 @@ g = pd.read_csv(R / 'gaia_stars.csv'); g = g[(g.M_RP > -3.8) & (g.M_RP < -2)].dr
 gf = pd.read_csv(R / 'gaia_fits.csv').iloc[0]
 partial(ax[1], g, 'mh_xgboost', 'Rd ~ mh_xgboost + lA + ls + M_RP + lP + bprp + E', [-2.5, -1, -0.7, -0.5, -0.35, -0.2, 0, 0.6],
         f'(b) Milky Way, Gaia DR4 G  (n={len(g)})\nslope {gf.b:+.3f}±{gf.se:.3f} /dex (preregistered: {gf.verdict_primary})', '[M/H] (XGBoost)', '#c0392b')
-c = pd.read_csv(R / 'gc_stars.csv'); cf = pd.read_csv(R / 'gc_fit.csv').iloc[0]
+c = pd.read_csv(R / 'gc_ext_stars.csv'); cf = pd.read_csv(R / 'gc_ext_fit.csv').iloc[0]
 partial(ax[2], c, 'feh', 'Rd ~ feh + lA + ls + M_RP + lP', [-2.5, -1.8, -1.4, -1.0, 0],
         f'(c) Globular clusters, Gaia DR4  (n={len(c)}, {cf.n_cl} GCs)\nslope {cf.b:+.3f}±{cf.se:.3f} /dex', 'cluster [Fe/H]', '#7d3c98')
 if bul:
