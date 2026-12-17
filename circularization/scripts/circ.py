@@ -14,6 +14,17 @@ def strict_gspspec(flags, n=13):
     return f.str.len().ge(n) & f.str[:n].str.fullmatch("0" * n)
 
 
+def dr4_gspspec_ok(flags, relaxed=False):
+    """DR4 GSP-Spec parameter flags (Palicio+2026, arXiv:2612.03724, Table F.4).
+    Positions 0-2 (vbroad-induced bias) are never 0 for SB1 binaries (orbital smearing of
+    the combined spectrum), so they are not used.  Strict: positions 3-11 all 0.
+    Relaxed: positions 3-7 <= 1 and positions 8-11 = 0.  (Deviation 1, docs/deviations.md)"""
+    f = flags.astype(str)
+    if not relaxed:
+        return f.str[3:12].eq("0" * 9)
+    return f.str[3:8].str.fullmatch("[01]{5}").fillna(False) & f.str[8:12].eq("0000")
+
+
 def base_sample(df):
     m = df.solution_type.isin(["SB1", "AstroSpectroSB1", "EclipsingSpectroSB1"])
     m &= df.period.between(PMIN, PMAX)
@@ -32,7 +43,7 @@ def with_system(df, system, relaxed=False):
         d["teff"] = d.teff_gspspec
         d["logg"] = d.logg_gspspec
         d["mh"] = d.mh_gspspec_calib.fillna(d.mh_gspspec)
-        ok = strict_gspspec(d.flags_gspspec, 7 if relaxed else 13)
+        ok = dr4_gspspec_ok(d.flags_gspspec, relaxed)
     elif system == "xgboost":
         d["teff"], d["logg"], d["mh"] = d.teff_xgboost, d.logg_xgboost, d.mh_xgboost
         ok = pd.Series(True, index=d.index)

@@ -75,6 +75,9 @@ def main():
             for k in ("multi", "trend", "pair1", "pair2"):
                 d["in_" + k] = d.groupby("source_id")["id_" + k].transform(lambda s: s.notna().any())
             d = d.drop(columns=[c for c in d if c.startswith("id_")]).drop_duplicates("source_id")
+            for c in d.columns:  # 64-bit flag words do not fit int64
+                if d[c].dtype == object or c in ("flags", "bit_index"):
+                    d[c] = d[c].astype(str)
             d.to_parquet(f)
         parts.append(d)
         print(f"chunk {i+1}/{NCH}: {len(d)} rows", flush=True)
