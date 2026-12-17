@@ -1,0 +1,85 @@
+\documentclass[RNAAS]{aastex631}
+
+\newcommand{\mh}{[M/H]}
+
+\begin{document}
+
+\title{Variability-induced metallicity errors do not explain the missing metal-rich luminous red giants}
+
+\author{Shoya Fukumoto}
+\affiliation{Independent researcher}
+
+\begin{abstract}
+\citet{Lu2026} found that red giants brighter than the red clump are strongly underrepresented at
+$\mh \gtrsim 0.4$. Brighter giants vary more, and Gaia XP metallicities of more variable stars are biased low, so
+luminous metal-rich giants could migrate to lower metallicity bins. I tested this explanation with pre-registered criteria on
+Gaia DR3 giants with XP metallicities. The deficit is reproduced: within 2\,kpc the upper-giant fraction at
+$\mh\geq0.4$ is $0.25\pm0.03$ of that at solar metallicity. Restricting to photometrically quiet stars deepens the deficit instead of removing it. The deficit begins just above the clump, about 3\,mag
+fainter than the level where variability becomes common. Inside 105 metal-rich open clusters, upper-giant members are read only $0.020\pm0.010$\,dex lower than
+clump and lower-giant members. Because the main test had too few quiet stars, the pre-registered overall verdict is inconclusive. Still, no test supports the bias, and the deficit persists with APOGEE metallicities.
+\end{abstract}
+
+\section{Motivation}
+In open clusters, XP metallicities \citep{Andrae2023} of more strongly varying stars are lower, by
+$-0.23$ to $-0.29$\,dex per dex of variability amplitude (Fukumoto 2026, in prep.). Giants become more variable toward the top
+of the red giant branch (RGB). \citet{Lu2026} did not consider variability, and they note that misclassification of the most metal-rich giants
+cannot be excluded. If luminous metal-rich giants are read too low, the top metallicity bin loses them selectively.
+
+\section{Data and tests}
+I followed \citet{Lu2026} as closely as possible. I used Gaia DR3 \citep{GaiaDR3} photometry and parallaxes ($\varpi/\sigma_\varpi>5$, RUWE$<1.1$,
+no non-single-star solution) with XGBoost \mh. I corrected extinction with a coarse 3D map built from Gaia GSP-Phot $A_0$ and applied their giant
+box, $1<(G_{\rm BP}-G_{\rm RP})_0<3$, $(M_G)_0<2.8(G_{\rm BP}-G_{\rm RP})_0-0.5$. The Gaia archive was slow at the time, so bins with
+$\mh<0.4$ use 16\% of the sky (326 of 2048 source\_id ranges, fixed before any data were examined). The $\mh\geq0.4$ bin is all-sky.
+In each bin I took the clump locus $c_{\rm RC}$ as the peak of $c=(M_G)_0-2.8(G_{\rm BP}-G_{\rm RP})_0$. I defined upper giants
+($c<c_{\rm RC}-0.5$), clump and lower RGB. The deficit index $D$ is the upper-giant fraction at $\mh\geq0.4$ divided by that at
+$0.0\leq\mh<0.1$. The variability index $r$ is the per-epoch $G$ scatter, $\sqrt{N_{\rm obs}}/(\mathrm{flux/error})$, divided by
+its 20th percentile among clump and lower-RGB stars of the same $G$. ``Quiet'' means $r<1.5$.
+
+The pre-registered tests were T1 (does $D$ rise by $\geq0.2$ toward unity for quiet stars?), T2 (does the deficit begin where
+variability becomes common?) and T3 (are upper-giant members of open clusters with $\mh_{\rm cl}\geq-0.1$ read $\geq0.1$\,dex lower
+than clump and lower-RGB members?). For T3 I used the Unified Cluster Catalogue \citep{Perren2023} with membership probability $\geq0.7$.
+The plan, code and all results are public at \url{https://github.com/Fs77u/lsp-metallicity} (directory \texttt{missing\_giants}).
+
+\section{Results}
+The deficit is reproduced. Within 2\,kpc, $D=0.25\pm0.03$ (1561 stars at $\mh\geq0.4$, 92 upper giants). Within 1\,kpc only one of
+160 such stars is an upper giant (Figure~\ref{fig:1}a).
+
+\textbf{T1.} Quiet stars give $D=0.14\pm0.03$, a change of $-0.11\pm0.03$ instead of the predicted $\geq+0.2$. Only 22 quiet upper
+giants remain in the top bin, fewer than the pre-registered minimum of 30, so T1 is formally inconclusive. With $r<2$
+(57 stars) the change is $-0.04\pm0.02$, and the bias explanation is not supported. On 16\% of the sky to 4\,kpc, where the deficit itself
+is weaker ($D=0.85\pm0.05$), the changes are $+0.03\pm0.07$ and $-0.07\pm0.03$ (inconclusive).
+
+\textbf{T2.} Relative to solar metallicity, the luminosity function at $\mh\geq0.4$ falls below 70\% already at 0.4\,mag above the clump. The fraction of
+variable stars ($r>3$ or the DR3 variability flag) exceeds 20\% only 3.6\,mag above the clump, near the RGB tip (Figure~\ref{fig:1}b). The
+3.2\,mag offset does not support the bias explanation.
+
+\textbf{T3.} In 105 metal-rich clusters, the 608 upper-giant members are offset by $\delta_U=-0.020\pm0.010$\,dex (cluster bootstrap) from the
+cluster value (Figure~\ref{fig:1}c). Moving stars across a 0.1\,dex bin needs five times more. Within clusters, the offset does scale with variability
+($-0.26$\,dex per dex of $r$), confirming the XP bias. However, typical upper giants have $\log r\approx0.2$, so the bias is too small to empty the top bin.
+
+\textbf{Exploratory.} The same stars matched to APOGEE DR17 \citep{Abdurrouf2022} show the deficit on the APOGEE scale too. Within 2\,kpc, none of
+27 stars with APOGEE $\mh\geq0.4$ is an upper giant, against 17\% at solar metallicity.
+
+\section{Conclusion}
+The pre-registered overall verdict is inconclusive because the main test lacked quiet stars. Every test with enough stars either rejects the
+variability explanation or is neutral, and none supports it. The deficit reported by \citet{Lu2026} survives this check. A
+variability bias of XP metallicities exists, but for ordinary luminous giants it is about 0.02\,dex. It is far too small to remove them
+from the most metal-rich bin.
+
+\begin{figure}[ht!]
+\plotone{fig1.pdf}
+\caption{(a) Upper-giant fraction versus XP \mh\ within 2\,kpc, for all and for quiet stars. Bins below 0.4 use 16\% of the sky,
+and the top bin is all-sky. (b) Luminosity-function ratio of $\mh\geq0.4$ to solar giants, normalized at the clump (orange), and the variable
+fraction among solar giants (grey), versus magnitude above the clump. Dotted lines mark the two onsets. (c) Mean offset of upper-giant members from
+their cluster metallicity; symbol size scales with the number of members. The red line marks the 0.1\,dex needed to empty the top bin.\label{fig:1}}
+\end{figure}
+
+\begin{acknowledgments}
+Use of AI: the question, test design, analysis code, figure and text were produced by Anthropic Claude. The author, a non-specialist,
+chose the project and approved each step, and takes responsibility for the Note. This work used Gaia (ESA/DPAC), SDSS-IV APOGEE and the UCC.
+\end{acknowledgments}
+
+\bibliographystyle{aasjournal}
+\bibliography{refs}
+
+\end{document}
