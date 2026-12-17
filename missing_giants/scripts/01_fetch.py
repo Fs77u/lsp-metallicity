@@ -2,7 +2,8 @@
 
 Mirrors Lu et al. 2026 (arXiv:2608.06204) II.1: Gaia DR3 photometry/astrometry, parallax_over_error > 5,
 d < 4 kpc, Andrae+2023 XGBoost [M/H] (external.xgboost_table1). Loose pre-cuts here (observed BP-RP > 1,
-observed M_G < 4); the exact giant selection is done after the extinction correction (02_build.py).
+observed M_G < 4, XGBoost logg < 3.8 -- the logg pre-cut makes the join ~3x faster; giants of the
+Lu+2026 CMD box have logg < 3.6); the exact giant selection is done after the extinction correction (02_build.py).
 The sky is split into NCH source_id ranges (anonymous TAP jobs stop at ~60 s); a range that fails is split in two.
 Output: missing_giants/data/giants_dr3.parquet
 """
@@ -17,14 +18,14 @@ sys.path.insert(0, str(ROOT))
 from lspml.tap import run  # noqa: E402
 
 SID_MAX = 6_917_528_997_577_384_320
-NCH = 2048
+NCH = 512
 D = ROOT / "missing_giants" / "data"
 CACHE = D / "chunks"
 Q = """SELECT g.source_id, g.l, g.b, g.parallax, g.parallax_error, g.phot_g_mean_mag, g.phot_bp_mean_mag,
  g.phot_rp_mean_mag, g.phot_g_mean_flux_over_error, g.phot_g_n_obs, g.phot_rp_mean_flux_over_error, g.phot_rp_n_obs,
  g.ruwe, g.phot_variable_flag, g.non_single_star, x.mh_xgboost, x.teff_xgboost, x.logg_xgboost
-FROM gaiadr3.gaia_source AS g JOIN external.xgboost_table1 AS x ON x.source_id=g.source_id
-WHERE g.source_id >= {lo} AND g.source_id < {hi} AND g.parallax > 0.25 AND g.parallax_over_error > 5
+FROM external.xgboost_table1 AS x JOIN gaiadr3.gaia_source AS g ON x.source_id=g.source_id
+WHERE x.source_id >= {lo} AND x.source_id < {hi} AND x.logg_xgboost < 3.8 AND g.parallax > 0.25 AND g.parallax_over_error > 5
  AND g.bp_rp > 1.0 AND g.parallax < 100*POWER(10.0,(4-g.phot_g_mean_mag)/5.0)"""
 
 
