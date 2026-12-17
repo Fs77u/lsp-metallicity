@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from lspml.tap import run  # noqa: E402
 
 SID_MAX = 6_917_528_997_577_384_320
-NCH = 512
+NCH = 2048
 D = ROOT / "missing_giants" / "data"
 CACHE = D / "chunks"
 Q = """SELECT g.source_id, g.l, g.b, g.parallax, g.parallax_error, g.phot_g_mean_mag, g.phot_bp_mean_mag,
@@ -53,14 +53,28 @@ def fetch(lo, hi, depth=0):
     return pd.concat([x for x in (a, b) if x is not None], ignore_index=True)
 
 
-def main():
-    CACHE.mkdir(parents=True, exist_ok=True)
-    edges = [SID_MAX * k // NCH for k in range(NCH)] + [SID_MAX + 1]
-    with ThreadPoolExecutor(12) as ex:
-        res = list(ex.map(lambda k: fetch(edges[k], edges[k + 1]), range(NCH)))
+EDGES = [SID_MAX * k // NCH for k in range(NCH)] + [SID_MAX + 1]
+
+
+def assemble(ks, out):
+    res = [fetch(EDGES[k], EDGES[k + 1]) if (CACHE / f"{EDGES[k]}_{EDGES[k + 1]}.parquet").exists() else None for k in ks]
     df = pd.concat([r for r in res if r is not None], ignore_index=True).drop_duplicates("source_id")
-    df.to_parquet(D / "giants_dr3.parquet")
-    print("rows", len(df), "missing chunks", sum(r is None for r in res))
+    df.to_parquet(out)
+    print(out.name, "rows", len(df), "chunks", sum(r is not None for r in res), "/", len(ks), flush=True)
+
+
+def main():
+    # The Gaia archive answers slowly (~40 s per 1/2048 of the sky), so the chunks with k % 4 == 0 (a fixed,
+    # data-blind quarter of the sky, interleaved in source_id = HEALPix order) are fetched first and assembled
+    # into giants_dr3_q1.parquet; the rest follow and giants_dr3.parquet is the full sky.
+    CACHE.mkdir(parents=True, exist_ok=True)
+    order = [k for k in range(NCH) if k % 4 == 0] + [k for k in range(NCH) if k % 4]
+    with ThreadPoolExecutor(10) as ex:
+        list(ex.map(lambda k: fetch(EDGES[k], EDGES[k + 1]), order[:NCH // 4]))
+    assemble(order[:NCH // 4], D / "giants_dr3_q1.parquet")
+    with ThreadPoolExecutor(10) as ex:
+        list(ex.map(lambda k: fetch(EDGES[k], EDGES[k + 1]), order[NCH // 4:]))
+    assemble(range(NCH), D / "giants_dr3.parquet")
 
 
 if __name__ == "__main__":
