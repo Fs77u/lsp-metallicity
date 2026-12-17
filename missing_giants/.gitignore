@@ -1,1 +1,6 @@
 data/
+rnaas/*.aux
+rnaas/*.log
+rnaas/*.blg
+rnaas/*.out
+rnaas/*.tar.gz

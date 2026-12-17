@@ -1,0 +1,28 @@
+\begin{thebibliography}{}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\href{#1}{#1}}
+\providecommand{\dodoi}[1]{doi:~\href{http://doi.org/#1}{\nolinkurl{#1}}}
+\providecommand{\doeprint}[1]{\href{http://ascl.net/#1}{\nolinkurl{http://ascl.net/#1}}}
+\providecommand{\doarXiv}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{https://arxiv.org/abs/#1}}}
+
+\bibitem[{{Abdurro'uf} {et~al.}(2022)}]{Abdurrouf2022}
+{Abdurro'uf}, {et~al.} 2022, ApJS, 259, 35
+
+\bibitem[{{Andrae} {et~al.}(2023){Andrae}, {Rix}, \& {Chandra}}]{Andrae2023}
+{Andrae}, R., {Rix}, H.-W., \& {Chandra}, V. 2023, ApJS, 267, 8
+
+\bibitem[{{Gaia Collaboration} {et~al.}(2023){Gaia Collaboration}, {Vallenari},
+  {et~al.}}]{GaiaDR3}
+{Gaia Collaboration}, {Vallenari}, A., {et~al.} 2023, A\&A, 674, A1
+
+\bibitem[{{Lu} {et~al.}(2026){Lu}, {Howell}, {Pinsonneault}, {Casey},
+  {Fern{\'a}ndez-Trincado}, \& {M{\'e}ndez Delgado}}]{Lu2026}
+{Lu}, Y., {Howell}, M., {Pinsonneault}, M.~H., {et~al.} 2026, arXiv e-prints,
+  arXiv:2608.06204
+
+\bibitem[{{Perren} {et~al.}(2023){Perren}, {Pera}, {Navone}, \&
+  {V{\'a}zquez}}]{Perren2023}
+{Perren}, G.~I., {Pera}, M.~S., {Navone}, H.~D., \& {V{\'a}zquez}, R.~A. 2023,
+  MNRAS, 526, 4107
+
+\end{thebibliography}
