@@ -42,6 +42,9 @@ def boot_gamma(d, nboot, theta0, fn=None, seed=3):
 
 def main():
     df = pd.read_parquet(ROOT / "data" / "orbits.parquet")
+    for c in df.columns:
+        if c not in ("solution_type", "flags_gspspec", "flags", "bit_index") and df[c].dtype != bool:
+            df[c] = pd.to_numeric(df[c], errors="coerce")
     base = circ.base_sample(df)
     out = {"n_fetched": len(df), "n_base": len(base)}
     samples = {}

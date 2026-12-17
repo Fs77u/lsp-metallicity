@@ -1,0 +1,78 @@
+{
+ "system": "gspspec",
+ "n": 10066,
+ "gamma_fake_mean": 0.005158213878155408,
+ "gamma_fake_sd": 0.008280931966677814,
+ "reps": [
+  {
+   "rep": 0,
+   "gamma_fake": 0.00601492092933464,
+   "false_ecc_rate": 0.05812417437252312,
+   "false_ecc_rate_metalpoor": 0.06756756756756757,
+   "false_ecc_rate_metalrich": 0.05128205128205128
+  },
+  {
+   "rep": 1,
+   "gamma_fake": 0.012285982646211942,
+   "false_ecc_rate": 0.04579480405107882,
+   "false_ecc_rate_metalpoor": 0.04504504504504504,
+   "false_ecc_rate_metalrich": 0.042232277526395176
+  },
+  {
+   "rep": 2,
+   "gamma_fake": 0.008286314046689652,
+   "false_ecc_rate": 0.05107881990312638,
+   "false_ecc_rate_metalpoor": 0.06531531531531531,
+   "false_ecc_rate_metalrich": 0.033182503770739065
+  },
+  {
+   "rep": 3,
+   "gamma_fake": -0.01598304808241753,
+   "false_ecc_rate": 0.059885512989872304,
+   "false_ecc_rate_metalpoor": 0.06981981981981981,
+   "false_ecc_rate_metalrich": 0.07088989441930618
+  },
+  {
+   "rep": 4,
+   "gamma_fake": 0.00029402769267238764,
+   "false_ecc_rate": 0.06428885953324527,
+   "false_ecc_rate_metalpoor": 0.0472972972972973,
+   "false_ecc_rate_metalrich": 0.07692307692307693
+  },
+  {
+   "rep": 5,
+   "gamma_fake": 0.004703428275011624,
+   "false_ecc_rate": 0.052840158520475564,
+   "false_ecc_rate_metalpoor": 0.033783783783783786,
+   "false_ecc_rate_metalrich": 0.042232277526395176
+  },
+  {
+   "rep": 6,
+   "gamma_fake": 0.01176710268292691,
+   "false_ecc_rate": 0.057243505063848524,
+   "false_ecc_rate_metalpoor": 0.05405405405405406,
+   "false_ecc_rate_metalrich": 0.06184012066365008
+  },
+  {
+   "rep": 7,
+   "gamma_fake": 0.0006000502215757095,
+   "false_ecc_rate": 0.054601497137824744,
+   "false_ecc_rate_metalpoor": 0.038288288288288286,
+   "false_ecc_rate_metalrich": 0.06787330316742081
+  },
+  {
+   "rep": 8,
+   "gamma_fake": 0.012413197714911067,
+   "false_ecc_rate": 0.05592250110083664,
+   "false_ecc_rate_metalpoor": 0.0472972972972973,
+   "false_ecc_rate_metalrich": 0.05731523378582202
+  },
+  {
+   "rep": 9,
+   "gamma_fake": 0.011200162654637675,
+   "false_ecc_rate": 0.05416116248348745,
+   "false_ecc_rate_metalpoor": 0.06756756756756757,
+   "false_ecc_rate_metalrich": 0.05731523378582202
+  }
+ ]
+}

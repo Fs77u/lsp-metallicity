@@ -7,7 +7,8 @@ the observed eccentricities of the sample's P > 15 d orbits.  The simulated cata
 fitted with the same model; the mean fitted gamma is gamma_fake.
 Usage: python 03_injection.py SYSTEM [NREP]
 """
-import json, sys
+import json, os, sys
+from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -15,11 +16,20 @@ import circ
 import sim_rv
 
 ROOT = Path(__file__).resolve().parents[1]
+NPROC = os.cpu_count()
+
+
+def _one(a):
+    P, k, n, s, et, seed = a
+    return sim_rv.simulate(P, k, n, s, et, np.random.default_rng(seed))
 
 
 def main(system, nrep=10):
     df = pd.read_parquet(ROOT / "data" / "orbits.parquet")
-    d = circ.with_system(circ.base_sample(df), system)
+    b = circ.base_sample(df)
+    d = circ.with_system(b, system)
+    if system == "gspspec" and len(d) < 3000:
+        d = circ.with_system(b, system, relaxed=True)
     N = d.rv_n_good_obs_primary.clip(lower=3).values
     K = d.semi_amplitude_primary.values
     sig = d.semi_amplitude_primary_error.values * np.sqrt(N / 2)
@@ -30,8 +40,10 @@ def main(system, nrep=10):
     gam, fr = [], []
     for rep in range(nrep):
         e_true = np.where(d.period.values < pc, 0.0, rng.choice(ecc_pool, len(d)))
-        e_fit = np.array([sim_rv.simulate(P, k, n, s, et, rng) for P, k, n, s, et in
-                          zip(d.period.values, K, N, sig, e_true)])
+        seeds = rng.integers(0, 2**31, len(d))
+        args = list(zip(d.period.values, K, N, sig, e_true, seeds))
+        with Pool(NPROC) as pool:
+            e_fit = np.array(pool.map(_one, args, chunksize=200))
         s = d.copy()
         s["circ"] = (e_fit < circ.ECIRC).astype(float)
         th, _ = circ.fit(s)

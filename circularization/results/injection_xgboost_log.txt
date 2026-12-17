@@ -1,0 +1,5 @@
+{'rep': 0, 'gamma_fake': 0.000545911566706036, 'false_ecc_rate': 0.05324891432282154, 'false_ecc_rate_metalpoor': 0.05134575569358178, 'false_ecc_rate_metalrich': 0.06074766355140187}
+{'rep': 1, 'gamma_fake': -0.0018743209139053302, 'false_ecc_rate': 0.0506108202443281, 'false_ecc_rate_metalpoor': 0.047619047619047616, 'false_ecc_rate_metalrich': 0.05412772585669782}
+{'rep': 2, 'gamma_fake': -0.000545549973178576, 'false_ecc_rate': 0.054872356832663664, 'false_ecc_rate_metalpoor': 0.060455486542443065, 'false_ecc_rate_metalrich': 0.05451713395638629}
+{'rep': 3, 'gamma_fake': 0.0010505957525557942, 'false_ecc_rate': 0.05121961118551889, 'false_ecc_rate_metalpoor': 0.05134575569358178, 'false_ecc_rate_metalrich': 0.06113707165109034}
+{'rep': 4, 'gamma_fake': -0.00033203862020344903, 'false_ecc_rate': 0.050204959616867564, 'false_ecc_rate_metalpoor': 0.04699792960662526, 'false_ecc_rate_metalrich': 0.05646417445482866}
