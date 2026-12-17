@@ -62,7 +62,7 @@ class Mode:
 
 class Operator:
     def __init__(self, env: Envelope, l=1, N=160, logT_in=5.6, conv="saio", lnP_top=None, kscale=1.0, stretch=6.0,
-                 tdc_Xmax=1e3, tdc_tscale=1.0, tdc_alpha=None):
+                 tdc_Xmax=1e3, tdc_tscale=1.0, tdc_alpha=None, tdc_nonlocal=0.0, tdc_pt=False, tdc_dnad=False):
         self.env, self.l, self.N, self.conv = env, l, N, conv
         pr = env.prof
         p = env.p
@@ -113,6 +113,11 @@ class Operator:
         divFc_s = CubicSpline(lnP, (Lc_spl(lnP, 1) / CubicSpline(lnP, pr["r"] * RSUN)(lnP, 1)) / (4 * np.pi * (pr["r"] * RSUN) ** 2))
         ddivFc_dr = divFc_s(lnPn, 1) * dlnPdr
         Dr = np.diag(dlnPdr * dxdlnP) @ D        # d/dr acting on nodal values
+        self.Dr = Dr
+        wr = np.zeros(N + 1)                      # trapezoid weights in r on the nodes
+        wr[1:] += 0.5 * np.abs(np.diff(r))
+        wr[:-1] += 0.5 * np.abs(np.diff(r))
+        self.wr = wr
         self.store = dict(r=r, rho=rho, P=P, T=T, g=g, nab=nab, nad=nad, K=K, Frad0=Frad0, Lc=Lc,
                           divFc=divFc, logT=np.log10(T), Lr=Lr)
         n = N + 1
@@ -138,15 +143,28 @@ class Operator:
         A[1][2] = dg(R * L2 / r)
         # (3) radial momentum: lambda ur = (td^2/R) [ -(1/rho)(P dpi/dr + pi dP/dr) - g d ]
         B[2][1] = I
+        PiM = list(Pi)   # pressure perturbation seen by the momentum equations (gas + turbulent)
+        if conv == "tdc" and tdc_pt:
+            # turbulent pressure P_t = phi P (phi from the equilibrium model, f_turb > 0).
+            # Lagrangian dP_t/P_t = drho/rho + 2 dv/v, dv/v = (f - drho/rho - dT/T)/3 (F_c ~ rho T v^3).
+            # Eulerian P_t'/P = phi * dP_t/P_t - xi_r dP_t/dr / P, with dP_t/dr = phi dP/dr (as in envelope.py)
+            phi_n = sp("phi")
+            lagR_ = [Z] * nb; lagR_[3] = I; lagR_[0] = dg(R * dlnrho_dr)
+            lagT_ = [Tau[k] for k in range(nb)]; lagT_[0] = lagT_[0] + dg(R * dlnT_dr)
+            for k in range(nb):
+                PtL = (1 / 3) * lagR_[k] - (2 / 3) * lagT_[k] + ((2 / 3) * I if k == 5 else Z)
+                PiM[k] = PiM[k] + dg(phi_n) @ PtL
+            PiM[0] = PiM[0] - dg(R * phi_n * dlnPdr)
+            self.store.update(phi=phi_n)
         for k in range(nb):
-            A[2][k] = (td2 / R) * (-(dg(P / rho) @ Dr @ Pi[k]) - dg(P * dlnPdr / rho) @ Pi[k])
+            A[2][k] = (td2 / R) * (-(dg(P / rho) @ Dr @ PiM[k]) - dg(P * dlnPdr / rho) @ PiM[k])
         A[2][3] = A[2][3] - dg(td2 / R * g)
         if l == 0:
             A[2][0] = A[2][0] + dg(4 * np.pi * G * rho * td2)
         # (4) horizontal momentum
         B[3][2] = I
         for k in range(nb):
-            A[3][k] = -(td2 / R) * dg(P / (rho * r)) @ Pi[k]
+            A[3][k] = -(td2 / R) * dg(P / (rho * r)) @ PiM[k]
         # (5) energy: lambda e = td [ -u_r (nab-nad) dlnP/dr - divF'/(rho T cp) + xi_r * conv term ]
         B[4][4] = I
         A[4][1] = dg(-R * (nab - nad) * dlnPdr)
@@ -176,9 +194,29 @@ class Operator:
             self.store.update(tauc=tauc, X=X)
             B[5][5] = dg(tauc / td)
             A[5][5] = -I
+            self.store.update(nu_t=alp * Hp_n * vc_n * (Lc / Lr > 1e-3) / 3)
+            if tdc_dnad:
+                # partial derivatives of ln nabla_ad w.r.t. lnP (fixed T) and lnT (fixed P) from the EOS
+                from .envelope import Micro
+                mic = Micro(env.p.Z, getattr(env.p, "kap_lowT", 1.0))
+                lnT_n, h = np.log(T), 1e-3
+                na = lambda a, b: np.log(mic.state(a, b)["nabla_ad"])  # noqa: E731
+                aP = (na(lnPn + h, lnT_n) - na(lnPn - h, lnT_n)) / (2 * h)
+                aT = (na(lnPn, lnT_n + h) - na(lnPn, lnT_n - h)) / (2 * h)
+            if tdc_nonlocal > 0:
+                # Gough-type non-local averaging of the convective-flux response over the eddy:
+                # dF_c,i = sum_j K_ij F_c0,j f_QS,j / sum_j K_ij F_c0,j,  K = exp(-|r_i-r_j| / (a alpha H_p,i))
+                Lam = tdc_nonlocal * alp * Hp_n
+                wF = self.wr * np.where(Lc / Lr > 1e-3, Fc0, 0.0)
+                Kmat = np.exp(-np.abs(r[:, None] - r[None, :]) / Lam[:, None]) * wF[None, :]
+                Smat = Kmat / np.maximum(Kmat.sum(axis=1, keepdims=True), 1e-300)
+            else:
+                Smat = I
             for k in range(5):
                 dnab = dg(1 / dlnPdr) @ (Dr @ lagT[k] - dg(nab) @ Dr @ lagP[k])
-                A[5][k] = 0.5 * lagR[k] + lagT[k] + 0.5 * lagP[k] + dg(X) @ dnab
+                if tdc_dnad:
+                    dnab = dnab - dg(nad) @ (dg(aP) @ lagP[k] + dg(aT) @ lagT[k])
+                A[5][k] = Smat @ (0.5 * lagR[k] + lagT[k] + 0.5 * lagP[k] + dg(X) @ dnab)
         divF = [Dr @ Fr[k] + dg(2 / r) @ Fr[k] + L2 * dg(K * T / r ** 2) @ Tau[k] for k in range(nb)]
         coef = dg(kscale * td / (rho * T * Cp))
         for k in range(nb):
@@ -219,6 +257,19 @@ class Operator:
         A[rr, 4 * n + bot_i] = 1
         self.A, self.B = A, B
         self.Pi, self.Tau = Pi, Tau
+        self.store.update(Hp=sp("Hp"), vc=sp("vc"))
+
+    def visc_rate(self, vec, nu=None):
+        """First-order damping rate [1/t_dyn] from turbulent viscosity nu [cm^2/s] for eigenvector vec:
+        -t_dyn * int rho nu (|du_r/dr|^2 + l(l+1)|r d(u_h/r)/dr|^2) dV / int rho (|u_r|^2 + l(l+1)|u_h|^2) dV."""
+        n, st = self.N + 1, self.store
+        nu = st["nu_t"] if nu is None else nu
+        ur, uh = vec[n:2 * n], vec[2 * n:3 * n]
+        r, rho, L2 = st["r"], st["rho"], self.l * (self.l + 1)
+        w = self.wr * rho * r ** 2
+        num = np.sum(w * nu * (np.abs(self.Dr @ ur) ** 2 + L2 * np.abs(r * (self.Dr @ (uh / r))) ** 2))
+        den = np.sum(w * (np.abs(ur) ** 2 + L2 * np.abs(uh) ** 2))
+        return -self.tdyn * num / den
 
     def solve(self):
         w, v = eig(self.A, self.B)
@@ -298,7 +349,13 @@ def find_ocm(env: Envelope, l=1, Ns=(200, 240), logT_in=4.5, tau_top=0.01, stret
         xi = v2[:n, j] / op2.store["r"]
         wgt = np.abs(xi) ** 2
         outer = op2.store["logT"] < 4.0
-        out.append(dict(lam=complex(lam), omega_r=float(lam.imag), eta=float(lam.real),
+        extra = {}
+        if "nu_t" in op2.store:
+            extra["visc"] = float(op2.visc_rate(v2[:, j]))
+            tc = op2.store["tauc"] / op2.tdyn
+            ww = wgt * (op2.store["X"] > 0)
+            extra["om_tauc"] = float(np.sum(ww * tc) / max(ww.sum(), 1e-300) * lam.imag)
+        out.append(dict(**extra, lam=complex(lam), omega_r=float(lam.imag), eta=float(lam.real),
                         period_days=float(2 * np.pi * op2.tdyn / lam.imag / 86400),
                         frac_outer=float(wgt[outer].sum() / wgt.sum()), conv_err=float(d / abs(lam))))
     out.sort(key=lambda d: -d["eta"])

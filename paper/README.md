@@ -26,7 +26,7 @@ arXiv version (2026-12-16), in the A&A style (English, LaTeX). Compile with the 
 | 4.7 direct bias tests (APOGEE visits; within-cluster XP; open clusters), Fig. 6 = `figures/fig7_within_clusters.png` | #29 `docs/stage5_visit_report.md`; this branch `docs/stage5_oc_report.md` (`results/stage5_oc/`) |
 | 4.8 Pawlak+2023, APOKASC | #18 `docs/stage3_pawlak_report.md`, Fig. 6 = `results/stage3_pawlak/fig_pawlak_apokasc.png` |
 | 5 limitations | #21 `docs/pillar_referee_review.md`, #22 (C/O), #9/#13/#20 (Magellanic Clouds) |
-| 6 discussion | #15 (astrometry), #19 (O vs Mg), #23 (thermostat), #5 (IR excess) |
+| 6 discussion | #15 (astrometry), #19 (O vs Mg), #23 (thermostat), #5 (IR excess), #28 and #33 `docs/stage6_tdc_report.md` (time-dependent convection) |
 | Appendix A | #1 `docs/stage2_metal_report.md`, #18 |
 
 

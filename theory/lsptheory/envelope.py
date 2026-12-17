@@ -45,6 +45,7 @@ class EnvParams:
     g_red_atm: float = 0.0
     tau_top: float = 1e-4
     dlnP: float = 0.02
+    kap_lowT: float = 1.0    # multiplier on the low-T (molecular) opacity table
 
     def core_mass(self):
         if self.M_core is not None:
@@ -61,18 +62,19 @@ class Micro:
 
     _cache: dict = {}
 
-    def __new__(cls, Z):
-        if Z in cls._cache:
-            return cls._cache[Z]
+    def __new__(cls, Z, kap_lowT=1.0):
+        key = (Z, kap_lowT)
+        if key in cls._cache:
+            return cls._cache[key]
         self = super().__new__(cls)
         self.eos = mp.EOS(Z)
-        self.kap = mp.Opacity(Z)
+        self.kap = mp.Opacity(Z, scale_lowT=kap_lowT)
         lT = np.arange(3.0, 7.61, 0.01)
         lP = np.arange(-2.0, 17.01, 0.02)
         TT, PP = np.meshgrid(lT, lP, indexing="ij")
         lr = self.eos.rho_from_PT(10 ** PP, TT)
         self.rho_spl = RectBivariateSpline(lT, lP, lr, kx=3, ky=3)
-        cls._cache[Z] = self
+        cls._cache[key] = self
         return self
 
     def state(self, lnP, lnT):
@@ -158,7 +160,7 @@ def _rhs(micro, p, lnP, y):
 
 def integrate(p: EnvParams, Teff: float, keep=False, stop_T=None):
     """Integrate inward from tau_top for a given Teff.  Returns mismatch and profile."""
-    micro = Micro(p.Z)
+    micro = Micro(p.Z, p.kap_lowT)
     R0 = np.sqrt(p.L * LSUN / (4 * np.pi * SIGMA_SB * Teff ** 4)) / RSUN
     g0 = G * p.M * MSUN / (R0 * RSUN) ** 2
     # outer boundary: Eddington grey T(tau); P from tau = kappa P / g (iterate)
