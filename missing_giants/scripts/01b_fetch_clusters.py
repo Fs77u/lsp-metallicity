@@ -73,7 +73,9 @@ def main():
     print(len(ids), "ids in", len(chunks), "chunks", flush=True)
     with ThreadPoolExecutor(3) as ex:
         list(ex.map(lambda ic: job(*ic), enumerate(chunks)))
-    df = pd.concat([pd.read_parquet(f) for f in CACHE.glob("*.parquet")], ignore_index=True).drop_duplicates("source_id")
+    df = pd.concat([pd.read_parquet(f) for f in CACHE.glob("*.parquet")], ignore_index=True)
+    df.columns = [c.lower() for c in df.columns]
+    df = df.drop_duplicates("source_id")
     df.to_parquet(D / "ucc_members_xgb.parquet")
     print("rows", len(df))
 
