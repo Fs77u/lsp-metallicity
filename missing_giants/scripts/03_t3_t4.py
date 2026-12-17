@@ -30,9 +30,15 @@ def ucc_members(assets):
 
 def t3(g, assets):
     crc = g.groupby(g.mbin.astype(str)).c_rc.first()
-    m = ucc_members(assets).merge(g, left_on="Source", right_on="source_id", how="inner")
+    x = pd.read_parquet(D / "ucc_members_xgb.parquet")  # 01b_fetch_clusters.py (all sky)
+    x = x[(x.ruwe < 1.1) & (x.non_single_star == 0) & x.mh_xgboost.notna()].copy()
+    fl = g.sort_values("phot_g_mean_mag")
+    x["r"] = (np.sqrt(x.phot_g_n_obs) / x.phot_g_mean_flux_over_error) / np.interp(
+        x.phot_g_mean_mag, fl.phot_g_mean_mag, fl.v0)
+    m = ucc_members(assets).merge(x, left_on="Source", right_on="source_id", how="inner")
     m["c0_cl"] = (m.phot_bp_mean_mag - m.phot_rp_mean_mag) - 0.42 * m.av
     m["MG0_cl"] = m.phot_g_mean_mag - 0.80 * m.av - 5 * np.log10(m.dist_plx_pc / 10)
+    m = m[(m.c0_cl > 1) & (m.c0_cl < 3) & (m.MG0_cl < 2.8 * m.c0_cl - 0.5)].copy()
     m["c_cl"] = m.MG0_cl - 2.8 * m.c0_cl
     rows = []
     for name, x in m.groupby("name"):
