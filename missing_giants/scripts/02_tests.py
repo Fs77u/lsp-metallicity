@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 D = ROOT / "missing_giants" / "data"
 OUT = ROOT / "missing_giants" / "results"
 EXTMAP = Path("/mnt/project-files/stage3_agb/extmap_hp5.parquet")
-EDGES = np.r_[np.round(np.arange(-0.5, 0.41, 0.1), 2), 9.0]
+EDGES = np.r_[np.round(np.arange(-0.5, 0.41, 0.1), 2) + 0.0, 9.0]
 LABELS = [f"{a:+.1f}" for a in EDGES[:-1]]
 REF, HIGH = "+0.0", "+0.4"
 RNG = np.random.default_rng(20261217)
@@ -124,9 +124,9 @@ def t1(g):
 def verdict_t1(r):
     if r.N_U_high_quiet < 30:
         return "判定不能"
-    if r.diff >= 0.2 and r.D_q >= 0.7 and r.diff / r.diff_err >= 2:
+    if r["diff"] >= 0.2 and r.D_q >= 0.7 and r["diff"] / r.diff_err >= 2:
         return "クセ説支持"
-    if r.D_q < 0.7 and r.diff < 0.1:
+    if r.D_q < 0.7 and r["diff"] < 0.1:
         return "クセ説不支持"
     return "灰色"
 

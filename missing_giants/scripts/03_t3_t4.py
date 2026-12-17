@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 D = ROOT / "missing_giants" / "data"
 OUT = ROOT / "missing_giants" / "results"
 RNG = np.random.default_rng(1217)
-EDGES = np.r_[np.round(np.arange(-0.5, 0.41, 0.1), 2), 9.0]
+EDGES = np.r_[np.round(np.arange(-0.5, 0.41, 0.1), 2) + 0.0, 9.0]
 LABELS = [f"{a:+.1f}" for a in EDGES[:-1]]
 
 
