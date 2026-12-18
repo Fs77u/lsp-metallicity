@@ -69,6 +69,8 @@ python audit/scripts/a06_xp_spatial.py /mnt/project-files/stage3_agb/stage3_star
 ```bash
 python audit/scripts/a12_rv_subset.py /mnt/project-files/anomaly-data/lpv_rv.parquet $W/data/build_projgaia.parquet \
     /mnt/project-files/stage3_agb/stage3_stars.parquet /mnt/project-files/stage4_disk_halo/kinematics_gaia.parquet $W/out/indep
+python audit/scripts/a13_period_ratio.py /mnt/project-files/anomaly-data/lpv_rv.parquet \
+    /mnt/project-files/stage3_agb/stage3_stars.parquet /mnt/project-files/stage4_disk_halo/kinematics_gaia.parquet $W/out/indep
 ```
 
 ## 7. 球状星団（実行済み、団員表はプロジェクトのもの）
