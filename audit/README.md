@@ -13,6 +13,7 @@
 | [followup/FOLLOWUP_REPORT.md](followup/FOLLOWUP_REPORT.md) | 追加検証 3 本（星団内のクセ・周期比定義・温度をそろえた比較）。事前登録 [followup/PREREGISTRATION.md](followup/PREREGISTRATION.md)。判定は C のまま |
 | [followup4/REPORT.md](followup4/REPORT.md) | SDSS-V DR19: 新規星で β = −0.82 ± 0.13、Payne でも同じ。合同で温度を入れても金属が残る。品質フラグの選び方に注意 |
 | [followup3/REPORT.md](followup3/REPORT.md) | GALAH DR4 で再現: β = −0.27 ± 0.10（合格）。温度との縮退は残る |
+| [mc/REPORT.md](mc/REPORT.md) | マゼラン雲との食い違い: 選び方・光度・振幅をそろえても SMC の LSP は予想より少ない（事前登録の判定「緊張」）。ただし数え方で SMC/LMC 比が 0.5〜2.7 まで動き、決め手にならない |
 | [followup2/REPORT.md](followup2/REPORT.md) | 円盤の散開星団での同じ比較: 実行不能（LSP 星 1 星） |
 
 - コード: `auditlib/`（プロジェクトのコードを import しない独立実装）、`scripts/a01〜a12`、テスト `tests/test_audit.py`（`python -m pytest -q audit/tests`）
