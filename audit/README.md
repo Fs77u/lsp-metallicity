@@ -11,6 +11,7 @@
 | [CODE_AUDIT.md](CODE_AUDIT.md) | コードの問題点と修正案 |
 | [REPRODUCIBILITY.md](REPRODUCIBILITY.md) | 再現手順（実行済み・未実行の区別つき） |
 | [followup/FOLLOWUP_REPORT.md](followup/FOLLOWUP_REPORT.md) | 追加検証 3 本（星団内のクセ・周期比定義・温度をそろえた比較）。事前登録 [followup/PREREGISTRATION.md](followup/PREREGISTRATION.md)。判定は C のまま |
+| [followup3/REPORT.md](followup3/REPORT.md) | GALAH DR4 で再現: β = −0.27 ± 0.10（合格）。温度との縮退は残る |
 | [followup2/REPORT.md](followup2/REPORT.md) | 円盤の散開星団での同じ比較: 実行不能（LSP 星 1 星） |
 
 - コード: `auditlib/`（プロジェクトのコードを import しない独立実装）、`scripts/a01〜a12`、テスト `tests/test_audit.py`（`python -m pytest -q audit/tests`）
