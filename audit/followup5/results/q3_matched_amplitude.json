@@ -1,0 +1,89 @@
+{
+ "all stars with dominant amplitude < 0.02 mag": {
+  "APOGEE_DR17": {
+   "n": 915,
+   "n_lsp": 398,
+   "beta": -0.3782167181242099,
+   "se": 0.21731655443697312
+  },
+  "GALAH_DR4": {
+   "n": 537,
+   "n_lsp": 234,
+   "beta": -0.6992683188347352,
+   "se": 0.1945787924863112
+  },
+  "SDSSV_DR19_new": {
+   "n": 1239,
+   "n_lsp": 507,
+   "beta": -0.2903989671189936,
+   "se": 0.19527551184343114
+  },
+  "combined": {
+   "beta": -0.4619003611106947,
+   "se": 0.11639609165186224
+  }
+ },
+ "all stars with dominant amplitude < 0.03 mag": {
+  "APOGEE_DR17": {
+   "n": 1395,
+   "n_lsp": 600,
+   "beta": -0.6008935249355395,
+   "se": 0.17180676684197324
+  },
+  "GALAH_DR4": {
+   "n": 792,
+   "n_lsp": 363,
+   "beta": -0.5628640058056734,
+   "se": 0.1509915837400121
+  },
+  "SDSSV_DR19_new": {
+   "n": 1813,
+   "n_lsp": 752,
+   "beta": -0.6657534017475947,
+   "se": 0.15927326380733278
+  },
+  "combined": {
+   "beta": -0.6084787429925886,
+   "se": 0.09238667399105745
+  }
+ },
+ "all stars with dominant amplitude < 0.05 mag": {
+  "APOGEE_DR17": {
+   "n": 1909,
+   "n_lsp": 855,
+   "beta": -0.7260235730206035,
+   "se": 0.14314310599917882
+  },
+  "GALAH_DR4": {
+   "n": 1070,
+   "n_lsp": 518,
+   "beta": -0.507942410070622,
+   "se": 0.12444114394306749
+  },
+  "SDSSV_DR19_new": {
+   "n": 2340,
+   "n_lsp": 1018,
+   "beta": -0.828231630735643,
+   "se": 0.14113397011177778
+  },
+  "combined": {
+   "beta": -0.6713019604805581,
+   "se": 0.07818601598002839
+  }
+ },
+ "APOGEE_DR17: d[Fe/H]/dlogA among LSP stars (at fixed M_Ks)": -0.1666802166517829,
+ "APOGEE_DR17: median [Fe/H] quiet / loud LSP terciles": [
+  -0.46540001034736633,
+  -0.6296399831771851
+ ],
+ "GALAH_DR4: d[Fe/H]/dlogA among LSP stars (at fixed M_Ks)": -0.12100334951985593,
+ "GALAH_DR4: median [Fe/H] quiet / loud LSP terciles": [
+  -0.70222732,
+  -0.731725455
+ ],
+ "SDSSV_DR19_new: d[Fe/H]/dlogA among LSP stars (at fixed M_Ks)": -0.3149699489560806,
+ "SDSSV_DR19_new: median [Fe/H] quiet / loud LSP terciles": [
+  -0.43513110280036926,
+  -0.6781510710716248
+ ]
+}
