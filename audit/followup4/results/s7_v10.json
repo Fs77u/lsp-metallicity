@@ -1,0 +1,93 @@
+{
+ "DR19 ASPCAP good cool giants": 161795,
+ "  of which release sdss5 (best spectrum)": 61273,
+ "x DR4 LPV score>=3": 12026,
+ "  A_K from 3-D map / from E(B-V)": [
+  8053,
+  3973
+ ],
+ "S1 main: DR19 stars not in DR17 main sample (ASPCAP)": {
+  "n": 3112,
+  "n_lsp": 1450,
+  "beta": -0.5478175278317999,
+  "se": 0.10519104138490812,
+  "z": -5.207834437414325,
+  "converged": false,
+  "beta_merged_bins": -0.5414915367129249,
+  "se_merged_bins": 0.10501748734767391,
+  "verdict": "pass"
+ },
+ "S1 composition: release of best spectrum (sdss5/dr17)": {
+  "sdss5": 2920,
+  "dr17": 192
+ },
+ "S1 +Teff": {
+  "n": 3112,
+  "n_lsp": 1450,
+  "beta": -0.520492268611594,
+  "se": 0.14150188494265736,
+  "z": -3.678341591156329,
+  "converged": false,
+  "beta_merged_bins": -0.5076185712795377,
+  "se_merged_bins": 0.1410807199973905
+ },
+ "S2 all DR19 (ASPCAP)": {
+  "n": 4905,
+  "n_lsp": 2306,
+  "beta": -0.527548433465236,
+  "se": 0.08467947553298351,
+  "z": -6.229944507152156,
+  "converged": false,
+  "beta_merged_bins": -0.5237806544339739,
+  "se_merged_bins": 0.0845954942821045
+ },
+ "S2 overlap with DR17: median [Fe/H]_DR19 - DR17, LSP / non-LSP": [
+  -0.0001761019229888916,
+  -0.0011310577392578125
+ ],
+ "S2 overlap n": 1793,
+ "S3 The Payne, all DR19 stars with Payne": {
+  "n": 4849,
+  "n_lsp": 2282,
+  "beta": -0.5838366006177029,
+  "se": 0.09255136273708914,
+  "z": -6.308244237053633,
+  "converged": false,
+  "beta_merged_bins": -0.5797430229983183,
+  "se_merged_bins": 0.09245181851196935
+ },
+ "S3 ASPCAP, same stars": {
+  "n": 4849,
+  "n_lsp": 2282,
+  "beta": -0.5345239128855722,
+  "se": 0.08539280105164818,
+  "z": -6.259589875290258,
+  "converged": true,
+  "beta_merged_bins": -0.5303393341140524,
+  "se_merged_bins": 0.08530365155848785
+ },
+ "S3 The Payne, new stars": {
+  "n": 3079,
+  "n_lsp": 1435,
+  "beta": -0.6274213210589599,
+  "se": 0.11766737464906575,
+  "z": -5.332160447449411,
+  "converged": false,
+  "beta_merged_bins": -0.620594372758125,
+  "se_merged_bins": 0.11743212631411584
+ },
+ "S3 ASPCAP, same new stars": {
+  "n": 3079,
+  "n_lsp": 1435,
+  "beta": -0.5431626519031489,
+  "se": 0.10588911750477019,
+  "z": -5.129541776365074,
+  "converged": false,
+  "beta_merged_bins": -0.5367620691661158,
+  "se_merged_bins": 0.10571396127468173
+ },
+ "S3 corr(ASPCAP, Payne) LSP / non-LSP": [
+  0.9179049534889637,
+  0.89041949184639
+ ]
+}

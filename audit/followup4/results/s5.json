@@ -1,0 +1,157 @@
+{
+ "overlap n": 1648,
+ "overlap: DR19 FE, DR19 M_Ks": {
+  "n": 1648,
+  "n_lsp": 786,
+  "beta": -0.6259411045848803,
+  "se": 0.1577284764517498,
+  "z": -3.9684723942436597,
+  "converged": false,
+  "beta_merged_bins": -0.6234844572708534,
+  "se_merged_bins": 0.15762780986101513
+ },
+ "overlap: DR17 FE_H, DR19 M_Ks": {
+  "n": 1648,
+  "n_lsp": 786,
+  "beta": -0.6254850122428304,
+  "se": 0.15607883216112164,
+  "z": -4.007494184715172,
+  "converged": false,
+  "beta_merged_bins": -0.6230634083731094,
+  "se_merged_bins": 0.15598507845092835
+ },
+ "overlap: DR17 FE_H, DR17 M_Ks": {
+  "n": 1648,
+  "n_lsp": 786,
+  "beta": -0.6850908621088654,
+  "se": 0.16132967422611705,
+  "z": -4.2465272764925635,
+  "converged": true,
+  "beta_merged_bins": -0.6781035924989927,
+  "se_merged_bins": 0.1606776975836503
+ },
+ "overlap: LSP label agreement": 1.0,
+ "DR17 main stars missing from DR19 sample": 1076,
+ "DR17 main: beta of stars kept in DR19 sample": {
+  "n": 1648,
+  "n_lsp": 786,
+  "beta": -0.6850908621088646,
+  "se": 0.16132967422611613,
+  "z": -4.246527276492583,
+  "converged": true,
+  "beta_merged_bins": -0.6781035924989931,
+  "se_merged_bins": 0.16067769758365025
+ },
+ "DR17 main: beta of stars missing from DR19 sample": {
+  "n": 1076,
+  "n_lsp": 506,
+  "beta": -0.011579427110164077,
+  "se": 0.16596150456466627,
+  "z": -0.06977176508816355,
+  "converged": false,
+  "beta_merged_bins": -0.00022777299780389943,
+  "se_merged_bins": 0.1655210377558527
+ },
+ "new stars, telescope apo": {
+  "n": 2889,
+  "n_lsp": 1349,
+  "beta": -0.7931226222110158,
+  "se": 0.13026890413800818,
+  "z": -6.08834953712955,
+  "converged": false,
+  "beta_merged_bins": -0.7948948301282216,
+  "se_merged_bins": 0.130183155083738
+ },
+ "new stars, telescope lco": {
+  "n": 44
+ },
+ "new stars, |b|<5": {
+  "n": 878,
+  "n_lsp": 402,
+  "beta": -0.1397524173104437,
+  "se": 0.3076147794742529,
+  "z": -0.45430982721082436,
+  "converged": false,
+  "beta_merged_bins": -0.13542491162391138,
+  "se_merged_bins": 0.30652206766690915
+ },
+ "new stars, |b|>=5": {
+  "n": 2055,
+  "n_lsp": 975,
+  "beta": -0.997385176313647,
+  "se": 0.14636054105942117,
+  "z": -6.814576996601269,
+  "converged": false,
+  "beta_merged_bins": -0.9965689103919735,
+  "se_merged_bins": 0.14631514566762854
+ },
+ "new stars, Teff>=3500": {
+  "n": 1881,
+  "n_lsp": 887,
+  "beta": -1.112800789838961,
+  "se": 0.16542114510040498,
+  "z": -6.727077056343243,
+  "converged": false,
+  "beta_merged_bins": -1.1175168982291868,
+  "se_merged_bins": 0.16538678425384523
+ },
+ "new stars, Teff<3500": {
+  "n": 1052,
+  "n_lsp": 490,
+  "beta": -0.4973098753692252,
+  "se": 0.24583559383526324,
+  "z": -2.022936823796465,
+  "converged": false,
+  "beta_merged_bins": -0.48531794615527774,
+  "se_merged_bins": 0.24536026500553826
+ },
+ "new stars, plx/err>10": {
+  "n": 885,
+  "n_lsp": 401,
+  "beta": -0.6741278375798617,
+  "se": 0.2502732248510154,
+  "z": -2.6935675519471243,
+  "converged": true,
+  "beta_merged_bins": -0.6790892570412997,
+  "se_merged_bins": 0.2496410698264834
+ },
+ "new stars, A_K from map": {
+  "n": 2896,
+  "n_lsp": 1354,
+  "beta": -0.7878997091111792,
+  "se": 0.1284043452373753,
+  "z": -6.136082915688132,
+  "converged": false,
+  "beta_merged_bins": -0.7889822231367298,
+  "se_merged_bins": 0.1283328948691888
+ },
+ "new stars, A_K from E(B-V)": {
+  "n": 37
+ },
+ "new stars, [Fe/H]>-1": {
+  "n": 2748,
+  "n_lsp": 1251,
+  "beta": -0.5506771188690929,
+  "se": 0.1671522615619679,
+  "z": -3.294464063622267,
+  "converged": false,
+  "beta_merged_bins": -0.5499132640341963,
+  "se_merged_bins": 0.166944365166979
+ },
+ "new vs DR17 main: medians (FE, TEFF, MKs, LSP frac)": {
+  "new": [
+   -0.5479611158370972,
+   3555.90869140625,
+   -5.848250822589204,
+   0.46948516876917834,
+   0.3117413477416232
+  ],
+  "dr17": [
+   -0.5528499782085419,
+   3729.58447265625,
+   -6.973769988969569,
+   0.47430249632892807,
+   0.3477889324096316
+  ]
+ }
+}

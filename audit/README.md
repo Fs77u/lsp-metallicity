@@ -1,6 +1,6 @@
 # 独立監査（2026-12-18）
 
-**判定: C — 系統誤差の影響が大きく、現時点では結論が不確実。** 詳細は [COMPLETE_AUDIT.md](COMPLETE_AUDIT.md)。
+**判定: B — 相関は頑健、解釈には追加検証が必要**（初版 C → 追補 ⑥ で更新）。 詳細は [COMPLETE_AUDIT.md](COMPLETE_AUDIT.md)。
 
 | 文書 | 中身 |
 |---|---|
@@ -11,6 +11,7 @@
 | [CODE_AUDIT.md](CODE_AUDIT.md) | コードの問題点と修正案 |
 | [REPRODUCIBILITY.md](REPRODUCIBILITY.md) | 再現手順（実行済み・未実行の区別つき） |
 | [followup/FOLLOWUP_REPORT.md](followup/FOLLOWUP_REPORT.md) | 追加検証 3 本（星団内のクセ・周期比定義・温度をそろえた比較）。事前登録 [followup/PREREGISTRATION.md](followup/PREREGISTRATION.md)。判定は C のまま |
+| [followup4/REPORT.md](followup4/REPORT.md) | SDSS-V DR19: 新規星で β = −0.82 ± 0.13、Payne でも同じ。合同で温度を入れても金属が残る。品質フラグの選び方に注意 |
 | [followup3/REPORT.md](followup3/REPORT.md) | GALAH DR4 で再現: β = −0.27 ± 0.10（合格）。温度との縮退は残る |
 | [followup2/REPORT.md](followup2/REPORT.md) | 円盤の散開星団での同じ比較: 実行不能（LSP 星 1 星） |
 
