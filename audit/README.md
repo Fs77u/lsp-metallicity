@@ -10,6 +10,7 @@
 | [THEORY_REVIEW.md](THEORY_REVIEW.md) | 伴星・ちり・Saio 型・TDC・サーモスタットの評価 |
 | [CODE_AUDIT.md](CODE_AUDIT.md) | コードの問題点と修正案 |
 | [REPRODUCIBILITY.md](REPRODUCIBILITY.md) | 再現手順（実行済み・未実行の区別つき） |
+| [followup/FOLLOWUP_REPORT.md](followup/FOLLOWUP_REPORT.md) | 追加検証 3 本（星団内のクセ・周期比定義・温度をそろえた比較）。事前登録 [followup/PREREGISTRATION.md](followup/PREREGISTRATION.md)。判定は C のまま |
 
 - コード: `auditlib/`（プロジェクトのコードを import しない独立実装）、`scripts/a01〜a12`、テスト `tests/test_audit.py`（`python -m pytest -q audit/tests`）
 - 結果: `results/`、図: `figures/audit_summary.png`

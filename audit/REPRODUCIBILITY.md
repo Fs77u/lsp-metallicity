@@ -19,14 +19,16 @@ python audit/scripts/a01_apogee_slim.py $W/raw $W/data
 #  -> 733,901 rows; 728,336 with a Gaia EDR3 id; astroNN row alignment: 1 APOGEE_ID mismatch of 733,901 (not investigated)
 ```
 
-## 2. Gaia DR4（**未実行**: 2026-12-18 09:50〜11:00 UTC、TAP が HTTP 503）
+## 2. Gaia DR4（2026-12-18 11:20 UTC 以降に**実行済み**。09:50〜11:00 UTC は TAP が HTTP 503）
 
 ```bash
 python audit/scripts/a02_fetch_gaia.py $W/data/apogee_slim.parquet $W/gaia
 python audit/scripts/a03_build.py $W/data/apogee_slim.parquet $W/gaia $W/data/build_fresh.parquet
 ```
-`a02` は EDR3→DR4 の ID 対応を `gaiadr4.dr3_neighbourhood` で取る。列名（`dr3_source_id`, `dr4_source_id`, `angular_distance`, `magnitude_difference`）は
-Gaia の資料からの推定で、**実行前に `SELECT TOP 2 * FROM gaiadr4.dr3_neighbourhood` で確認すること**。
+`a02` は EDR3→DR4 の ID 対応を `gaiadr4.dr3_neighbourhood` で取る。実際の列名は `source_id`（DR4）, `dr3_source_id`, `angular_distance`,
+`magnitude_difference`, `proper_motion_propagation`, `probable_match`（初版の `dr4_source_id` は誤りで修正済み）。
+結果: 78,606 EDR3 ID → 101,049 行（候補込み）→ 78,597 星、うち score_lpv≥3 が 5,998。主標本 2,724 星、β = −0.359 ± 0.114。
+EDR3 と DR4 で ID が変わったのは主標本の 19 星（C2 の影響は無視できる）。追加検証は [followup/FOLLOWUP_REPORT.md](followup/FOLLOWUP_REPORT.md) の末尾。
 
 ### 2'. 代わりに実行した手順（Gaia 側はプロジェクトの共有表）
 
@@ -91,7 +93,6 @@ python -m pytest -q audit/tests tests theory/tests
 
 | 項目 | 理由 |
 |---|---|
-| Gaia DR4 からの独立取得（C2 の ID 問題の測定を含む） | TAP 停止（503） |
 | 26,000 回の注入回収 | 観測時刻・個別測光の中間データが共有されておらず、DataLink も停止 |
 | APOGEE visit 別スペクトルの再解析 | apStar 3,005 ファイルの再取得が必要。時間の都合で未実施 |
 | 星震学質量（APOKASC-3）の独立検定 | 未実施（論文の結果の読み取り評価のみ） |

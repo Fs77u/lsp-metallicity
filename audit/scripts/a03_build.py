@@ -32,9 +32,11 @@ if sys.argv[2] == "--project":
     outp = sys.argv[4]
 else:
     g = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(str(Path(sys.argv[2]) / "g*.parquet")))])
+    g = g.rename(columns={"SOURCE_ID": "source_id"})  # TAP returns upper case for this alias
     print("Gaia rows:", len(g), "unique EDR3:", g.edr3_id.nunique(), "unique DR4:", g.source_id.nunique())
-    # one DR4 source per EDR3 id: closest, then smallest |dG|
-    g = g.assign(_d=g.angular_distance.fillna(99) + 0.01 * g.magnitude_difference.abs().fillna(9))
+    # one DR4 source per EDR3 id: probable_match first, then closest, then smallest |dG|
+    pm = g.probable_match.fillna(False).astype(bool) if "probable_match" in g else True
+    g = g.assign(_d=g.angular_distance.fillna(99) + 0.01 * g.magnitude_difference.abs().fillna(9) + 1000 * (~pm))
     g = g.sort_values("_d").drop_duplicates("edr3_id").drop_duplicates("source_id").drop(columns="_d")
     g["is_lpv"] = g.score_lpv.notna()
     res = []

@@ -19,19 +19,20 @@ URL = "https://gea.esac.esa.int/tap-server/tap/sync"
 a = pd.read_parquet(sys.argv[1]); out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 with np.errstate(invalid="ignore", divide="ignore"):
     mk = a.K + 5 * np.log10(a.GAIAEDR3_PARALLAX / 100)
-pre = (a.GAIAEDR3_SOURCE_ID > 0) & (a.GAIAEDR3_PARALLAX > 0) & (mk < -3.5) & ~(a.LOGG > 2.5)
+pre = (a.GAIAEDR3_SOURCE_ID > 0) & (((a.GAIAEDR3_PARALLAX > 0) & (mk < -3.5) & ~(a.LOGG > 2.5))
+       | ((a.MEMBERFLAG > 0) & ~(a.LOGG > 2.5)))  # + cluster members (follow-up test 1)
 ids = np.unique(a.GAIAEDR3_SOURCE_ID[pre].to_numpy())
 print(len(ids), "EDR3 ids of APOGEE bright giants (M_K<-3.5 with EDR3 parallax)", flush=True)
-Q = """SELECT u.sid AS edr3_id, n.dr4_source_id AS source_id, n.angular_distance, n.magnitude_difference,
+Q = """SELECT u.sid AS edr3_id, n.source_id AS source_id, n.angular_distance, n.magnitude_difference, n.probable_match,
  gs.ra, gs.dec, gs.l, gs.b, gs.parallax, gs.parallax_error, gs.ruwe, gs.phot_g_mean_mag, gs.phot_bp_mean_mag,
  gs.phot_rp_mean_mag, gs.phot_g_n_obs, gs.phot_variable_flag,
  lpv.score_lpv, lpv.model_phot_frequency, lpv.model_g_amplitude, lpv.model_rv_amplitude, lpv.model_rv_frequency,
  lpv.model_phot_num_frequencies, lpv.chemical_type, x.mh_xgboost
 FROM tap_upload.ids AS u
 JOIN gaiadr4.dr3_neighbourhood AS n ON n.dr3_source_id = u.sid
-JOIN gaiadr4.gaia_source AS gs ON gs.source_id = n.dr4_source_id
-LEFT OUTER JOIN gaiadr4.vari_long_period_variable AS lpv ON lpv.source_id = n.dr4_source_id
-LEFT OUTER JOIN external.xgboost_table1 AS x ON x.source_id = n.dr4_source_id"""
+JOIN gaiadr4.gaia_source AS gs ON gs.source_id = n.source_id
+LEFT OUTER JOIN gaiadr4.vari_long_period_variable AS lpv ON lpv.source_id = n.source_id
+LEFT OUTER JOIN external.xgboost_table1 AS x ON x.source_id = n.source_id"""
 
 
 def call(chunk):

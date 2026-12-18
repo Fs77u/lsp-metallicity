@@ -17,7 +17,7 @@ COLS = ["APOGEE_ID", "TELESCOPE", "FIELD", "RA", "DEC", "GLON", "GLAT", "J", "H"
         "ASPCAP_CHI2", "TEFF", "TEFF_ERR", "LOGG", "LOGG_ERR", "TEFF_SPEC", "LOGG_SPEC", "M_H", "M_H_ERR",
         "ALPHA_M", "VMICRO", "VMACRO", "FE_H", "FE_H_SPEC", "FE_H_ERR", "FE_H_FLAG",
         "C_FE", "C_FE_FLAG", "N_FE", "N_FE_FLAG", "O_FE", "O_FE_FLAG", "MG_FE", "MG_FE_FLAG", "SI_FE",
-        "CA_FE", "AL_FE", "MN_FE", "NI_FE", "PARAMFLAG", "MEMBERFLAG"]
+        "CA_FE", "AL_FE", "MN_FE", "NI_FE", "PARAMFLAG", "MEMBERFLAG", "MEMBER"]
 with fits.open(raw / "allStarLite.fits", memmap=True) as h:
     d = h[1].data
     a = {}

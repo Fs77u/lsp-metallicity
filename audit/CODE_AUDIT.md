@@ -16,7 +16,7 @@
 | # | 重さ | 場所 | 内容 | 主結果への影響（監査で測定） | 修正 |
 |---|---|---|---|---|---|
 | C1 | 中 | `scripts/stage4_apogee/02_build.py:47` | `AK_TARG` が NaN の 61 星は `M_Ks` が NaN → 回帰の `dropna` で**黙って除外**。事前登録にも論文にも無い選択 | β −0.359 → −0.333（A_K=0 で残すと）。3.14σ → 3.02σ | `audit/auditlib/sample.py::mks(ak_missing=...)` で明示。除外数をログに出す。テスト `test_mks_and_missing_extinction` |
-| C2 | 中 | `scripts/stage4_apogee/01_fetch_lpv_upload.py:15` | APOGEE の **EDR3 の source_id をそのまま DR4 の source_id と結合**。DR4 で ID が変わった天体は黙って落ちる（`gaiadr4.dr3_neighbourhood` を使っていない） | 未測定（Gaia archive 停止で再取得できず）。落ちる確率が金属量と無関係なら β は偏らない | `audit/scripts/a02_fetch_gaia.py`（neighbourhood 経由、最も近い一致を採用）。**要実行** |
+| C2 | 中 | `scripts/stage4_apogee/01_fetch_lpv_upload.py:15` | APOGEE の **EDR3 の source_id をそのまま DR4 の source_id と結合**。DR4 で ID が変わった天体は黙って落ちる（`gaiadr4.dr3_neighbourhood` を使っていない） | **測定済み（追補）**: 主標本で ID が変わったのは 19 星（0.7%）。取り直した表で β = −0.359 ± 0.114、影響なし | `audit/scripts/a02_fetch_gaia.py`（neighbourhood 経由、probable_match → 最も近い一致）。実行済み |
 | C3 | 中 | `scripts/stage4_indep/06_gc_recheck.py:64`, `paper/checks/referee_checks.py:104`, `scripts/stage2_massloss/04_gc_lsp.py:267`, `05_gc_feh_break.py:55`, `scripts/stage5_oc/02_analysis.py:101`, `scripts/stage5_visits/fit_visits.py:104` | ブートストラップで `LinAlgError` が出た回を `pass` で**捨て、件数を報告しない**。残った回だけの標準偏差は、特異にならなかった再標本に条件付けされている | 球状星団: 監査の再計算（疎なビンを統合）では失敗 0〜2/1000、SE 0.236（論文 0.229）で実質差なし | `audit/auditlib/logit.py::bootstrap` は失敗回数を返す。テスト `test_bootstrap_counts_failures` |
 | C4 | 低 | `scripts/stage4_apogee/03_analysis.py:10-24`（同型が `stage4_indep/common.py`, `stage4_disk_halo/03_analysis.py`, `paper/checks/referee_checks.py`） | リッジ 1e−4（β にも掛かる）、反復 100 回で収束判定の結果を返さない、完全分離（全星 LSP / 全星非 LSP の光度ビン）を検出しない | β の偏り < 1e−4（`test_project_ridge_is_negligible_for_beta`）。ϖ/σ>10 などの部分標本では分離ビンが 1〜3 個あり、切片が発散しかけている（β への影響は小） | `fit_logit`: リッジ既定 0、収束・反復数・ヘッセ行列の条件数・分離ビンを返す。疎なビンは `lum_bins(min_count=…)` で統合 |
 | C5 | 中 | `scripts/stage3_selection/05_analyze.py:111` 付近 | Horvitz–Thompson 補正後の割合を `np.clip(W/N, 1e-4, 0.999)` で切る。重みの上限（3.3/10）で結果が変わる。補完率の模型に [M/H] 自体を入れており、その係数がそのまま β に移る | 再実行していない（中間データ無し）。論文は補正値を「主張の根拠にしない」と書いており妥当 | 割合が 1 を超えるセルの数を報告。[M/H] 無しの補完率模型との差を主表に。**同じ補正を球状星団・バルジにも適用**（そこでは振幅と金属量の関係が逆なので、補正の向きも逆になるはず） |
@@ -37,6 +37,13 @@
 | `logit.py` | `fit_logit`（Newton 法＋ステップ半減、リッジ既定 0、収束・反復・条件数を返す、重み付きならサンドイッチ共分散）、`robust_cov`（HC/クラスター頑健, CR1）、`lum_bins`（疎なビンの統合）、`separated_bins`（完全分離の検出）、`bootstrap`（失敗回数を返す） |
 | `lspclass.py` | Eq. 9/10（原典で確認）、`split_fourier`（倍音を位置でなく周波数比で判定し、並びの仮定を検査）、`as_array`（文字列で保存された配列も読める） |
 | `sample.py` | 論文 2〜4 節の APOGEE 選択を 1 関数に。A_K 欠損の扱いと視差ゼロ点を引数に |
+
+## 追補で見つかった点
+
+| # | 重要度 | 場所 | 内容 | 影響 |
+|---|---|---|---|---|
+| C15 | 低 | `scripts/stage4_apogee/*`（M_Ks の計算） | 減光に APOGEE の AK_TARG（H−[4.5] の色から推定）を使う。冷たい M 型巨星ほど過大（3D 地図との差 3200〜3500 K で +0.26 mag） | 地図の減光に替えても β = −0.34 ± 0.11（`audit/followup/f04_extinction_check.py`）。結論は変わらないが、色を使う解析（J−Ks）では誤る |
+| C16 | 低 | 監査自身の `a02`（初版） | `dr3_neighbourhood` の列名を誤推定（`dr4_source_id`）。実行前の確認で判明し修正 | 監査初版は未実行だったので結果への影響なし |
 
 ## 追加テスト（`audit/tests/test_audit.py`, 10 本, `python -m pytest -q audit/tests` で全通過）
 

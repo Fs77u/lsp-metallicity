@@ -1,0 +1,571 @@
+{
+ "n_member_rows_in_fresh_table": 4683,
+ "n_member_LPV_score3": 104,
+ "1a (main): LPV members, base_cuts, +M_Ks": {
+  "n": 27,
+  "n_lsp": 13,
+  "n_clusters": 5,
+  "delta": 0.005784148785403533,
+  "se": 0.08456438949339555,
+  "n_boot_ok": 2000,
+  "verdict": "gray",
+  "se_over_target": 5.63762596622637,
+  "per_cluster": [
+   {
+    "MEMBER": "M3",
+    "n_lsp": 1.0,
+    "n_ctrl": 2.0,
+    "dFe": 0.02724999189376831
+   },
+   {
+    "MEMBER": "M5",
+    "n_lsp": 1.0,
+    "n_ctrl": 1.0,
+    "dFe": 0.14400005340576172
+   },
+   {
+    "MEMBER": "N2808",
+    "n_lsp": 1.0,
+    "n_ctrl": 1.0,
+    "dFe": -0.06630003452301025
+   },
+   {
+    "MEMBER": "N3201",
+    "n_lsp": 1.0,
+    "n_ctrl": 2.0,
+    "dFe": 0.2217000126838684
+   },
+   {
+    "MEMBER": "Omegacen",
+    "n_lsp": 9.0,
+    "n_ctrl": 8.0,
+    "dFe": 0.021653032965130325
+   }
+  ]
+ },
+ "1a sensitivity: no distance cuts, +K": {
+  "n": 58,
+  "n_lsp": 30,
+  "n_clusters": 9,
+  "delta": -0.016726905753382808,
+  "se": 0.07515384146249265,
+  "n_boot_ok": 2000,
+  "verdict": "gray",
+  "se_over_target": 5.010256097499511,
+  "per_cluster": [
+   {
+    "MEMBER": "FORNAX",
+    "n_lsp": 4.0,
+    "n_ctrl": 4.0,
+    "dFe": 0.28215251863002777
+   },
+   {
+    "MEMBER": "M3",
+    "n_lsp": 4.0,
+    "n_ctrl": 2.0,
+    "dFe": -0.013874977827072144
+   },
+   {
+    "MEMBER": "M5",
+    "n_lsp": 1.0,
+    "n_ctrl": 1.0,
+    "dFe": 0.14400005340576172
+   },
+   {
+    "MEMBER": "M54",
+    "n_lsp": 2.0,
+    "n_ctrl": 2.0,
+    "dFe": -0.3365200012922287
+   },
+   {
+    "MEMBER": "N1851",
+    "n_lsp": 1.0,
+    "n_ctrl": 3.0,
+    "dFe": -0.026733318964640373
+   },
+   {
+    "MEMBER": "N2808",
+    "n_lsp": 2.0,
+    "n_ctrl": 3.0,
+    "dFe": 0.022581646839777703
+   },
+   {
+    "MEMBER": "N3201",
+    "n_lsp": 1.0,
+    "n_ctrl": 2.0,
+    "dFe": 0.2217000126838684
+   },
+   {
+    "MEMBER": "N6388",
+    "n_lsp": 3.0,
+    "n_ctrl": 1.0,
+    "dFe": -0.04491002360979712
+   },
+   {
+    "MEMBER": "Omegacen",
+    "n_lsp": 12.0,
+    "n_ctrl": 10.0,
+    "dFe": -0.13977469007174181
+   }
+  ]
+ },
+ "1a sensitivity: no distance cuts, no luminosity term": {
+  "n": 58,
+  "n_lsp": 30,
+  "n_clusters": 9,
+  "delta": -0.026361685317330408,
+  "se": 0.07298521517635938,
+  "n_boot_ok": 2000,
+  "verdict": "gray",
+  "se_over_target": 4.865681011757292,
+  "per_cluster": [
+   {
+    "MEMBER": "FORNAX",
+    "n_lsp": 4.0,
+    "n_ctrl": 4.0,
+    "dFe": 0.28215251863002777
+   },
+   {
+    "MEMBER": "M3",
+    "n_lsp": 4.0,
+    "n_ctrl": 2.0,
+    "dFe": -0.013874977827072144
+   },
+   {
+    "MEMBER": "M5",
+    "n_lsp": 1.0,
+    "n_ctrl": 1.0,
+    "dFe": 0.14400005340576172
+   },
+   {
+    "MEMBER": "M54",
+    "n_lsp": 2.0,
+    "n_ctrl": 2.0,
+    "dFe": -0.3365200012922287
+   },
+   {
+    "MEMBER": "N1851",
+    "n_lsp": 1.0,
+    "n_ctrl": 3.0,
+    "dFe": -0.026733318964640373
+   },
+   {
+    "MEMBER": "N2808",
+    "n_lsp": 2.0,
+    "n_ctrl": 3.0,
+    "dFe": 0.022581646839777703
+   },
+   {
+    "MEMBER": "N3201",
+    "n_lsp": 1.0,
+    "n_ctrl": 2.0,
+    "dFe": 0.2217000126838684
+   },
+   {
+    "MEMBER": "N6388",
+    "n_lsp": 3.0,
+    "n_ctrl": 1.0,
+    "dFe": -0.04491002360979712
+   },
+   {
+    "MEMBER": "Omegacen",
+    "n_lsp": 12.0,
+    "n_ctrl": 10.0,
+    "dFe": -0.13977469007174181
+   }
+  ]
+ },
+ "1b: all member giants, base_cuts, +M_Ks +Teff": {
+  "n": 164,
+  "n_lsp": 17,
+  "n_clusters": 8,
+  "delta": 0.09148953756604614,
+  "se": 0.038293860420031176,
+  "n_boot_ok": 2000,
+  "verdict": "not explained by bias",
+  "se_over_target": 2.5529240280020784,
+  "per_cluster": [
+   {
+    "MEMBER": "M10",
+    "n_lsp": 2.0,
+    "n_ctrl": 9.0,
+    "dFe": 0.05446664492289233
+   },
+   {
+    "MEMBER": "M3",
+    "n_lsp": 1.0,
+    "n_ctrl": 6.0,
+    "dFe": 0.001699984073638916
+   },
+   {
+    "MEMBER": "M5",
+    "n_lsp": 1.0,
+    "n_ctrl": 15.0,
+    "dFe": 0.09405999978383384
+   },
+   {
+    "MEMBER": "M55",
+    "n_lsp": 1.0,
+    "n_ctrl": 3.0,
+    "dFe": 0.0757333437601726
+   },
+   {
+    "MEMBER": "N2808",
+    "n_lsp": 1.0,
+    "n_ctrl": 6.0,
+    "dFe": -0.11105002959569288
+   },
+   {
+    "MEMBER": "N3201",
+    "n_lsp": 1.0,
+    "n_ctrl": 8.0,
+    "dFe": 0.04665002226829529
+   },
+   {
+    "MEMBER": "N6752",
+    "n_lsp": 1.0,
+    "n_ctrl": 1.0,
+    "dFe": -0.10829997062683105
+   },
+   {
+    "MEMBER": "Omegacen",
+    "n_lsp": 9.0,
+    "n_ctrl": 99.0,
+    "dFe": 0.0775205944523667
+   }
+  ]
+ },
+ "1b sensitivity: no distance cuts, +K +Teff": {
+  "n": 402,
+  "n_lsp": 39,
+  "n_clusters": 15,
+  "delta": 0.0401955581255341,
+  "se": 0.038818159565217385,
+  "n_boot_ok": 2000,
+  "verdict": "not explained by bias",
+  "se_over_target": 2.587877304347826,
+  "per_cluster": [
+   {
+    "MEMBER": "FORNAX",
+    "n_lsp": 4.0,
+    "n_ctrl": 39.0,
+    "dFe": 0.15487514015955806
+   },
+   {
+    "MEMBER": "M10",
+    "n_lsp": 2.0,
+    "n_ctrl": 11.0,
+    "dFe": 0.06313635002483031
+   },
+   {
+    "MEMBER": "M3",
+    "n_lsp": 4.0,
+    "n_ctrl": 25.0,
+    "dFe": -0.03803699612617484
+   },
+   {
+    "MEMBER": "M5",
+    "n_lsp": 1.0,
+    "n_ctrl": 21.0,
+    "dFe": 0.10983333133515849
+   },
+   {
+    "MEMBER": "M54",
+    "n_lsp": 2.0,
+    "n_ctrl": 28.0,
+    "dFe": -0.02114035721336094
+   },
+   {
+    "MEMBER": "M55",
+    "n_lsp": 1.0,
+    "n_ctrl": 4.0,
+    "dFe": 0.09105002880096436
+   },
+   {
+    "MEMBER": "M79",
+    "n_lsp": 2.0,
+    "n_ctrl": 4.0,
+    "dFe": -0.08062499761581421
+   },
+   {
+    "MEMBER": "N1851",
+    "n_lsp": 1.0,
+    "n_ctrl": 15.0,
+    "dFe": -0.0419933239618937
+   },
+   {
+    "MEMBER": "N2808",
+    "n_lsp": 2.0,
+    "n_ctrl": 34.0,
+    "dFe": -0.017160012441522987
+   },
+   {
+    "MEMBER": "N3201",
+    "n_lsp": 1.0,
+    "n_ctrl": 8.0,
+    "dFe": 0.04665002226829529
+   },
+   {
+    "MEMBER": "N5466",
+    "n_lsp": 1.0,
+    "n_ctrl": 2.0,
+    "dFe": -0.1509000062942505
+   },
+   {
+    "MEMBER": "N6388",
+    "n_lsp": 3.0,
+    "n_ctrl": 20.0,
+    "dFe": -0.09509750554958973
+   },
+   {
+    "MEMBER": "N6441",
+    "n_lsp": 1.0,
+    "n_ctrl": 1.0,
+    "dFe": -0.10562998056411743
+   },
+   {
+    "MEMBER": "N6752",
+    "n_lsp": 2.0,
+    "n_ctrl": 4.0,
+    "dFe": -0.05812495946884155
+   },
+   {
+    "MEMBER": "Omegacen",
+    "n_lsp": 12.0,
+    "n_ctrl": 147.0,
+    "dFe": -0.05777300296186594
+   }
+  ]
+ },
+ "1a main, mono-metallic clusters only (drop omega Cen, M54, M22, dSphs)": {
+  "n": 10,
+  "n_lsp": 4,
+  "n_clusters": 4,
+  "delta": 0.10250498732196132,
+  "se": 0.07853551406616598,
+  "n_boot_ok": 2000,
+  "verdict": "gray",
+  "se_over_target": 5.235700937744399,
+  "per_cluster": [
+   {
+    "MEMBER": "M3",
+    "n_lsp": 1.0,
+    "n_ctrl": 2.0,
+    "dFe": 0.02724999189376831
+   },
+   {
+    "MEMBER": "M5",
+    "n_lsp": 1.0,
+    "n_ctrl": 1.0,
+    "dFe": 0.14400005340576172
+   },
+   {
+    "MEMBER": "N2808",
+    "n_lsp": 1.0,
+    "n_ctrl": 1.0,
+    "dFe": -0.06630003452301025
+   },
+   {
+    "MEMBER": "N3201",
+    "n_lsp": 1.0,
+    "n_ctrl": 2.0,
+    "dFe": 0.2217000126838684
+   }
+  ]
+ },
+ "1a no distance cuts, mono-metallic clusters only (drop omega Cen, M54, M22, dSphs)": {
+  "n": 24,
+  "n_lsp": 12,
+  "n_clusters": 6,
+  "delta": 0.03747611016595801,
+  "se": 0.034425325357112,
+  "n_boot_ok": 2000,
+  "verdict": "not explained by bias",
+  "se_over_target": 2.295021690474133,
+  "per_cluster": [
+   {
+    "MEMBER": "M3",
+    "n_lsp": 4.0,
+    "n_ctrl": 2.0,
+    "dFe": -0.013874977827072144
+   },
+   {
+    "MEMBER": "M5",
+    "n_lsp": 1.0,
+    "n_ctrl": 1.0,
+    "dFe": 0.14400005340576172
+   },
+   {
+    "MEMBER": "N1851",
+    "n_lsp": 1.0,
+    "n_ctrl": 3.0,
+    "dFe": -0.026733318964640373
+   },
+   {
+    "MEMBER": "N2808",
+    "n_lsp": 2.0,
+    "n_ctrl": 3.0,
+    "dFe": 0.022581646839777703
+   },
+   {
+    "MEMBER": "N3201",
+    "n_lsp": 1.0,
+    "n_ctrl": 2.0,
+    "dFe": 0.2217000126838684
+   },
+   {
+    "MEMBER": "N6388",
+    "n_lsp": 3.0,
+    "n_ctrl": 1.0,
+    "dFe": -0.04491002360979712
+   }
+  ]
+ },
+ "1b main, mono-metallic clusters only (drop omega Cen, M54, M22, dSphs)": {
+  "n": 56,
+  "n_lsp": 8,
+  "n_clusters": 7,
+  "delta": 0.034013501911539845,
+  "se": 0.031231780621788944,
+  "n_boot_ok": 2000,
+  "verdict": "not explained by bias",
+  "se_over_target": 2.082118708119263,
+  "per_cluster": [
+   {
+    "MEMBER": "M10",
+    "n_lsp": 2.0,
+    "n_ctrl": 9.0,
+    "dFe": 0.05446664492289233
+   },
+   {
+    "MEMBER": "M3",
+    "n_lsp": 1.0,
+    "n_ctrl": 6.0,
+    "dFe": 0.001699984073638916
+   },
+   {
+    "MEMBER": "M5",
+    "n_lsp": 1.0,
+    "n_ctrl": 15.0,
+    "dFe": 0.09405999978383384
+   },
+   {
+    "MEMBER": "M55",
+    "n_lsp": 1.0,
+    "n_ctrl": 3.0,
+    "dFe": 0.0757333437601726
+   },
+   {
+    "MEMBER": "N2808",
+    "n_lsp": 1.0,
+    "n_ctrl": 6.0,
+    "dFe": -0.11105002959569288
+   },
+   {
+    "MEMBER": "N3201",
+    "n_lsp": 1.0,
+    "n_ctrl": 8.0,
+    "dFe": 0.04665002226829529
+   },
+   {
+    "MEMBER": "N6752",
+    "n_lsp": 1.0,
+    "n_ctrl": 1.0,
+    "dFe": -0.10829997062683105
+   }
+  ]
+ },
+ "1b no distance cuts, mono-metallic clusters only (drop omega Cen, M54, M22, dSphs)": {
+  "n": 170,
+  "n_lsp": 21,
+  "n_clusters": 12,
+  "delta": -0.009410436288357873,
+  "se": 0.017784514368786034,
+  "n_boot_ok": 2000,
+  "verdict": "gray",
+  "se_over_target": 1.1856342912524023,
+  "per_cluster": [
+   {
+    "MEMBER": "M10",
+    "n_lsp": 2.0,
+    "n_ctrl": 11.0,
+    "dFe": 0.06313635002483031
+   },
+   {
+    "MEMBER": "M3",
+    "n_lsp": 4.0,
+    "n_ctrl": 25.0,
+    "dFe": -0.03803699612617484
+   },
+   {
+    "MEMBER": "M5",
+    "n_lsp": 1.0,
+    "n_ctrl": 21.0,
+    "dFe": 0.10983333133515849
+   },
+   {
+    "MEMBER": "M55",
+    "n_lsp": 1.0,
+    "n_ctrl": 4.0,
+    "dFe": 0.09105002880096436
+   },
+   {
+    "MEMBER": "M79",
+    "n_lsp": 2.0,
+    "n_ctrl": 4.0,
+    "dFe": -0.08062499761581421
+   },
+   {
+    "MEMBER": "N1851",
+    "n_lsp": 1.0,
+    "n_ctrl": 15.0,
+    "dFe": -0.0419933239618937
+   },
+   {
+    "MEMBER": "N2808",
+    "n_lsp": 2.0,
+    "n_ctrl": 34.0,
+    "dFe": -0.017160012441522987
+   },
+   {
+    "MEMBER": "N3201",
+    "n_lsp": 1.0,
+    "n_ctrl": 8.0,
+    "dFe": 0.04665002226829529
+   },
+   {
+    "MEMBER": "N5466",
+    "n_lsp": 1.0,
+    "n_ctrl": 2.0,
+    "dFe": -0.1509000062942505
+   },
+   {
+    "MEMBER": "N6388",
+    "n_lsp": 3.0,
+    "n_ctrl": 20.0,
+    "dFe": -0.09509750554958973
+   },
+   {
+    "MEMBER": "N6441",
+    "n_lsp": 1.0,
+    "n_ctrl": 1.0,
+    "dFe": -0.10562998056411743
+   },
+   {
+    "MEMBER": "N6752",
+    "n_lsp": 2.0,
+    "n_ctrl": 4.0,
+    "dFe": -0.05812495946884155
+   }
+  ]
+ },
+ "1c candidate APOGEE pairs within 30 arcsec of an LPV": 53,
+ "1c bound pairs (plx & pm consistent)": [
+  {
+   "lpv": 6083709166371116928,
+   "mate": 6083709166355440000,
+   "lsp": false,
+   "dFe": 0.21140003204345703
+  }
+ ]
+}
