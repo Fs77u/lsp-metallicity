@@ -1,0 +1,170 @@
+{
+ "counts": {
+  "smss_giant_rows": 1299020,
+  "matched (no ell/mc/bulge, poe>5)": 728,
+  "main sample M_Ks<-4.5": 645,
+  "LSP": 408
+ },
+ "P1 main": {
+  "separated_bins": 2,
+  "n": 645,
+  "n_lsp": 408,
+  "beta": 0.045105330593153026,
+  "se": 0.14214302793568376,
+  "z": 0.31732355253865907,
+  "converged": false,
+  "diff_from_APOGEE_-0.36_sigma": 2.1777137220763847,
+  "verdict": "fail"
+ },
+ "P1 merged bins (check)": {
+  "separated_bins": 0,
+  "n": 645,
+  "n_lsp": 408,
+  "beta": 0.02578465034997181,
+  "se": 0.1411962488700079,
+  "z": 0.18261568955497118,
+  "converged": true
+ },
+ "P2a +G,lnobs": {
+  "separated_bins": 2,
+  "n": 645,
+  "n_lsp": 408,
+  "beta": 0.1289937072352203,
+  "se": 0.1462554584553304,
+  "z": 0.8819753368358405,
+  "converged": true
+ },
+ "P2b vb only": {
+  "separated_bins": 2,
+  "n": 629,
+  "n_lsp": 399,
+  "beta": 0.034389045487454445,
+  "se": 0.14736166664473171,
+  "z": 0.23336493316380308,
+  "converged": false
+ },
+ "P2c EBV<0.15": {
+  "separated_bins": 2,
+  "n": 393,
+  "n_lsp": 269,
+  "beta": 0.1868206889483884,
+  "se": 0.20526626184439728,
+  "z": 0.9101383114289303,
+  "converged": false
+ },
+ "P2d eFE<0.2": {
+  "separated_bins": 2,
+  "n": 534,
+  "n_lsp": 357,
+  "beta": 0.022746489324389132,
+  "se": 0.15905437733892416,
+  "z": 0.1430107721959725,
+  "converged": true
+ },
+ "P2e M_Ks<-3": {
+  "separated_bins": 6,
+  "n": 657,
+  "n_lsp": 411,
+  "beta": 0.04345318738263181,
+  "se": 0.14213409457888734,
+  "z": 0.30571966220613167,
+  "converged": false
+ },
+ "P2f cluster-robust hp8": {
+  "separated_bins": 0,
+  "n": 645,
+  "n_lsp": 408,
+  "beta": 0.02578465034997181,
+  "se": 0.1411962488700079,
+  "z": 0.18261568955497118,
+  "converged": true,
+  "se_cluster": 0.135979751503092,
+  "z_cluster": 0.18962124922978332
+ },
+ "P3a +Teff(phot)": {
+  "separated_bins": 2,
+  "n": 645,
+  "n_lsp": 408,
+  "beta": -0.02847382624533595,
+  "se": 0.14633081034107956,
+  "z": -0.1945853110426087,
+  "converged": false
+ },
+ "P3b Teff+-50,MKs+-0.15 matched D": {
+  "n_lsp_matched": 381,
+  "D": 0.0024944150605199144,
+  "se": 0.03070826117019972
+ },
+ "P3b' MKs-only matched D (reference)": {
+  "n": 407,
+  "D": 0.04245386597135075,
+  "se": 0.03126589200995073
+ },
+ "P4a XP beta same stars": {
+  "separated_bins": 2,
+  "n": 643,
+  "n_lsp": 407,
+  "beta": -0.1958461395743625,
+  "se": 0.2707543234424499,
+  "z": -0.7233352253966521,
+  "converged": false
+ },
+ "P4a' SMSS beta same stars": {
+  "separated_bins": 2,
+  "n": 643,
+  "n_lsp": 407,
+  "beta": 0.03964247253665063,
+  "se": 0.14265425229920867,
+  "z": 0.2778919793677299,
+  "converged": true
+ },
+ "P4 corr(FE_SM, XP)": 0.6217428506005193,
+ "P4b Delta(SM-XP) LSP minus nonLSP": {
+  "diff": 0.031750350436890847,
+  "se": 0.038538831299662867,
+  "mean_Delta": 0.26829860031104197
+ },
+ "V1 slope FE vs log10 amp": {
+  "nonLSP": 0.058207504937973366,
+  "nonLSP_se": 0.14583578382685317,
+  "LSP": 0.32844931055280063,
+  "LSP_se": 0.15079064762627148
+ },
+ "V2 implied LSP shift": {
+  "mean_logamp_LSP_minus_non": -0.1738710064886313,
+  "shift": -0.010120597468757405,
+  "shift_se": 0.025356614516033417
+ },
+ "V3 delta_crit (LSP FE shift that removes 2 sigma)": 0.0,
+ "V3 delta_zero (shift that makes beta=0)": 9.094947017729282e-13,
+ "V verdict": "n/a (P1 not significant)",
+ "W r=(BPRP-BR0)/A0": 0.1564420526111366,
+ "W XP all (dec<2)": {
+  "separated_bins": 0,
+  "n": 118216,
+  "n_lsp": 50734,
+  "beta": -0.2909258282942642,
+  "se": 0.017548444823130064,
+  "z": -16.57843935610772,
+  "converged": true
+ },
+ "W XP window c0<=1.62": {
+  "separated_bins": 0,
+  "n": 896,
+  "n_lsp": 552,
+  "beta": -0.6701267992993826,
+  "se": 0.1992284477135027,
+  "z": -3.363610001434372,
+  "converged": true
+ },
+ "W XP outside window": {
+  "separated_bins": 0,
+  "n": 117320,
+  "n_lsp": 50182,
+  "beta": -0.25493828087382714,
+  "se": 0.018316524276092216,
+  "z": -13.91848568161959,
+  "converged": true
+ },
+ "W window minus all (sigma, window se)": -1.9033475156641397
+}
