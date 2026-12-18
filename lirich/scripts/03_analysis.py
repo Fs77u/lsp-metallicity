@@ -18,7 +18,7 @@ for c in m.columns:
         m[c] = pd.to_numeric(m[c], errors="coerce")
 g["gaiadr3_source_id"] = g.gaiadr3_source_id.astype("Int64")
 df = g.merge(m, left_on="gaiadr3_source_id", right_on="dr3_id", how="inner")
-nss_ids = set(pd.to_numeric(n.source_id[n.table.isin(["two_body", "non_linear", "multiple"])]).astype(np.int64))
+nss_ids = set(pd.to_numeric(n.source_id[n.table.isin(["two_body", "non_linear", "multiple", "accel"])]).astype(np.int64))
 lpv_ids = set(pd.to_numeric(n.source_id[n.table == "lpv"]).astype(np.int64))
 df["in_nss"] = df.source_id.astype(np.int64).isin(nss_ids)
 df["in_lpv"] = df.source_id.astype(np.int64).isin(lpv_ids)
@@ -68,9 +68,11 @@ def test(d, b, rich=LI_RICH, which="ab", extra=(), correct=True):
     yc = binflag(C_, which).to_numpy()[cj]
     if correct:
         sr = sens_of(list(rk.index))
-        sc_all = sens_of(list(C_.index))
-        out = ratio(yr, yc, sr, sc_all[cj])
-        out["s_rich"], out["s_ctrl"] = float(sr.mean()), float(sc_all[cj].mean())
+        cidx = C_.index.to_numpy()[cj]          # only the matched controls need a sensitivity
+        uniq, inv = np.unique(cidx, return_inverse=True)
+        sc_m = sens_of(list(uniq))[inv].reshape(cj.shape)
+        out = ratio(yr, yc, sr, sc_m)
+        out["s_rich"], out["s_ctrl"] = float(sr.mean()), float(sc_m.mean())
         raw = ratio(yr, yc, nboot=200)
         out["R_raw"] = raw["R"]
     else:

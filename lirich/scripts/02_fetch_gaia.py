@@ -14,13 +14,14 @@ URL = "https://gea.esac.esa.int/tap-server/tap/sync"
 
 Q_MAP = """SELECT u.sid AS dr3_id, n.source_id, n.angular_distance, g.phot_g_mean_mag, g.bp_rp, g.parallax, g.parallax_error,
  g.ruwe, g.radial_velocity, g.radial_velocity_error, g.rv_renormalised_gof, g.rv_nb_transits, g.rv_assumed_sb2,
- g.fraction_double_lined, g.vbroad, g.grvs_mag, g.non_single_star
+ g.fraction_double_lined, g.vbroad, g.grvs_mag
 FROM tap_upload.ids AS u JOIN gaiadr4.dr3_neighbourhood AS n ON n.dr3_source_id=u.sid
 JOIN gaiadr4.gaia_source AS g ON g.source_id=n.source_id WHERE n.probable_match='true'"""
 
 NSS = {"two_body": "SELECT t.source_id, t.solution_type, t.period, t.eccentricity FROM tap_upload.ids AS u JOIN gaiadr4.nss_two_body_orbit AS t ON t.source_id=u.sid",
        "non_linear": "SELECT t.source_id FROM tap_upload.ids AS u JOIN gaiadr4.nss_non_linear_spectro AS t ON t.source_id=u.sid",
        "multiple": "SELECT t.source_id FROM tap_upload.ids AS u JOIN gaiadr4.nss_multiple_orbits AS t ON t.source_id=u.sid",
+       "accel": "SELECT t.source_id FROM tap_upload.ids AS u JOIN gaiadr4.nss_acceleration_astro AS t ON t.source_id=u.sid",
        "lpv": "SELECT t.source_id FROM tap_upload.ids AS u JOIN gaiadr4.vari_long_period_variable AS t ON t.source_id=u.sid"}
 
 
