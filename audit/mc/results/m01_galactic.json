@@ -1,0 +1,88 @@
+{
+ "apogee_all_n": 2723,
+ "apogee_with_MRP": 2723,
+ "apogee_main": {
+  "n": 1114,
+  "n_lsp": 535,
+  "beta": -0.5918409006900905,
+  "se": 0.24081304230695877,
+  "converged": true
+ },
+ "apogee_main_amp": {
+  "n": 1114,
+  "n_lsp": 535,
+  "beta": -0.4244924647323719,
+  "se": 0.24755865998435025,
+  "converged": true
+ },
+ "apogee_bright_half": {
+  "n": 605,
+  "n_lsp": 289,
+  "beta": -0.3185146916253035,
+  "se": 0.31466917578284026,
+  "converged": true
+ },
+ "apogee_bright_half_amp": {
+  "n": 605,
+  "n_lsp": 289,
+  "beta": -0.17874261858374324,
+  "se": 0.3223264507637128,
+  "converged": true
+ },
+ "apogee_agb_low": {
+  "n": 539,
+  "n_lsp": 249,
+  "beta": -0.4598662309755772,
+  "se": 0.28326229834545125,
+  "converged": true
+ },
+ "apogee_agb_low_amp": {
+  "n": 539,
+  "n_lsp": 249,
+  "beta": -0.42943490067682166,
+  "se": 0.2888408839735585,
+  "converged": true
+ },
+ "xgb_main": {
+  "n": 68579,
+  "n_lsp": 29746,
+  "beta": -0.4393323355853174,
+  "se": 0.028785439773967518,
+  "converged": true
+ },
+ "xgb_main_amp": {
+  "n": 68579,
+  "n_lsp": 29746,
+  "beta": -0.5135826031124352,
+  "se": 0.02978609682697861,
+  "converged": true
+ },
+ "xgb_bright_half": {
+  "n": 31858,
+  "n_lsp": 14031,
+  "beta": -0.42113680091451067,
+  "se": 0.0420235327492633,
+  "converged": true
+ },
+ "xgb_bright_half_amp": {
+  "n": 31858,
+  "n_lsp": 14031,
+  "beta": -0.50370826574029,
+  "se": 0.04332485259814424,
+  "converged": true
+ },
+ "xgb_agb_low": {
+  "n": 25622,
+  "n_lsp": 11226,
+  "beta": -0.31755499328397807,
+  "se": 0.04110627482480992,
+  "converged": true
+ },
+ "xgb_agb_low_amp": {
+  "n": 25622,
+  "n_lsp": 11226,
+  "beta": -0.40628604301608995,
+  "se": 0.041913820012939695,
+  "converged": true
+ }
+}
