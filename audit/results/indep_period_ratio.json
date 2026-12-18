@@ -1,0 +1,27 @@
+{
+ "RV subset, paper definition (all)": {
+  "n": 39126,
+  "frac": 0.48663292950978887,
+  "beta": -0.39080495614174815,
+  "se": 0.033394104465940745
+ },
+ ">=2 periods, paper definition": {
+  "n": 32009,
+  "frac": 0.478396700927864,
+  "beta": -0.3477350172004508,
+  "se": 0.037139097014242804
+ },
+ ">=2 periods, ratio definition (dominant is long member, ratio 4-15)": {
+  "n": 32009,
+  "frac": 0.3514324096347902,
+  "beta": -0.40182536081251974,
+  "se": 0.03843667155787757
+ },
+ ">=2 periods, both definitions": {
+  "n": 32009,
+  "frac": 0.33784248180199317,
+  "beta": -0.3005922392324933,
+  "se": 0.038760183804479466
+ },
+ "agreement paper vs ratio (>=2 periods)": 0.8458558530413322
+}
