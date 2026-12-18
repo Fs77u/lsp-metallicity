@@ -1,0 +1,17 @@
+# 独立監査（2026-12-18）
+
+**判定: C — 系統誤差の影響が大きく、現時点では結論が不確実。** 詳細は [COMPLETE_AUDIT.md](COMPLETE_AUDIT.md)。
+
+| 文書 | 中身 |
+|---|---|
+| [COMPLETE_AUDIT.md](COMPLETE_AUDIT.md) | 全体報告・判定・提案 |
+| [STATISTICAL_REANALYSIS.md](STATISTICAL_REANALYSIS.md) | 独立再解析（再現、モデル比較、空間相関、collider、判定線、球状星団、H0/H1/H2） |
+| [SYSTEMATIC_ERRORS.md](SYSTEMATIC_ERRORS.md) | 系統誤差（0〜0.10 dex 走査、温度、C/O、visit、XP と APOGEE の共通校正） |
+| [THEORY_REVIEW.md](THEORY_REVIEW.md) | 伴星・ちり・Saio 型・TDC・サーモスタットの評価 |
+| [CODE_AUDIT.md](CODE_AUDIT.md) | コードの問題点と修正案 |
+| [REPRODUCIBILITY.md](REPRODUCIBILITY.md) | 再現手順（実行済み・未実行の区別つき） |
+
+- コード: `auditlib/`（プロジェクトのコードを import しない独立実装）、`scripts/a01〜a12`、テスト `tests/test_audit.py`（`python -m pytest -q audit/tests`）
+- 結果: `results/`、図: `figures/audit_summary.png`
+
+![summary](figures/audit_summary.png)
