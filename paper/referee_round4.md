@@ -504,3 +504,26 @@ We thank the referee. With the time available we made the text changes below; th
 6. Numerical and analysis audit by a human expert.
 
 **Items the referee judged resolved or not counted** (R1-4, R1-7, R2-2, R2-6, APOGEE rebuild, title, Table E.1, ANN withdrawal) are unchanged. The other "partly resolved" and "unresolved" items in the referee's tables (R1-1, R1-2, R1-3, R1-5, R1-6, R1-8 to R1-11, R2-1, R2-3 to R2-5, R2-7, R2-8; 4.3 multiple testing; 4.6 cluster luminosity coordinate) are not addressed further in v4.13 and remain as stated in the paper.
+
+---
+# Version 4.14: analyses for the adversarial re-review of v4.11 (priorities 2 and 4), extinction maps, corrected ASAS-SN reading
+
+- **Priority 2, probabilistic LSP classification (pre-registered T17, commit 23eb437 before computing).** Periods and amplitudes of all
+  Fourier fundamentals perturbed log-normally (20% / 10%), dominant class recomputed, 200 realisations, Rubin combination; a fractional-
+  response fit to the class probabilities agrees. APOGEE −0.34 ± 0.13 (labels −0.36 ± 0.11), GALAH −0.27 ± 0.11, DR19 −0.71 ± 0.14
+  (flags) / −0.45 ± 0.12 (no flags); a third of the stars change class in ≥5% of realisations. Predicted attenuation >25% did not occur.
+  Heterogeneity falls (Q 11.2 → 6.5) but the pre-registered random-effects interval still includes zero (−0.43; −1.02 to +0.16).
+  Added to Sect. 4.3 and Table E.1. [partly resolved: measurement noise of the classification propagated; the choice of the Eq. 10 boundary itself is not]
+- **Priority 4, DR19 flag sensitivity (pre-registered T18).** flag_bad carries the effect (176 of 185 flagged stars). Against XP, flagged
+  stars scatter 1.7 times more (0.18 vs 0.11 dex) → by the pre-registered rule the flags mark unreliable [Fe/H] and the flagged
+  (pre-registered) DR19 sample is preferred; the excess is mostly in T_eff > 3,800 K. Replacing the flagged stars' [Fe/H] by
+  offset-corrected XP gives −0.63 ± 0.11. Added to Sect. 4.3, conclusion 2, Table E.1. [partly resolved: indicative, because XP is not independent of APOGEE-type spectroscopy]
+- **3-D extinction (version-3 review, "awaiting v3.1").** The astronomy channel's test (audit/dustmap3d, pre-registered 92ed919 at 02:51 UTC,
+  results 4bc88dd at 03:10) was checked and imported: Edenhofer + Marshall + Planck instead of the GSP-Phot-based map changes β by ≤0.02
+  in each sample; no correction or the full dust column change the survey slopes by ≤0.04. One sentence in Sect. 2.2, three references.
+  [resolved]
+- **Correction to v4.13 (ASAS-SN direct count).** The parallel analysis calibrated the ASAS-SN labels on 756 catalogued stars
+  (PREREG12, frozen 07:02:57 UTC): sensitivity 0.50 ± 0.03, false-positive rate 0.23 ± 0.02, so the labels keep only ~9% of a true slope;
+  −0.11 is consistent with a true slope of 0 and of −0.4. The v4.13 numbers "188 of 275 / 187 of 481" are replaced by this calibration, and
+  the text now says the direct count lacks the power to decide whether entry produces the association; it is not evidence that the
+  association disappears. ASAS-SN also calls metal-poor stars LSP more often (~2.5σ). Catalogue entry remains unresolved.
