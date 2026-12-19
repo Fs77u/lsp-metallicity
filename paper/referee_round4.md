@@ -358,3 +358,14 @@ Version 4.5 (`lsp_metallicity_v4.5.pdf`) adds, as exploratory results from the p
   These field numbers are post hoc (computed before the criterion was written) and labelled so in Sect. 5.
 - Text changed in Sect. 4.4 (one sentence), Sect. 5 ("Metallicity scale") and Sect. 6.1. The reading is limited to: a common spectroscopic bias
   larger than ≈0.065 dex is disfavoured; catalogue entry and classification are not addressed.
+
+---
+# Addendum for version 4.6 (parallel analysis `lsp-gc/` rounds 20–22)
+
+Checked against `lsp-gc/results/round21_results.json` (as summarised in RESULTS.md) and `round22_results.json`; PREREG22 frozen 05:42 UTC.
+- Blind replication of the field LSP–metallicity difference on Gaia RVS GSP-Spec ANN in the APOGEE field stars: −0.054 ± 0.012 dex (2,625 stars,
+  4.5σ; ASPCAP −0.033 ± 0.013). Added to Sect. 5 next to the two post hoc values.
+- APOGEE ASPCAP [Fe/H] of LPVs decreases relative to ANN with pulsation amplitude: −0.45 ± 0.04 dex per dex in 1,025 never-used APOGEE LPVs
+  (blind, 10.4σ), −0.39 ± 0.02 in the APOGEE field sample, −0.17 ± 0.05 in the Magellanic Clouds; within globular clusters APOGEE −0.32 ± 0.17,
+  ANN +0.13 ± 0.09. Added to Sect. 5 ("Amplitude-dependent metallicity bias"), the abstract, conclusion 3 and the caveat on LSP amplitudes in
+  Sect. 6. β has not yet been recomputed with the amplitude controlled or on ANN (first item in HANDOFF).
