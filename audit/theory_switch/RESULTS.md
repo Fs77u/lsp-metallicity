@@ -667,3 +667,19 @@ Tc form different K−[22] (dust) sequences versus period. A kinematic (older, l
 luminosity is in the same direction as a mass effect of that kind. So the cycle-30 relation is plausibly the Galaxy-wide,
 metallicity-readout-free counterpart of a mass/dredge-up effect, not a wholly new phenomenon. Not checked: full texts, and
 whether the cited direction exactly matches ours.
+
+## PREREG35.md — cycle 31: kinematic dust gradient at fixed pulsation period (frozen 97f44e3, 06:09:54 UTC). Bar |z| >= 3.51
+| sample | V_pec coef with log P_puls | without (same stars) | log P_puls coef |
+|---|---|---|---|
+| GALAH | +0.0409 ± 0.0155 (+2.6, n 701) | +0.046 (+2.9) | +0.48 (+4.9) |
+| DR19 | −0.0024 ± 0.0152 (−0.2, n 1,568) | +0.000 | +0.31 (+4.8) |
+| APOGEE | +0.0637 ± 0.0156 (+4.1, n 1,597) | +0.079 (+4.8) | +0.52 (+6.8) |
+| Gaia-only | +0.0565 ± 0.0123 (+4.6, n 3,501) | +0.061 (+4.7) | +0.39 (+6.4) |
+L1 combined **+0.0414 ± 0.0072, z = +5.74**, 3 samples positive at p < 0.05 → **SURVIVES AT FIXED PERIOD**.
+Reading: holding the pulsation period fixed removes only ~10–20% of the kinematic dust gradient. **Final new result of this
+session: at fixed luminosity, temperature, distance, latitude and pulsation period, kinematically hotter (older-population)
+O-rich long-period variables carry more 22-µm dust excess; it is seen in three independent samples (one never used before,
++4.6σ), is not explained by a readout-free metallicity (high-S/N ANN) or by astroNN age, and is absent in the DR19 sample
+(unexplained).** Direction is consistent with a lower-mass (no third dredge-up) population being dustier at fixed period
+(Tc-poor vs Tc-rich Miras, abstract level). Not checked: full literature, whether V_pec is tracing mass or something else
+(e.g. a bulge/thick-disc mix of different initial composition), DR19's null.
