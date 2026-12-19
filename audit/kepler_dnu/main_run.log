@@ -1,0 +1,73 @@
+WARNING: UnitsWarning: 'Angle[mas]' did not parse as fits unit: At col 0, Unit 'Angle[mas]' not supported by the FITS standard.  If this is meant to be a custom unit, define it with 'u.def_unit'. To have it recognized inside a file reader or other code, enable it with 'u.add_enabled_units'. For details, see https://docs.astropy.org/en/latest/units/combining_and_defining.html [astropy.units.core]
+WARNING: UnitsWarning: 'Angle[mas]' did not parse as fits unit: At col 0, Unit 'Angle[mas]' not supported by the FITS standard.  If this is meant to be a custom unit, define it with 'u.def_unit'. To have it recognized inside a file reader or other code, enable it with 'u.add_enabled_units'. For details, see https://docs.astropy.org/en/latest/units/combining_and_defining.html [astropy.units.core]
+/usr/local/lib/python3.13/site-packages/pandas/core/arraylike.py:402: RuntimeWarning: invalid value encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+WARNING: UnitsWarning: 'Angle[mas]' did not parse as fits unit: At col 0, Unit 'Angle[mas]' not supported by the FITS standard.  If this is meant to be a custom unit, define it with 'u.def_unit'. To have it recognized inside a file reader or other code, enable it with 'u.add_enabled_units'. For details, see https://docs.astropy.org/en/latest/units/combining_and_defining.html [astropy.units.core]
+WARNING: UnitsWarning: 'Angle[mas]' did not parse as fits unit: At col 0, Unit 'Angle[mas]' not supported by the FITS standard.  If this is meant to be a custom unit, define it with 'u.def_unit'. To have it recognized inside a file reader or other code, enable it with 'u.add_enabled_units'. For details, see https://docs.astropy.org/en/latest/units/combining_and_defining.html [astropy.units.core]
+{'S1 all giants logL>2.6, with dnu': (979, 57), 'S2 LPVs only logL>2.6, with dnu': (258, 57), 'S0 all giants logL>2.6, original (nu_max only)': (1367, 112), 'S3 all giants logL>2.6, APOKASC3_MASS': (698, 3)}
+                                        sample      mass model    n  n_lsp   b_mh  se_mh  vif_mh  vifw_mh    kappa  kappa_w
+              S1 all giants logL>2.6, with dnu         -    m0  979     57  0.166  0.531   1.111    2.305    3.490   10.339
+              S1 all giants logL>2.6, with dnu logM_seis    m1  979     57  0.160  0.531   1.114    2.307    3.829   10.501
+              S1 all giants logL>2.6, with dnu         -    m2  979     57 -3.618  0.913   1.766    5.947  590.722  981.282
+              S1 all giants logL>2.6, with dnu logM_seis    m3  979     57 -3.616  0.915   1.798    5.932  624.592 1010.543
+              S1 all giants logL>2.6, with dnu logM_dnuL    m1  979     57  0.955  0.665   1.133    2.934    3.981   10.327
+              S1 all giants logL>2.6, with dnu logM_dnuL    m3  979     57 -2.215  1.209   2.198    9.937  733.329 1337.921
+              S1 all giants logL>2.6, with dnu   logM_sg    m1  979     57  1.170  0.674   1.149    2.972    4.471   10.611
+              S1 all giants logL>2.6, with dnu   logM_sg    m3  979     57 -1.293  1.434   2.616   13.852  834.843 1623.082
+               S2 LPVs only logL>2.6, with dnu         -    m0  258     57 -0.764  0.685   1.229    1.639    7.695   10.772
+               S2 LPVs only logL>2.6, with dnu logM_seis    m1  258     57 -0.740  0.685   1.232    1.640    7.774   10.948
+               S2 LPVs only logL>2.6, with dnu         -    m2  258     57 -2.970  0.933   2.098    3.150  952.254 1025.312
+               S2 LPVs only logL>2.6, with dnu logM_seis    m3  258     57 -2.943  0.934   2.104    3.160  960.901 1049.499
+               S2 LPVs only logL>2.6, with dnu logM_dnuL    m1  258     57  0.177  0.736   1.315    1.939    8.054   11.577
+               S2 LPVs only logL>2.6, with dnu logM_dnuL    m3  258     57 -1.974  1.239   2.783    5.547 1116.028 1324.937
+               S2 LPVs only logL>2.6, with dnu   logM_sg    m1  258     57  0.376  0.741   1.366    1.911    8.319   12.330
+               S2 LPVs only logL>2.6, with dnu   logM_sg    m3  258     57 -1.296  1.505   3.693    8.052 1322.032 1651.692
+S0 all giants logL>2.6, original (nu_max only)         -    m0 1367    112 -0.455  0.350   1.127    2.308    3.731   11.481
+S0 all giants logL>2.6, original (nu_max only)   logM_sg    m1 1367    112  0.536  0.445   1.177    2.893    4.524   11.301
+S0 all giants logL>2.6, original (nu_max only)         -    m2 1367    112 -4.115  0.640   1.828    6.246  614.749  936.110
+S0 all giants logL>2.6, original (nu_max only)   logM_sg    m3 1367    112 -2.865  0.900   2.909   11.964  886.842 1384.025
+         S3 all giants logL>2.6, APOKASC3_MASS         -    m0  698      3 -1.453  0.976   1.058    1.996    3.485    3.701
+         S3 all giants logL>2.6, APOKASC3_MASS  logM_ak3    m1  698      3 -1.436  0.958   1.067    1.964    4.017    5.098
+         S3 all giants logL>2.6, APOKASC3_MASS         -    m2  698      3 -3.205  2.727   1.807   15.368  692.484  996.958
+         S3 all giants logL>2.6, APOKASC3_MASS  logM_ak3    m3  698      3 -3.727  2.689   2.047   14.922  794.720 1095.015
+logT                                         sample      mass model  vif_logT  vifw_logT  corr_mh_logT
+              S1 all giants logL>2.6, with dnu         -    m2      2.05   54419.12          0.75
+              S1 all giants logL>2.6, with dnu logM_seis    m3      2.10   54198.52          0.75
+              S1 all giants logL>2.6, with dnu logM_dnuL    m3      2.79   93412.86          0.84
+              S1 all giants logL>2.6, with dnu   logM_sg    m3      3.46  132558.13          0.89
+               S2 LPVs only logL>2.6, with dnu         -    m2      1.80    6665.35          0.69
+               S2 LPVs only logL>2.6, with dnu logM_seis    m3      1.81    6813.27          0.69
+               S2 LPVs only logL>2.6, with dnu logM_dnuL    m3      2.32   11853.86          0.81
+               S2 LPVs only logL>2.6, with dnu   logM_sg    m3      3.07   17189.97          0.87
+S0 all giants logL>2.6, original (nu_max only)         -    m2      2.14   44926.61          0.76
+S0 all giants logL>2.6, original (nu_max only)   logM_sg    m3      3.82   87918.60          0.87
+         S3 all giants logL>2.6, APOKASC3_MASS         -    m2      1.78   57940.69          0.93
+         S3 all giants logL>2.6, APOKASC3_MASS  logM_ak3    m3      2.14   68330.58          0.93
+logM_seis                           sample      mass model  vif_logM_seis  vifw_logM_seis  corr_mh_logM_seis
+S1 all giants logL>2.6, with dnu logM_seis    m1           1.02            1.06              -0.03
+S1 all giants logL>2.6, with dnu logM_seis    m3           1.04            1.19              -0.05
+ S2 LPVs only logL>2.6, with dnu logM_seis    m1           1.01            1.03               0.04
+ S2 LPVs only logL>2.6, with dnu logM_seis    m3           1.01            1.05               0.01
+logM_sg                                         sample    mass model  vif_logM_sg  vifw_logM_sg  corr_mh_logM_sg
+              S1 all giants logL>2.6, with dnu logM_sg    m1         1.06          2.41            -0.33
+              S1 all giants logL>2.6, with dnu logM_sg    m3         1.79          6.19            -0.78
+               S2 LPVs only logL>2.6, with dnu logM_sg    m1         1.33          2.05            -0.40
+               S2 LPVs only logL>2.6, with dnu logM_sg    m3         2.27          4.76            -0.79
+S0 all giants logL>2.6, original (nu_max only) logM_sg    m1         1.08          1.93            -0.32
+S0 all giants logL>2.6, original (nu_max only) logM_sg    m3         1.93          3.63            -0.71
+logM_dnuL                           sample      mass model  vif_logM_dnuL  vifw_logM_dnuL  corr_mh_logM_dnuL
+S1 all giants logL>2.6, with dnu logM_dnuL    m1           1.06            1.97              -0.31
+S1 all giants logL>2.6, with dnu logM_dnuL    m3           1.44            3.38              -0.66
+ S2 LPVs only logL>2.6, with dnu logM_dnuL    m1           1.22            1.94              -0.40
+ S2 LPVs only logL>2.6, with dnu logM_dnuL    m3           1.57            2.81              -0.66
+             mh  logT  logL  logM_seis  logM_sg  logM_dnuL  logR_seis
+mh         1.00 -0.36 -0.31       0.08     0.13       0.08      -0.11
+logT      -0.36  1.00 -0.47       0.11     0.27       0.20      -0.55
+logL      -0.31 -0.47  1.00      -0.10     0.15       0.17       0.57
+logM_seis  0.08  0.11 -0.10       1.00     0.03      -0.42       0.56
+logM_sg    0.13  0.27  0.15       0.03     1.00       0.90      -0.39
+logM_dnuL  0.08  0.20  0.17      -0.42     0.90       1.00      -0.61
+logR_seis -0.11 -0.55  0.57       0.56    -0.39      -0.61       1.00
+logR_seis - logR_L: median -0.002, scatter 0.156
+logT ~ mh+logM_seis+logL: R2=0.523, resid sd=149.4559 dex -> 134 K; coef mh=-0.0386
+logT ~ mh+logM_sg+logL: R2=0.711, resid sd=116.3566 dex -> 105 K; coef mh=-0.0441
