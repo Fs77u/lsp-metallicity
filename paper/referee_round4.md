@@ -544,3 +544,9 @@ We thank the referee. With the time available we made the text changes below; th
 - **ASAS-SN dilution.** Already estimated in v4.14 (labels keep ~9% of a true slope); unchanged. [resolved as an estimate; entry itself unresolved]
 
 **Still open after v4.15:** forward model of entry + detection + classification; independent test of the amplitude-dependent spectroscopic bias; Gaia epoch-photometry LSP classification (pre-registered in the parallel analysis, data not yet transferred); cause of the DR19 drop fractions (39.5% vs 5.8%); human expert audit.
+
+---
+# Version 4.16: catalogue entry tested directly (pre-registered EP, commit 2b14556 before any light curve was downloaded)
+- Gaia DR4 G-band epoch photometry of 10,002 bright cool GALAH giants (members or not), one fixed pre-whitening + Eq. 10 classifier. Calibration on 1,399 members: sensitivity 0.85, false-positive rate 0.076, attenuation 0.78 (pre-registered power requirement met).
+- P(LSP-dominated | giant): β = −0.37 ± 0.05 (corrected −0.47 ± 0.06); any LSP −0.43 ± 0.05; non-members only −0.30 ± 0.07; members −0.24 ± 0.10 (catalogue labels −0.23 ± 0.10); catalogue-based P(member & LSP-dom | giant) −0.68 ± 0.08.
+- Rule verdict: the association survives without conditioning on catalogue entry; entry steepens the catalogue value but does not create it. Caveats: small-amplitude (≈5 mmag) detections could include colour-dependent instrumental trends; GALAH metallicities, so a spectroscopic bias is not addressed. [resolved for the collider; spectroscopic bias still open]

@@ -1,0 +1,52 @@
+{
+ "E1 all merged bins": {
+  "n": 10002,
+  "beta": -0.3638832815077481,
+  "se": 0.04703595772107434,
+  "converged": true
+ },
+ "E2 non-members merged bins": {
+  "n": 5469,
+  "beta": -0.29355764069722506,
+  "se": 0.06889132049570058,
+  "converged": true
+ },
+ "E3 any merged bins": {
+  "n": 10002,
+  "beta": -0.42215670562768065,
+  "se": 0.04659744332984666,
+  "converged": true
+ },
+ "median dominant semi-amplitude of own LSP-dom stars: members / non-members": [
+  0.015352516722316644,
+  0.0050606711442376506
+ ],
+ "E1 with LSP-dom requiring amplitude >= 0.005 mag": {
+  "n": 10002,
+  "beta": -0.5354804075800914,
+  "se": 0.04977832461161623,
+  "converged": true,
+  "n_pos": 2536
+ },
+ "E2 non-members, amplitude >= 0.005": {
+  "n": 5469,
+  "beta": -0.5808178748026261,
+  "se": 0.0792765067318581,
+  "converged": true,
+  "n_pos": 972
+ },
+ "E1 with LSP-dom requiring amplitude >= 0.01 mag": {
+  "n": 10002,
+  "beta": -0.7077086864695843,
+  "se": 0.06219478300315546,
+  "converged": true,
+  "n_pos": 1285
+ },
+ "E2 non-members, amplitude >= 0.01": {
+  "n": 5469,
+  "beta": -1.1240214342392016,
+  "se": 0.21039545501652407,
+  "converged": false,
+  "n_pos": 64
+ }
+}
