@@ -41,3 +41,17 @@ Descriptive.
 ## Not attempted in this round (time)
 Catalogue-entry bias with external photometry (ASAS-SN/ZTF/OGLE), detection-efficiency correction of the globular clusters,
 bulge DR4 vs OGLE dominant-period discrepancy, 3-D extinction map replacement. Listed as open in the response.
+
+---
+## Addendum (written 2026-12-19 ~04:05 UTC, before T7 was computed)
+
+### T7. Globular clusters: control for pulsation amplitude
+Sample: the globular-cluster LPVs of Sect. 4.7 (`results/stage2_massloss/gc_lpv_members.csv`: member, not ellipsoidal, finite [Fe/H]
+and M_RP, M_RP < −2, score_lpv >= 3; 394 stars). Fetch their DR4 Fourier models from the Gaia archive and compute A_puls as in T2.
+Model: logit P(LSP_dom) = M_RP bins (0.5 mag, merged to >= 15 stars, as `audit/referee3/r3_gc.py`) + beta [Fe/H]_Harris (+ covariates),
+cluster bootstrap (500).
+(a) main: add log10 max(A_puls, 0.003) and an indicator for A_puls = 0 as covariates.
+(b) beta for A_puls < 0.02 mag and for A_puls >= 0.02 mag separately (A_puls = 0 stars excluded, as they are LSP by definition).
+(c) descriptive: d log10 A_puls / d[Fe/H] for stars with A_puls > 0, at fixed M_RP.
+Rule for (a): beta < 0 at >= 2 sigma (cluster bootstrap) -> "amplitude does not create the cluster slope"; |beta| < 1 sigma ->
+"cluster slope explained by pulsation amplitude"; otherwise "grey".
