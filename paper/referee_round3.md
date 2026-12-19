@@ -40,7 +40,7 @@ multiples of 62.97 d gives −0.36 ± 0.07. v2 also states that the emulator is 
 
 **7. Fixed M_Ks vs ΔK.** [new test] The combined slope is −0.41 (M_Ks), −0.42 to −0.46 (ΔK with tip slopes −0.4 to −0.8), −0.42 (M_bol)
 and −0.39 (spline). With ΔK computed from XP metallicities, so that the bin variable and the covariate do not share errors: −0.53 ± 0.13.
-The GSP-Phot A0 map is used only for the XP wide sample; an alternative-map test is running separately.
+Replacing the GSP-Phot-based extinction by Edenhofer+2024 (≤2 kpc), Marshall+2006 (inner plane) and Planck with a dust layer elsewhere changes β by ≤0.02 (combined −0.392 → −0.385, XP −0.441 → −0.438); brackets A_K = 0 to full column give −0.374 to −0.378 (`audit/dustmap3d`, pre-registered 92ed919).
 
 **8. Parallax steepening, SIMEX, Kepler, pre-registration record, binaries.**
 - [fixed] The steepening with stricter parallax cuts is selection, not dilution: degrading the parallax noise reproduces 5% of the
@@ -128,8 +128,7 @@ beyond our means; the paper states that the test uses our own model.
 - [disagree, partly] DR4 provides epoch GSP-Spec only for Cepheids and RR Lyrae (DR4 documentation Sect. 16.4.8; `ap_rvs_epoch`,
   9,776 sources). None of our LSP stars has it.
 - TGE is a two-dimensional total-extinction map and cannot replace a distance-resolved map. The Edenhofer+2024 map reaches only
-  1.25–2 kpc, where none of the APOGEE sample lies. An alternative-extinction test with full-coverage brackets is running in a separate
-  thread.
+  1.25–2 kpc, where none of the APOGEE sample lies. The independent-map test (`audit/dustmap3d`) changes β by ≤0.02 (≤0.3σ).
 
 **8. Additional references.** All 13 exist.
 - Content matches for Ardern-Arentsen+2025, Gaia DR4 AP validation (arXiv:2612.04247; the abstract does not mention epoch GSP-Spec
@@ -147,4 +146,3 @@ beyond our means; the paper states that the test uses our own model.
 - The fragile globular-cluster confirmation.
 - The temperature and C/O degeneracies.
 - The Magellanic tension.
-- The pending extinction-map test.

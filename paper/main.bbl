@@ -1,4 +1,4 @@
-\begin{thebibliography}{58}
+\begin{thebibliography}{61}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{{Abdurro'uf} {et~al.}(2022)}]{Abdurrouf2022}
@@ -69,6 +69,9 @@ Gustafsson, B. {et~al.} 2008, A\&A, 486, 951
 \bibitem[{Harris(1996)}]{Harris1996}
 Harris, W.~E. 1996, AJ, 112, 1487, 2010 edition
 
+\bibitem[{Edenhofer {et~al.}(2024)}]{Edenhofer2024}
+Edenhofer, G. {et~al.} 2024, A\&A, 685, A82
+
 \bibitem[{Freytag {et~al.}(2017)Freytag, Liljegren, \&
   H{\"o}fner}]{Freytag2017}
 Freytag, B., Liljegren, S., \& H{\"o}fner, S. 2017, A\&A, 600, A137
@@ -113,6 +116,9 @@ Shariat, C., El-Badry, K., MacLeod, M., \& Leiner, E. 2026, arXiv e-prints,
 \bibitem[{Li \& Wang(2026)}]{LiWang2026}
 Li, Y. \& Wang, C. 2026, arXiv e-prints, arXiv:2612.07955
 
+\bibitem[{Marshall {et~al.}(2006)}]{Marshall2006}
+Marshall, D.~J. {et~al.} 2006, A\&A, 453, 635
+
 \bibitem[{Moe {et~al.}(2019)Moe, Kratter, \& Badenes}]{Moe2019}
 Moe, M., Kratter, K.~M., \& Badenes, C. 2019, ApJ, 875, 61
 
@@ -143,6 +149,9 @@ Pinsonneault, M.~H. {et~al.} 2025, ApJS, 276, 69
 
 \bibitem[{Saio {et~al.}(2015)Saio, Wood, Takayama, \& Ita}]{Saio2015}
 Saio, H., Wood, P.~R., Takayama, M., \& Ita, Y. 2015, MNRAS, 452, 3863
+
+\bibitem[{{Planck Collaboration} {et~al.}(2014)}]{Planck2014}
+{Planck Collaboration}, Abergel, A., {et~al.} 2014, A\&A, 571, A11
 
 \bibitem[{{Rosales-Guzm{\'a}n} {et~al.}(2024)}]{RosalesGuzman2024}
 {Rosales-Guzm{\'a}n}, A. {et~al.} 2024, A\&A, 688, A124
