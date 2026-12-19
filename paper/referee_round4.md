@@ -188,3 +188,51 @@ this distortion into the XP slopes]
 - Appendix C: A2/A1 difference 0.095 ± 0.016.
 - Table A.1: XP vs APOGEE N = 2,541; GALAH, DR19, SkyMapper rows.
 - References: + Jönsson 2020, Mészáros 2020, McDonald & Trabucchi 2019, Zhang+2023.
+
+---
+# Response to the external re-review of version 4 (verdict: major revision)
+
+We thank the reviewer. Changes are in the current version 4 PDF (branch `claude/lsp-v4-referee5`, commits 50e80f8 and 454a02d).
+Two new checks were pre-registered before computing (addendum 2 of `audit/referee5/PREREGISTRATION.md`, commit 2c163c3).
+
+**1. Inconsistent numbers (2,723/2,724; 179/185; χ² 3.7/3.5).** [fixed]
+- APOGEE: the sample is 2,723 stars everywhere (audit fit code, β = −0.36 ± 0.11, used in Table 1 and the combination). Sect. 4.2 now
+  says explicitly that an independent re-analysis with a fresh DR4 cross-match gives the same value for 2,724 stars. The number 2,724
+  now appears only where that fresh cross-match is meant (Sects. 2, 4.2 and the DR19 dropout analysis of Sect. 4.3), and each time it
+  is labelled as such.
+- DR19: 185 is the number of flagged stars added when the flags are dropped from the sample used for the version-4 checks; 179 was the
+  count in the original pre-registered DR19 sample, which was built with slightly different S/N and T_eff limits. The text now explains
+  this (flag-passing stars: 2,927, β = −0.80 ± 0.13 in the check sample vs −0.82 ± 0.13 pre-registered).
+- χ²: 3.5 (k = 3) is the value for the de-duplicated combination (−0.38 ± 0.06, N = 7,176); 3.7 belonged to the version-3 combination
+  with the 58 shared stars counted twice (−0.39 ± 0.06). Both are now labelled.
+
+**2. Framing of the abstract; the pre-registered combination.** [fixed]
+- The results paragraph of the abstract now opens with "We find an apparent association, which we cannot yet separate from selection
+  effects and systematic errors".
+- The pre-registered combination is back in the abstract: β = −0.38 ± 0.06 with the flag-free DR19 value (a post hoc choice) and
+  −0.45 ± 0.07 with the pre-registered DR19 value, which makes the three surveys mutually inconsistent (χ² = 12.2, k = 3). The same
+  pair of numbers is given in Sect. 4.3.
+- Sect. 6.3 (one-dimensional models) is condensed to its conclusion, and conclusion 7 is shortened to two sentences.
+
+**3. Wide binaries: companions in other catalogues.** [done; not testable]
+We searched GALAH DR4 (main star table) and Gaia DR3 and DR4 GSP-Spec for all 37 companions. Result: GALAH has none of the companions
+(it has 4 of the primaries); DR4 GSP-Spec has 5 values and DR3 GSP-Spec 1, none passing the quality flags (first 13 flag digits 0).
+So 0 companions have a usable spectroscopic metallicity, against the 15 required by the pre-registered rule: "not testable". APOGEE/SDSS-V
+and LAMOST cannot be queried from this environment, and the XP catalogue of Zhang et al. (2023) on VizieR was unreachable; these remain
+open (HANDOFF item). As an exploratory look, Gaia DR3 GSP-Phot [M/H] exists for 11 companions; it shows no relation with the primaries'
+metallicities (Spearman ρ = −0.08, p = 0.81) and contains values as low as −3.3, so we do not use it. Sect. 5 (limitations) states this.
+
+**4. Propagation of XP compression and amplitude-dependent offset into β = −0.441.** [done as a proxy]
+The wide sample itself could not be re-run in this round (its table is not available in this environment), so the propagation was
+simulated on the 2,557 APOGEE stars with XP metallicities, taking APOGEE [Fe/H] as the truth (T9):
+- In the field, XP vs APOGEE has an OLS slope of 0.90 (rms residual 0.13 dex); the XP incidence slope is 1.37 times the APOGEE slope
+  for the same stars (−0.64 vs −0.47).
+- Simulated XP = scale s × Z + γ (log A_dom − median) + noise (0.11 dex), 200 draws each. The factor F = β(XP_sim)/β(Z):
+  s = 1: F = 0.90 (γ = 0), 1.04 (γ = −0.23), 1.05 (γ = −0.29); s = 0.77: 1.10, 1.29, 1.30; s = 0.57: 1.34, 1.60, 1.62.
+- Corrected wide-sample slope −0.441/F: −0.27 to −0.49 (−0.32 with the empirical field ratio 1.37).
+Conclusion, now in Sect. 5, the abstract and conclusion 2: the XP slopes may overstate the effect by up to a factor of about 1.6; none of
+the simulated distortions changes the sign, but the constant LSP offset of −0.020 dex (not included in the simulation) would reduce the
+slope further (to −0.19 on its own). A full rerun on the wide sample is listed as open.
+
+**5. Parallel exploratory results.** The results of the parallel theory work (pulsation-strength "switch" not supported; GALAH cool-star
+scatter ≈ 0.9 dex) are mentioned only as exploratory sentences in Sect. 4.3, with the branch name, and not used for any claim.

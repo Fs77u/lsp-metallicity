@@ -97,3 +97,17 @@ pulsation amplitudes of metal-rich cluster giants.
 - `x_galah_entry.py`: catalogue-entry slope in GALAH, P(bright cool giant is a DR4 LPV, score>=3) ~ M_Ks bins + [Fe/H]: −0.69 ± 0.06 (10,487 giants; any score −0.70 ± 0.05; Teff>3500 −0.70 ± 0.06). The APOGEE value was −0.94 ± 0.08.
 - `x_score.py`: GALAH score 3 −0.35 ± 0.13, score 4 −0.16 ± 0.16; DR19 no flags score 3 −0.55 ± 0.13, score 4 −0.41 ± 0.19.
 - `x_ratio_teff.py` (stars with >= 2 periods): GALAH Eq.10 −0.23 ± 0.12 → +Teff −0.14 ± 0.14, period ratio −0.16 ± 0.13 → −0.08 ± 0.15; DR19 no flags Eq.10 −0.51 ± 0.13 → −0.54 ± 0.17, ratio −0.62 ± 0.14 → −1.11 ± 0.19.
+
+## Addendum 2 (after the external re-review of v4; pre-registered in commit 2c163c3)
+
+### T8. Wide-binary companions — verdict: not testable
+37 pairs. GALAH DR4 mainstartable: 0 companions (4 primaries). Gaia DR4 GSP-Spec: 5 values, 0 strict; DR3 GSP-Spec: 1 value, 0 strict.
+So 0 usable spectroscopic companion metallicities (rule needs >= 15). Exploratory DR3 GSP-Phot for 11 companions: Spearman rho with the
+primary metallicity −0.08 (p = 0.81); medians LSP −0.96 vs non-LSP −0.86 (MWU p = 0.93); values down to −3.3, not usable.
+Not searched: APOGEE/SDSS-V (data.sdss.org unreachable), LAMOST (not allowed), Zhang+2023 XP (VizieR unreachable). `results/t8_wb.json`.
+
+### T9. XP distortion propagation (proxy on APOGEE, 2,557 stars with XP) — descriptive
+OLS XP = −0.026 + 0.90 Z (rms 0.13). β APOGEE −0.47 ± 0.12, β XP −0.64 ± 0.12 for the same stars (ratio 1.37).
+F = β(XP_sim)/β(Z), 200 draws: s=1: 0.90/1.04/1.05 (γ = 0/−0.23/−0.29); s=0.77: 1.10/1.29/1.30; s=0.57: 1.34/1.60/1.62.
+Wide β −0.441/F: −0.49 … −0.27 (−0.32 with the empirical ratio). Sign never changes; the constant −0.020 dex LSP offset (not included)
+would reduce it further. `results/t9_xp_propagation.json`, script `t9_xp_propagation.py`.
