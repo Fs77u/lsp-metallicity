@@ -65,7 +65,7 @@ num = Path("paper/v4/v4_numbers.json")
 if num.exists():
     rows = json.loads(num.read_text())["fig4"]
     colors = {"spec": "#333333", "xgb": "#2a6fdb", "amp": "#16a085", "ind": "#c0392b"}
-    fig, ax = plt.subplots(figsize=(5.6, 5.4))
+    fig, ax = plt.subplots(figsize=(5.6, 6.0))
     y = np.arange(len(rows))[::-1]
     for yi, (lab, b, s, g) in zip(y, rows):
         ax.errorbar(b, yi, xerr=s, fmt="o", color=colors[g], ms=4, capsize=2, lw=1.2)
@@ -75,6 +75,6 @@ if num.exists():
     handles = [plt.Line2D([], [], color=colors[k], marker="o", ls="", label=l) for k, l in
                [("spec", "spectroscopic [Fe/H] (*: pre-registered)"), ("xgb", "Gaia XP [M/H]"),
                 ("amp", "split by pulsation amplitude"), ("ind", "bulge / clusters / photometric")]]
-    ax.legend(handles=handles, fontsize=6.5, frameon=False, loc="lower left")
+    ax.legend(handles=handles, fontsize=6.5, frameon=False, loc="upper center", bbox_to_anchor=(0.3, -0.09), ncol=2)
     fig.tight_layout(); fig.savefig(FIG / "fig4_beta_summary.png", dpi=200); plt.close(fig)
 print("done")
