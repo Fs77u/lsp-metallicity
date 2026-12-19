@@ -837,3 +837,13 @@ found the fraction does not change with kinematics (presence −1.0σ, dominance
 (cycle 34) and +2.7σ (cycle 7). The earlier wording "meets the discovery rule ... paper's population effect is real" is
 narrowed to: "kinematically hotter catalogued O-rich giants have larger LSP amplitudes, independent of any spectroscopic
 metallicity".
+
+## PREREG45.md — cycle 41: blending check in all four samples (frozen af36174, 06:25:51 UTC; sha256 in freeze file). Bar |z| >= 3.54
+Clean stars (ipd_frac_multi_peak = 0) with log10(phot_bp_rp_excess_factor) controlled, otherwise the cycle-40 / cycle-35 models.
+| quantity | GALAH | DR19 | APOGEE | Gaia-only | combined | verdict |
+|---|---|---|---|---|---|---|
+| W45a log10 A_LSP on V_pec | +0.090 (+4.0, n 215) | +0.114 (+3.6, n 291) | +0.123 (+8.5, n 664) | +0.104 (+7.5, n 1,297) | +0.1096 ± 0.0088, z +12.5 | NOT BLENDING (ALL SAMPLES) |
+| W45b K−W4 on V_pec | +0.046 (+2.4, n 253) | +0.053 (+2.3, n 346) | +0.050 (+2.9, n 788) | +0.058 (+3.2, n 1,539) | +0.0515 ± 0.0095, z +5.4 | NOT BLENDING (ALL SAMPLES) |
+Reading: neither kinematic relation is produced by blended light; both keep their size among stars with a single clean
+image, and all four samples now agree in sign for both quantities. Scope note above (catalogue entry; amplitude ≠ fraction)
+still applies.
