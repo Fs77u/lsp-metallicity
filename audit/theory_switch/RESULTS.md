@@ -552,3 +552,16 @@ Verdicts: C1 **unclear** (the APOGEE LSP flip goes away, slope ≈ 0); C2 **FLIP
 Descriptive but large: in GALAH and DR19 the ANN [M/H] slope of log A_LSP becomes 4× steeper once ANN T_eff is held fixed
 (−0.092 → −0.379; −0.085 → −0.294). ANN [M/H] and T_eff come from the same spectrum fit and are correlated; part of this could
 be correlated pipeline errors rather than physics. Not a test; to be checked in independent stars (cycle 24, pre-registered).
+
+## PREREG28.md — cycle 24: ANN temperature control in the untouched Gaia-only sample (frozen c7e07e1, 05:57:22 UTC). Bar |z| >= 3.47
+| test | [M/H] slope with T_ANN | z | T_ANN coef | verdict |
+|---|---|---|---|---|
+| D1 log A_LSP | −0.477 ± 0.037 (n 3,120) | −12.8 | −0.97 (−8.3) | not steeper (vs −0.454 without T: difference −0.4σ) |
+| D2 log A_puls | −0.210 ± 0.038 (n 4,250) | −5.6 | −0.84 (−10.8) | **NEGATIVE** |
+Reading: in untouched stars the temperature term changes nothing (the slope was already steep), so the cycle-23 steepening in
+GALAH/DR19 is not a general "temperature unmasks the effect" law; rather, with T_ANN held fixed, three samples land at similar
+slopes (GALAH −0.38, DR19 −0.29, Gaia-only −0.48 dex of LSP amplitude per dex of [M/H]) and APOGEE at ≈ 0. Summary across
+cycles 19–24 on ANN: **"metal-poor O-rich giants have larger LSP amplitudes" holds in 3 of 4 independent samples, strongly in
+untouched stars (−12.6 to −12.8σ, both sky halves), and is not a metallicity readout artefact there; the APOGEE main sample
+is the exception and is unexplained (not latitude/parallax, LSP part partly temperature).** Pulsation amplitude is negative on
+ANN in the Gaia-only stars (−5.6σ with T, −5.5σ without), and in GALAH/DR19 once T is held fixed; APOGEE again positive.

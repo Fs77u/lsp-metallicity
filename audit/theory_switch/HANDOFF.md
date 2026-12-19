@@ -88,7 +88,10 @@
   MG−ANN 対 揺れ幅 −0.147±0.013(−11σ)。累積89検定、|z|≥3.45。
 - 22(PREREG26): 「APOGEEの逆向きは銀河面近く・距離の悪い星のせい」という仮説は外れ。|b|>5°・視差精度>5の星だけでもLSP揺れ +2.8σ、脈動揺れ +5.9σ で逆向きのまま。
   原因は未解明(候補: ANNの温度への敏感さ、APOGEEの選び方、RVSのS/N)。累積92検定、|z|≥3.46。
-- コード: w21_test.py, x22_test.py, y23_test.py, z24_test.py, a25_test.py, b26_test.py, fetch_gaiaonly2.py, fetch_ann_gaiaonly.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
+- 23(PREREG27、ANNの温度を固定): APOGEEのLSP揺れの逆向きは消える(+0.6σ)が、脈動揺れの逆向きは残る(+3.9σ)。
+  参考: GALAH・DR19ではLSP揺れの傾きが約4倍に急になる(−0.38、−0.29、−9.9σ・−7.0σ。事前登録の検定ではなく記述)。ANNの温度と金属量は同じスペクトルから同時に決まるので誤差の相関に注意。
+- 24(PREREG28、未使用のGaiaだけの星で温度を固定): LSP揺れ −0.477±0.037(−12.8σ、温度なしとほぼ同じ)、脈動揺れ −0.210(−5.6σ)。累積96検定、|z|≥3.47。
+- コード: w21_test.py, x22_test.py, y23_test.py, z24_test.py, a25_test.py, b26_test.py, c27_test.py, d28_test.py, fetch_gaiaonly2.py, fetch_ann_gaiaonly.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
 
 ## 宿題(優先順)
 0. **(新)APOGEE標本だけANNでLSP揺れ・脈動揺れの符号が逆になる理由**を調べる(銀河面・視差は22周目で否定済み。残りは温度、標本の選び方、RVSのS/N)。ここが解ければ
@@ -120,4 +123,5 @@
 旧更新5: 05:12 UTC
 旧更新6: 05:52 UTC
 旧更新7: 05:57 UTC
-最終更新: 06:00 UTC
+旧更新8: 06:00 UTC
+最終更新: 06:02 UTC
