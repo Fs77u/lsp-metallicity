@@ -222,3 +222,41 @@ larger LSP amplitudes, larger pulsation amplitudes, more 12-µm dust, and LSPs t
 (a ratio that blending cannot change). The size of each effect is what the metallicity slopes predict (IV ≈ O within
 ~1.5×). So the LSP–metallicity relation of the paper is a real property of the stellar population, not a spectroscopic
 readout artefact or a crowding effect. Kinematics cannot separate metallicity from age/mass (old stars are both).
+
+## Method-choice record
+Cycle 4 (|Z|) and cycle 5 (|Z| with distance/extinction) raised the crowding caveat; the kinematic proxy of cycle 6 was chosen
+after seeing those results. This is a re-choice of method after looking at data. All tests of cycles 4–7 are included in
+the cumulative count, so the significance thresholds already pay for it (count to PREREG11: 48 decision tests).
+
+## PREREG10 + PREREG11 — cycle 7 (frozen cfa7aa7 04:43:06 and d611932 04:43:25 UTC). Bars |z| >= 3.23 / 3.28
+**Part A — kinematics with log d and |sin b| controlled** (V slope per 100 km/s):
+G1 log(A_LSP/A_puls) +0.016 ± 0.006 (z +2.7; 1.5, 2.0, 1.2) INCONCLUSIVE · G2 log A_LSP +0.047 ± 0.006 (z +7.8) SURVIVES ·
+G3 log A_puls +0.077 ± 0.006 (z +12.4) SURVIVES · G4 K−W3 +0.030 ± 0.008 (z +3.6; 2.7, 0.3, 3.8) SURVIVES.
+
+**PREREG11 — joint fit Y ~ [M/H] + V_pec (all three surveys):**
+| outcome | b_M at fixed V | per-survey z | b_V at fixed [M/H] | per-survey z | [M/H] alone | verdicts |
+|---|---|---|---|---|---|---|
+| G1 log(A_LSP/A_puls) | −0.083 ± 0.017 (z −4.9) | −2.5, −2.5, −3.5 | +0.007 ± 0.006 (+1.2) | 0.9, 0.8, 0.3 | −0.093 | metallicity ✓, age/mass ✗ |
+| G2 log A_LSP | −0.203 ± 0.017 (−12.1) | −5.9, −11.7, −3.7 | +0.017 ± 0.006 (+2.7) | −0.3, −3.1, 6.4 | −0.215 | metallicity ✓, age/mass ✗ |
+| G3 log A_puls | −0.207 ± 0.017 (−11.9) | −5.5, −11.4, −3.8 | +0.043 ± 0.006 (+7.1) | 0.6, −1.1, 10.2 | −0.248 | metallicity ✓, age/mass ✓ (APOGEE-driven) |
+| G4 K−W3 | −0.359 ± 0.028 (−12.9) | −7.2, −7.5, −8.1 | +0.018 ± 0.008 (+2.4) | −0.2, 2.2, 2.6 | −0.372 | metallicity ✓, age/mass ✗ |
+All four metallicity effects pass the discovery bar (≥3.28σ combined, every survey individually significant, same sign).
+At fixed metallicity, kinematic age adds nothing significant except for the pulsation amplitude (and that only in APOGEE).
+
+**Part B — APOGEE astroNN age** (one survey; cannot meet the two-survey bar): [M/H] at fixed log age:
+G1 −0.109 ± 0.025 (z −4.4), G2 −0.398 ± 0.031 (−12.8), G3 −0.385 ± 0.029 (−13.3), G4 −0.520 ± 0.054 (−9.6) → all
+"METALLICITY ITSELF". Age coefficients: G2 +0.74, G3 +0.67 (both ~13σ), G1 +0.05 (1.3σ), G4 −0.03 (−0.6σ). Caveat: astroNN
+ages correlate POSITIVELY with XP [M/H] here (r = +0.4…+0.5), which is unphysical for a real age; they are unreliable for
+luminous LPVs, so Part B is weak evidence on age, but it does not remove the metallicity coefficients.
+
+### Where this leaves the claims (as of cycle 7)
+1. **LSP amplitude, LSP-to-pulsation amplitude ratio and 12-µm excess all rise toward low metallicity, at fixed luminosity,
+   at fixed kinematics, in three surveys.** The kinematic proxy shows the population effect is real (cycle 6), and the joint fit
+   shows it is carried by metallicity, not by kinematic age (cycle 7).
+2. **Surprising part:** the mid-infrared (12 µm) excess of field LPVs is LARGER at LOW metallicity (−0.36 mag per dex at fixed
+   kinematics, T_eff, extinction and M_Ks), while dust production is usually expected to fall with metallicity (e.g. Sloan et
+   al. 2008 for O-rich stars in the Magellanic Clouds). It vanishes in the least variable stars and is absent at 3.4 µm (cycle
+   3), as circumstellar silicate dust would be, but the formal amplitude-interaction test missed the strict bar (−2.2σ), and a
+   photospheric explanation in the W3 band is not fully excluded.
+3. Remaining alternative not excluded: part of the measured [M/H] slope could still be a readout bias in dusty variable stars;
+   the kinematic size checks (IV ≈ O) limit how large that part can be but do not set it to zero.
