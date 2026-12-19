@@ -56,3 +56,50 @@ With the pre-registered DR19 value (−0.82 ± 0.13) the combination is −0.45 
 - A bias that is specific to LSP stars but independent of amplitude.
 - The Teff/[Fe/H] degeneracy. Teff-matched differences are −0.009 ± 0.006 (APOGEE) and −0.028 ± 0.016 (GALAH).
 - No spectroscopy-free test in the disk metallicity range. The SkyMapper test (PR #38) is null but underpowered.
+
+---
+## Q4 (pre-registered addendum, commit 4de67f0): LSP boundary scaled by f in three surveys
+
+| f | APOGEE | GALAH | DR19 new (no flags) | combined |
+|---|---|---|---|---|
+| 0.3 | +0.05 ± 0.12 | −0.17 ± 0.11 | −0.32 ± 0.11 | −0.16 ± 0.06 |
+| 0.5 | −0.09 ± 0.11 | −0.22 ± 0.10 | −0.48 ± 0.10 | −0.27 ± 0.06 |
+| 0.7 | −0.21 ± 0.11 | −0.27 ± 0.10 | −0.53 ± 0.10 | −0.35 ± 0.06 |
+| 1.0 | −0.36 ± 0.11 | −0.27 ± 0.10 | −0.55 ± 0.11 | −0.39 ± 0.06 |
+| 1.5 | −0.42 ± 0.11 | −0.25 ± 0.10 | −0.50 ± 0.11 | −0.39 ± 0.06 |
+| 2.0 | −0.47 ± 0.12 | −0.23 ± 0.10 | −0.42 ± 0.10 | −0.37 ± 0.06 |
+
+**Verdict (rule): "small-sample fragility".** At f = 0.5 the combination is still −0.27 ± 0.06 (4.5σ).
+- The size of β does depend on where the boundary is drawn: it shrinks by about 30 % at f = 0.5 and 60 % at f = 0.3.
+- Wider boundaries leave it stable.
+- Our f = 1 classifications reproduce the stored ones in 100 % of stars.
+
+## Q5 (pre-registered addendum): stars that would be in the catalogue without their LSP
+
+Q5 keeps only stars whose largest non-LSP (pulsation) period has a G semi-amplitude of at least A_min. In those stars, "LSP present" means another published period sits at 4–15 times the pulsation period.
+
+| A_min | APOGEE | GALAH | DR19 new | combined | + log A_puls covariate |
+|---|---|---|---|---|---|
+| **0.03 (main)** | +0.44 ± 0.20 (955) | +0.24 ± 0.18 (409) | +0.32 ± 0.21 (861) | **+0.33 ± 0.11** | +0.02 ± 0.12 |
+| 0.02 | −0.12 ± 0.16 | +0.07 ± 0.15 | −0.04 ± 0.17 | −0.03 ± 0.09 | −0.21 ± 0.10 |
+| 0.05 | +1.05 ± 0.29 | +0.53 ± 0.27 | +0.93 ± 0.36 | +0.81 ± 0.17 | +0.44 ± 0.18 |
+
+**Verdict by rule: "gray".** The combined β is neither ≤ −2σ nor within 1σ of zero.
+- In substance, the result is stronger than gray, and it goes the *other way*: among clearly pulsating giants, a secondary LSP is *less* common in metal-poor stars (3σ).
+- With the pulsation amplitude as a covariate, it is consistent with zero.
+- The limitation stated in advance applies here. Metal-poor field giants pulsate more strongly (the median [Fe/H] rises from −0.62 to −0.50 as A_puls falls from ≥0.03 to 0.01–0.02 mag in APOGEE). A large pulsation makes a secondary LSP harder to detect, and the injection tests of the paper predict a positive detection bias of +0.2 to +0.6.
+- So the Q5 sign is what detection bias alone would produce. The test therefore cannot tell "no metallicity effect in strongly pulsating giants" from "effect hidden by detection".
+
+## Q6 (EXPLORATORY, after Q5): where the signal lives
+
+| | APOGEE | GALAH | DR19 new | combined |
+|---|---|---|---|---|
+| paper β, all | −0.36 ± 0.11 | −0.27 ± 0.10 | −0.55 ± 0.11 | −0.39 ± 0.06 |
+| excluding "LSP-only" stars (no pulsation period; in the catalogue through the LSP alone) | −0.36 ± 0.14 | −0.26 ± 0.12 | −0.67 ± 0.13 | −0.42 ± 0.07 |
+| only stars with A_puls ≥ 0.01 mag | −0.40 ± 0.15 | −0.24 ± 0.12 | −0.82 ± 0.14 | −0.47 ± 0.08 |
+| only stars with A_puls ≥ 0.02 mag | −0.11 ± 0.17 | +0.09 ± 0.16 | −0.46 ± 0.17 | −0.14 ± 0.10 |
+| P(star is LSP-only) vs [Fe/H] | −0.27 ± 0.13 | −0.19 ± 0.12 | −0.23 ± 0.12 | −0.23 ± 0.07 |
+
+- The stars that enter the catalogue only through their LSP (582, 296 and 656 of them) are not what creates the effect: removing them leaves β unchanged.
+- The effect is carried by giants whose pulsation amplitude is below about 0.02 mag. Among more strongly pulsating giants it is weak or reversed. That is where detection of a secondary LSP is hardest for metal-poor stars, so the two readings cannot be separated.
+- For the paper, the claim should be limited to "giants with small pulsation amplitudes", and Q5 should be reported as a limitation.
