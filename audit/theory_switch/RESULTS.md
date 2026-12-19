@@ -658,3 +658,12 @@ APOGEE (cycle 29). By the project's rule (cumulative bar and p < 0.05 in >= 2 in
 but it was found in cycle 10 as a by-product, and its cause is open. Candidate physics (not tested): at fixed luminosity,
 kinematically older stars have lower mass, i.e. higher L/M, which drives stronger pulsation-driven mass loss; astroNN ages
 for luminous LPVs may be too poor to see this. Not yet checked: period control and literature on AGB dust vs kinematics.
+
+### Literature note for cycle 30 (abstract level only, 06:11 UTC)
+A search found the technetium (Tc) Mira papers ("Period–mass-loss rate relation of Miras with and without technetium";
+"Interplay between pulsation, mass loss, and third dredge-up: More about Miras with and without technetium"; "The impact of
+third dredge-up on the mass loss of Mira variables"): Miras without Tc (no third dredge-up, i.e. lower initial mass) and with
+Tc form different K−[22] (dust) sequences versus period. A kinematic (older, lower-mass) population being dustier at fixed
+luminosity is in the same direction as a mass effect of that kind. So the cycle-30 relation is plausibly the Galaxy-wide,
+metallicity-readout-free counterpart of a mass/dredge-up effect, not a wholly new phenomenon. Not checked: full texts, and
+whether the cited direction exactly matches ours.
