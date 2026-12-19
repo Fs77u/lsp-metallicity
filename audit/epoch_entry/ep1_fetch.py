@@ -7,7 +7,8 @@ import pandas as pd, requests
 s = pd.read_parquet(sys.argv[1]); out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 nw = int(sys.argv[3]) if len(sys.argv) > 3 else 4; B = int(sys.argv[4]) if len(sys.argv) > 4 else 50
 ids = s.gaiadr3_source_id.astype("int64").tolist(); batches = [ids[i:i + B] for i in range(0, len(ids), B)]
-COLS = ["source_id", "g_obs_time", "g_flux", "g_flux_error", "transit_proc_flags"]
+import os
+COLS = ["source_id", "g_obs_time", "g_flux", "g_flux_error", "transit_proc_flags"] + (["rp_obs_time", "rp_flux", "rp_flux_error", "bp_obs_time", "bp_flux", "bp_flux_error"] if os.environ.get("XP") == "1" else [])
 def one(k):
     f = out / f"b{k:05d}.parquet"
     if f.exists():
