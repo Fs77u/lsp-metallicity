@@ -8,7 +8,7 @@
  "TODO-APO-T2": "pending",
  "TODO-T4": "gives a combined slope of $-0.39\\pm0.06$; the DR19 value without the 15 GALAH stars is $-0.53\\pm0.11$, and the refit of APOGEE without the 49 GALAH stars is pending (49 of 2\\,724 stars)",
  " TODO-T6A": " The anatomy of the 1\\,076 DR17 stars that fail the DR19 cuts needs the full DR19 table and is pending.",
- "TODO-EQ10TEFF": "not yet computed",
+ "TODO-EQ10TEFF": "not yet computed (the APOGEE refit is pending); among stars with at least two periods in the other surveys, both definitions weaken with $T_\\mathrm{eff}$ in GALAH (Eq.~10: $-0.23$ to $-0.14$; period ratio: $-0.16$ to $-0.08$), whereas in DR19 the period-ratio slope steepens ($-0.62\\pm0.14$ to $-1.11\\pm0.19$) and the Eq.~10 slope does not change ($-0.51$ to $-0.54$; exploratory)",
  "; TODO-T3a)": ", to be confirmed)",
  " TODO-T3-APO": "",
  "TODO-COMB-SHORT": "$\\beta=-0.39\\pm0.06$ (the removal of the 49 APOGEE--GALAH stars from APOGEE is pending)",

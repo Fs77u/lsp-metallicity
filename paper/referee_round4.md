@@ -10,7 +10,7 @@ association between LSP incidence and *measured* metallicity that we cannot yet 
 amplitude-dependent detection, a spectroscopic bias common to variable giants, or the temperature/C/O degeneracy.
 The detection-corrected slopes are no longer used, and the "conservative estimate" statements are withdrawn.
 
-TODO-APOGEE-STATUS
+**Status of the APOGEE parts.** The APOGEE DR17 catalogue (data.sdss.org) could not be downloaded in this round: from 03:30 UTC every connection to that host was reset. The APOGEE parts of T1–T4, T6(a) and the Eq. 10 + T_eff same-star check are therefore pending; the script is ready (`audit/referee5/t_apogee.py`) and the numbers will be added in version 4.1. Everything else below is computed, and the paper marks the pending values.
 
 ## Part 1: items of the first and second reports
 
@@ -63,7 +63,7 @@ AJ 160, 120), Mészáros et al. (2020, MNRAS 492, 1641), McDonald & Trabucchi (2
 (2023, MNRAS 524, 1855). Corsaro et al. (2017), Ardern-Arentsen et al. (2025) and Kushwahaa et al. (2026) are still not
 cited: we did not re-verify their bibliographic details in this round. [open]
 
-**R2-1 (paired XP–APOGEE; missing-XP stars).** TODO-T3
+**R2-1 (paired XP–APOGEE; missing-XP stars).** [partly] In the other two surveys the stars without XP give −0.88 ± 0.43 (GALAH, 92 stars) and −0.67 ± 0.47 (DR19, 150 stars), so the positive APOGEE value (+0.91 ± 0.46) is most likely a fluctuation. The APOGEE-specific anatomy (G, BP−RP, RUWE, BP/RP excess factor, |b|, amplitude, epochs, with KS tests, and the overlap with the top-1% DFBETA stars) is pending (T3, script ready).
 
 **R2-2 (GC [Fe/H] ≤ −1.5).** [fixed] Fig. 7 (left) now has the [Fe/H] ≤ −1.5 row (δ = −0.06 ± 0.07, N = 74) and the APOGEE row.
 
@@ -79,8 +79,8 @@ response wrote +0.090, a rounding of an earlier value). The bulge DR4/OGLE facto
 with possible causes. Field mass indicator and MC amplitude under M_K vs ΔK: [open].
 
 **R2-6 (figure/text inconsistencies).** [fixed]
-- Table 1: duplicates counted once (T4), N(LSP) for The Payne added; the combined N no longer double-counts. TODO-T4-numbers.
-- 2,541 vs 2,557: TODO-T3a.
+- Table 1: duplicates counted once (T4), N(LSP) for The Payne added; the combined N no longer double-counts. Provisional combination −0.39 ± 0.06 (duplicates removed from DR19; the APOGEE refit without the 49 GALAH stars is pending).
+- 2,541 vs 2,557: probable cause stated in Sect. 4.2 (see Part 2).
 - Fig. 4 redrawn with all surveys, the combined value and the amplitude splits; the selection-corrected rows are removed; the
   caption now names the pre-registered rows correctly.
 - Fig. 6 left (Fig. 7 in the numbering of the report) redrawn with the [Fe/H] ≤ −1.5 and APOGEE rows.
@@ -98,17 +98,21 @@ with possible causes. Field mass indicator and MC amplitude under M_K vs ΔK: [o
 - **"Fixed in advance" for an unanticipated effect.** [fixed] Sect. 4.3 now says that the headline rule (inverse-variance mean
   with flag-free DR19) was written after the flag effect was found but before the combination was computed (commit 7e3200e), so
   the choice of the flag-free sample is post hoc.
-- **2,541/2,557 (183/166).** TODO-T3a.
+- **2,541/2,557 (183/166).** [partly] Probable cause: the re-analysis matched the XGBoost table, which is indexed by DR3 identifiers, through DR4 identifiers, and 19 stars of the main sample changed identifier between DR3 and DR4 (`audit/REPRODUCIBILITY.md`); together with the one-star difference of the samples (2,724 vs 2,723) this accounts for the 17-star difference. The paper states this as probable; `t_apogee.py` counts the identifier changes among the stars without XP to confirm it (pending).
 - **Old figures and small errors.** [fixed] Fig. 4, Fig. 7 left, Table 2 footnote, Table A.1, Appendix C sign, A2/A1, −0.46/−0.48,
   Jönsson 2020, footnote commit — all corrected (see R2-6).
 - **Detection-corrected −0.8 to −1.8 and "conservative".** [fixed] Withdrawn (Sects. 4.5, 5, 6.1, 7).
 - **"Wrong sign".** [fixed] See R2-3.
 - **T_eff sign contradictions (Kepler −120 K, clusters +50 K, pooled +0.036/100 K).** [fixed in text, open in substance]
   Stated in Sect. 4.3 as unexplained, pointing to spectroscopic T_eff systematics of variable giants and/or different RGB/AGB mixes.
-- **Eq. 10 vs period-ratio behaviour with +T_eff.** [partly] TODO-EQ10TEFF.
+- **Eq. 10 vs period-ratio behaviour with +T_eff.** [partly] The same-star APOGEE comparison (1,844 stars) is pending (APOGEE
+  catalogue not reachable in this round). Exploratory in the other surveys (stars with ≥ 2 periods): GALAH, both definitions weaken
+  with T_eff (Eq. 10 −0.23 → −0.14; ratio −0.16 → −0.08); DR19, the ratio slope steepens (−0.62 → −1.11) while Eq. 10 does not change
+  (−0.51 → −0.54). The odd behaviour is therefore seen in both H-band ASPCAP samples but not in GALAH. The paper states that a
+  temperature term with such unstable behaviour cannot decide between metallicity and temperature.
 - **GALAH T_eff matching (70%).** [fixed] The pre-matching GALAH difference is −0.090 ± 0.021 dex (matched in M_Ks alone), twice
   the APOGEE value although the slope is shallower, because the GALAH [Fe/H] distribution is wider (σ = 0.57 dex against
-  TODO-APOSIGMA for APOGEE).
+  0.36 dex in DR19; the APOGEE value is pending).
 - **Title.** [fixed] New title: "Long secondary periods and metallicity in Galactic red giants: a weak association not yet
   separated from selection effects".
 
@@ -119,7 +123,7 @@ problem, and the abstract and conclusions now say so. The test the referee asks 
 photometry such as ASAS-SN, ZTF or OGLE, independent of DR4 catalogue entry) was not possible in this round and is the first item of
 the open list. What v4 adds: (o) the entry slope is reproduced in GALAH (exploratory: −0.69 ± 0.06 for 10,487 bright cool giants; `audit/referee5/x_galah_entry.py`), so it is not an APOGEE artefact; (i) non-cumulative bins of the dominant amplitude with the null (R1-4); (ii) non-cumulative bins of
 the pulsation amplitude A_puls (T2): GALAH −0.86 ± 0.22, DR19 −1.58 ± 0.27 at 0.01–0.02 mag; −0.43 ± 0.31 and −1.93 ± 0.37 at
-0.02–0.03 mag; +0.27 ± 0.19 and +0.14 ± 0.23 at ≥ 0.03 mag; TODO-APO-T2. The sign change near 0.03 mag is seen in every survey.
+0.02–0.03 mag; +0.27 ± 0.19 and +0.14 ± 0.23 at ≥ 0.03 mag; APOGEE pending. The sign change near 0.03 mag is seen in every survey.
 Within a fixed A_puls bin "LSP dominant" means "LSP amplitude larger than the pulsation amplitude", so these slopes also reflect the
 larger LSP amplitudes of metal-poor giants. On the Magellanic Clouds: their RGB-tip giants do lie in the A_puls < 0.02 regime, and
 the paper now states that this regime is exactly where the Galactic effect lives and where the Clouds do not show it.
@@ -128,13 +132,13 @@ the paper now states that this regime is exactly where the Galactic effect lives
 (median [Fe/H] −0.95/−1.01 vs −0.52/−0.58) and hence have high leverage; alone they give β = −0.16 ± 0.27; their LSP fraction is
 0.42 vs 0.47. P(flagged) depends on [Fe/H] (−3.9 ± 0.3 per dex) and on the [Fe/H] × LSP interaction (+1.33 ± 0.41). The referee's
 point that 73 added LSP stars move β by +0.27 is therefore explained by their extreme metallicities; which DR19 value is right
-depends on whether these metal-poor flagged spectra are reliable, which we cannot decide. The 39.5% vs 5.8% asymmetry (T6a) TODO-T6A.
+depends on whether these metal-poor flagged spectra are reliable, which we cannot decide. The 39.5% vs 5.8% asymmetry (T6a) needs the full DR19 table and the DR17 build and is pending. Note that our reconstruction of the flag-passing DR19 sample from the flag-free one gives 185 added stars (78 LSP) rather than the 179 (73 LSP) of v3, because the pre-registered sample (2,933) was built with a slightly different S/N/Teff selection than the flag-free one; β of the reconstructed flag-passing sample is −0.80 ± 0.13 (v3: −0.82 ± 0.13).
 
 **3.3 Globular-cluster amplitude bias and score-1 dropouts.** [fixed in text, open in substance] See R1-6. Injection–recovery
 correction of the cluster sample: [open].
 
 **3.4 APOGEE sign reversal below 3,500 K.** [new test] T1: GALAH −0.32 ± 0.11 (T > 3,500 K) and −0.44 ± 0.16 (T > 3,700 K);
-DR19 flag-free −0.73 ± 0.13 and −0.73 ± 0.20; TODO-APO-T1. Removing the coolest giants does not remove the effect.
+DR19 flag-free −0.73 ± 0.13 and −0.73 ± 0.20; APOGEE pending. Removing the coolest giants does not remove the effect.
 
 **3.5 XP amplitude slope reversal in clusters, XP compression.** [partly] The paper no longer says that the XP scale "does not
 collapse"; it states the compression (0.57 above −1.5) and the sign reversal of the amplitude slopes as evidence that XP distorts
@@ -150,14 +154,14 @@ this distortion into the XP slopes]
 
 **3.8 f = 0.5.** [fixed] Stated in the abstract and Sect. 4.3.
 
-**3.9 DFBETA top 1% and the 411 visit stars.** TODO-T3c. The period bias of the 411-star visit subsample is acknowledged. [open]
+**3.9 DFBETA top 1% and the 411 visit stars.** [open] The composition of the top-1% DFBETA stars and their overlap with the stars without XP are pending (APOGEE). The period bias of the 411-star visit subsample is acknowledged. [open]
 
 ## Part 4: minimum analyses for "major" — status
 
 1. Catalogue entry with external photometry and non-cumulative A_puls bins: bins done (T2); external photometry **open** (first
    priority).
-2. DR19 179/1,076 stars, T > 3,500/3,700 K, XP-missing/DFBETA: DR19 added stars done (T6b); 1,076 TODO-T6A; T_eff cut done for
-   GALAH/DR19 TODO-APO; XP-missing TODO-T3.
+2. DR19 179/1,076 stars, T > 3,500/3,700 K, XP-missing/DFBETA: DR19 added stars done (T6b); 1,076 pending; T_eff cut done for
+   GALAH/DR19, APOGEE pending; XP-missing done for GALAH/DR19, APOGEE pending.
 3. Cross-calibration and deduplication: done (T4, T5); bulge DR4/OGLE and fixed-ΔK: **open**.
 4. GC detection-efficiency correction: **open**. Full text/figure audit and reduced claims: done.
 
@@ -165,7 +169,7 @@ this distortion into the XP slopes]
 - Title and abstract rewritten (weaker claim; four open alternatives named).
 - APOGEE: Table 1 and the combination use the re-analysis value −0.36 ± 0.11 (2,724 stars); Sect. 4.2 quotes both this and the
   pre-registered pipeline value −0.36 ± 0.12 (2,723 stars).
-- Combined value: duplicates counted once; N = 7,171 instead of 7,235 (β changes by < 0.01; see Table 1 notes for the status).
+- Combined value: duplicates counted once; N will be 7,171 instead of 7,235 once the APOGEE refit without the 49 GALAH stars is done (provisional N = 7,220 with the 15 GALAH–DR19 stars removed; β = −0.39 ± 0.06 either way at the quoted precision).
 - Detection-corrected slopes (−0.8 to −1.8; e^1.1 ≈ 3) removed from Sects. 4.5, 6.1, 7 and Fig. 4.
 - Fig. 4: new rows (GALAH, DR19 with and without flags, combined, f = 0.5, period ratio, XP shifted, amplitude splits, bulge DR4/OGLE,
   GC variants, SkyMapper); selection-corrected rows removed.
