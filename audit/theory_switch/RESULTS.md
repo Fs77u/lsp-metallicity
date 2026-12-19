@@ -314,3 +314,28 @@ Reading: the dust–metallicity gradient appears with a spectrum-free proxy (kin
 both XP and spectroscopic metallicities, and the XP−spectroscopy difference does not track dust. The kinematic size is about
 60% of what the XP slope predicts, so at most roughly 40% of the measured slope could come from readout effects or from
 kinematics tracing [M/H] imperfectly; the rest is a real population gradient.
+
+## PREREG15.md — cycle 11: dust composition (frozen 58062ce, 04:52:18 UTC). Bar |z| >= 3.35
+Silicate index Si = (K−W3) − 0.737 (K−W4), O-rich, with K−W4 held fixed. n = 849 / 1,889 / 1,991 (dusty half 262 / 1,023 / 1,079).
+S1 all: [M/H] coefficient −0.079 ± 0.008 (z −9.4; −2.4, −4.3, −8.2) → **MORE SILICATE AT LOW [M/H]**.
+S2 dusty half: −0.094 ± 0.011 (z −8.7; −2.7, −4.4, −7.0) → **MORE SILICATE AT LOW [M/H]**.
+Reading: the iron-dust idea (McDonald et al. 2011, featureless excess in metal-poor ω Cen giants) is **not supported** for
+these field stars: at fixed total excess, metal-poor stars show relatively MORE 12-µm (silicate-band) emission. Caveat: the
+index also contains photospheric colour terms (SiO, water) that T_eff does not fully remove; and our stars are mostly
+[M/H] > −1, more metal-rich than ω Cen's iron-dust stars ([Fe/H] < −1).
+
+## Literature check (searched 2026-12-19 ~04:55 UTC; arXiv/ADS abstracts read, not full texts)
+- Globular clusters: dusty mass loss "largely independent of metallicity" (McDonald & van Loon 2007, arXiv:0710.1491; Origlia et
+  al. 2002, astro-ph/0201445); Origlia et al. 2014 (arXiv:1403.4096): mass-loss rate slowly INCREASES toward low metallicity,
+  but the fraction of stars losing mass rises with metallicity, so total mass loss rises mildly with [Fe/H]; Sloan et al. 2010
+  (arXiv:1006.5016): GC LPV dust mass-loss rate depends on metallicity (clearest when split by dust type); McDonald et al. 2011
+  (arXiv:1104.5155): metal-poor ω Cen stars show featureless (iron) excess, silicates only in the more metal-rich ones.
+- Magellanic Clouds: O-rich dust production falls with metallicity (Sloan et al. 2008, Magellanic zoo); O-rich mass-loss rate
+  nearly metallicity-independent between half and twice solar (Goldman et al. 2017, arXiv:1610.05761).
+- Dwarf galaxies: dust around metal-poor M-type stars exists (Boyer et al. 2017, arXiv:1711.02129; Jones et al. 2018,
+  arXiv:1712.06594), against models.
+- Theory: O-rich dust efficiency should fall with metallicity (Ferrarotti & Gail 2006; Mattsson et al. 2015, arXiv:1505.04811).
+- I found no study reporting that, at fixed luminosity, temperature and variability, Milky Way field O-rich LPVs are dustier at
+  lower [M/H]. The nearest results (Origlia 2014's per-star rate, the ω Cen and dwarf-galaxy detections) are compatible with
+  "metal-poor stars can be dusty" but not with the sign we find at fixed variability. The search covered abstracts only and
+  may have missed work; this must be re-checked before any claim.
