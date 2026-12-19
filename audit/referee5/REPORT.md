@@ -111,3 +111,13 @@ OLS XP = −0.026 + 0.90 Z (rms 0.13). β APOGEE −0.47 ± 0.12, β XP −0.64 
 F = β(XP_sim)/β(Z), 200 draws: s=1: 0.90/1.04/1.05 (γ = 0/−0.23/−0.29); s=0.77: 1.10/1.29/1.30; s=0.57: 1.34/1.60/1.62.
 Wide β −0.441/F: −0.49 … −0.27 (−0.32 with the empirical ratio). Sign never changes; the constant −0.020 dex LSP offset (not included)
 would reduce it further. `results/t9_xp_propagation.json`, script `t9_xp_propagation.py`.
+
+## Addenda 3 and 4 (after the final independent re-review; commits c39c788, 95dbd36)
+- T10 heterogeneity: prereg Q 11.7, I² 0.83, τ 0.25, RE −0.48 ± 0.16, HK (−1.20, +0.25); flag-free dedup Q 3.5, I² 0.42, RE −0.38 ± 0.08, HK (−0.73, −0.02).
+- T11 boundary (APOGEE): LSP r<0.25 vs non-LSP −0.08 ± 0.13 (898); r 0.25–0.5 −0.80 ± 0.20 (227); 0.5–1 −1.15 ± 0.23 (166);
+  dlog r/d[Fe/H] −0.40 ± 0.05; competing pulsation 47/41/32%; P(competing) vs FE +0.51 ± 0.17. f = 0.5 −0.09, f = 0.7 −0.20.
+- T12 luminosity: M_Ks bins −0.36…−0.37; ΔK slopes 0/−0.3/−0.62/−0.9 → −0.38/−0.41/−0.45/−0.44; noise in both ×0.98 / ×0.92.
+- T13 CR1 (HEALPix 5) SE ratio 0.96 APOGEE, 0.98 GALAH.
+- T14 any-period −0.31 ± 0.12; dlog A_LSP/d[Fe/H] −0.16 ± 0.02; dominance | LSP & A_puls>0 −0.33 ± 0.19 (+log A_puls −0.53 ± 0.20).
+- T15 ΔK null: spurious β +0.01…+0.02 (sd 0.12) for σ = 0.05–0.20.
+- T16 GALAH entry bounds (10,487 giants, 1,399 labelled entrants): −0.76 / +0.38 (uniform fills), −6.3 / +5.3 (metallicity-dependent).

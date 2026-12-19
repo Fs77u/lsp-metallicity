@@ -248,3 +248,67 @@ flag-free sample minus the 150 stars without an XP metallicity, and therefore la
 **2. Abstract: the constant XP offset.** [fixed] The abstract sentence now reads "... although known distortions of the XP scale could make
 the XP slope up to about 1.6 times too steep, and correcting for the constant 0.020 dex by which XP reads LSP stars lower than APOGEE would
 by itself halve it." This matches Sect. 5 (shift of +0.020 dex: −0.39 → −0.19 over all luminosities, −0.87 → −0.41 near the tip).
+
+---
+# Response to the final independent re-review of version 4 (two external referees; preliminary verdict: major revision)
+
+Version 4.2 (commits b29e0eb..71258d2 on `claude/lsp-v4-referee5`; PDF `lsp_metallicity_v4.2_preview.pdf`). New computations were
+pre-registered before computing in addenda 3 and 4 of `audit/referee5/PREREGISTRATION.md` (commits c39c788, 95dbd36); results in
+`audit/referee5/results/t10_12.json`, `t13_16.json`. We have also used the independent referee's `REQUIRED_MANUSCRIPT_CHANGES.md`
+and the parallel globular-cluster analysis (`lsp-gc/`, exploratory for this paper).
+
+**Item 2 (catalogue entry, collider bias).** [partly resolved] New paragraph "Catalogue entry as a collider" at the start of Sect. 5 explains
+why conditioning on entry can create a slope of either sign, and that IPW at fixed total variability does not remove the path. New
+"Estimand" paragraph in Sect. 3.1 states that β is defined among catalogue members. Worst-case bounds (T16, GALAH, 10,487 bright cool
+giants, 13% classified catalogue members): non-entrants all non-LSP −0.76 ± 0.08, all LSP +0.38 ± 0.08, metallicity-dependent fills
+−6.3 to +5.3, so the catalogue data do not constrain even the sign among all giants. A forward model of entry is not done (HANDOFF).
+
+**Item 3 (LSP boundary).** [partly resolved] T11 (APOGEE): LSP stars far below the boundary (r < 0.25, 898 stars) give −0.08 ± 0.13
+against all non-LSP stars; r = 0.25–0.5 and 0.5–1 give −0.80 ± 0.20 and −1.15 ± 0.23. Metal-poor LSP stars lie closer to the boundary
+(d log r/d[Fe/H] = −0.40 ± 0.05) and have fewer competing pulsation periods there (32% vs 47%). f = 0.5 reproduces −0.09 ± 0.11, f = 0.7
+gives −0.20 ± 0.11. Text (Sect. 4.3, "The LSP boundary") now says the slope may reflect relative dominance and amplitude rather than
+occurrence, and that the period-ratio definition also selects on dominance. T14 decomposition (Sect. 6, new subsection "What would be
+needed"): any-period occurrence −0.31 ± 0.12; log A_LSP −0.16 ± 0.02 per dex among LSP stars; dominance given an LSP and a pulsation
+period −0.33 ± 0.19 (−0.53 ± 0.20 with log A_puls). No single step carries the slope; occurrence is not separated from detection.
+Classification uncertainty is not propagated (HANDOFF).
+
+**Item 4 (heterogeneity).** [resolved] T10: pre-registered set Q = 11.7 (p = 0.003), I² = 0.83, τ = 0.25, DL random effects −0.48 ± 0.16,
+HK 95% −1.20 to +0.25 (includes zero); flag-free de-duplicated Q = 3.5, I² = 0.42, −0.38 ± 0.08, HK −0.73 to −0.02. Prediction intervals
+are uninformative with k = 3. Cool-star set: −0.50 (−1.02, +0.02) flag-free; −0.61 (−1.59, +0.38) pre-registered. These are in the
+abstract, Sect. 4.3, Table 1 (two new rows, footnote c) and conclusion 1; the common-effect values are labelled "for comparison only",
+and the "robust" verdict of T1 is qualified. Our recomputed common-effect value with the Table 1 inputs is −0.44 ± 0.07, χ² = 11.7;
+version 3/4 quoted −0.45 and 12.2 from slightly different inputs, which is now stated.
+
+**Item 5 (ΔK coupling).** [resolved] T12 (Table A-new "tab:lumcoupling"): M_Ks bins 0.15/0.25/0.5 mag and shifted edges −0.36 to −0.37;
+ΔK with tip slopes 0/−0.3/−0.62/−0.9: −0.38/−0.41/−0.45/−0.44; metallicity errors in both variables attenuate (×0.98 at 0.05 dex, ×0.92
+at 0.10 dex). T15 null simulation: spurious β +0.01 to +0.02 (spread 0.12) for errors of 0.05–0.20 dex. M_Ks remains primary; the text
+explains that at fixed ΔK the coefficient also absorbs 0.62 × the luminosity dependence. Latent-variable regression not done.
+
+**Item 6 (amplitude confounding).** [resolved in text] Sect. 4.7: the adjusted coefficient conditions on part of the outcome definition and
+is neither a total nor a direct effect; "fully accounted for" removed; opposite field/cluster responses explained by the opposite signs of
+d log A_puls/d[Fe/H]. Parallel analysis (exploratory here): in M_Ks bins the cluster slope is −0.13 ± 0.34 instead of −0.95 ± 0.35, now in
+the abstract, Sect. 4.7 and conclusion 4.
+
+**Item 7 (bulge, Clouds).** [resolved in text] Bulge: band agreement "shows that the band is not the cause, not that a metallicity effect
+exists"; conclusion 4 now gives the 588-star amplitude slopes (≈0 at fixed M_Ks, positive at fixed ΔK). Clouds: "do not show the higher
+LSP odds expected for the SMC … evidence against a metallicity effect of the Galactic size", the only test free of both the catalogue
+selection and the field spectroscopy; the exploratory APOGEE amplitude–metallicity trend in the Clouds is mentioned.
+
+**Item 8 (statistics).** [partly resolved] Cluster-robust (HEALPix level 5) SEs: ratio 0.96 (APOGEE) and 0.98 (GALAH) (T13). New Table
+(Appendix, "tab:prereg") lists every pre-registered test, commit, criterion and outcome; Sect. 3.3 states that no multiple-testing
+correction was applied and that single 2–3σ results should not be read individually. The A_puls = 0 quasi-separation is stated in Sect. 4.3.
+Open: several GALAH/DR19 fits report converged = False in the IRLS flag although the estimates are stable; not investigated (HANDOFF).
+
+**Item 9 (APOGEE reconstruction).** [resolved] Sect. 4.2 now says the 2,724-star value is the version-2 audit (−0.359 ± 0.114), and the
+version-4 refits use the 2,723-star rebuild from the project's APOGEE×DR4 table, which "reproduces the headline value, but it is not an
+independent reproduction from the APOGEE data and is a deviation from the pre-registration".
+
+**Item 10 (title, abstract).** [resolved] Title: "Long secondary periods and measured metallicity in Gaia DR4 long-period variables: a
+catalogue-conditional association not yet separated from selection and classification effects". The abstract results paragraph opens with
+the catalogue-conditional statement and gives the random-effects intervals; the conclusions paragraph says the association cannot be
+attributed to LSP incidence among red giants as a whole. "Weak" removed.
+
+**Other text items from the independent referee.** DFBETA corrected to −0.51 ± 0.12 (−0.56 with the original code); the "to be confirmed"
+marker replaced by "not confirmed"; Metallicity-scale paragraph in Sect. 5 (RVS GSP-Spec: combined −0.37 → −0.19 ± 0.04, exploratory).
+Reference DOIs (Jönsson 2020, Mészáros 2020, McDonald & Trabucchi 2019, Zhang 2023) and the 2026 arXiv references are not re-verified in
+this round (HANDOFF). Fig. 4 still shows the common-effect combined value (HANDOFF).
