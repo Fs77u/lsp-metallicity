@@ -16,7 +16,9 @@
 
 - この版は、別のAIによる一度目の再査読(判定 Major Revision)を受けて手直しした後のものです。その指摘への回答は回答書の末尾(Response to the external re-review of version 4)にあります。広いサンプルでのXPのゆがみの伝播はAPOGEE星での代理計算で、広いサンプルそのものでのやり直しと、広連星の伴星をAPOGEE/LAMOST/Zhang+2023で照合することはまだ終わっていません。
 
+- 版4.2は、さらに2つのAIによる最終査読(題名・要旨の条件付きの書き方、ランダム効果での統合、LSPの境界、カタログ参入の偏りなど)を受けて直したものです。その回答は回答書の最後の節にあります。
+
 添付:
-- lsp_metallicity_v4_preview.pdf(本文)
+- lsp_metallicity_v4.2_preview.pdf(本文、最新版)
 - response_to_referees_v4.md(回答書)
 - コードと事前登録: https://github.com/Fs77u/lsp-metallicity (ブランチ claude/lsp-v4-referee5 の audit/referee5/ 以下)
