@@ -742,3 +742,50 @@ Stars with ϖ/σ > 10, log(ϖ/σ) controlled, period included: GALAH +0.035 ± 0
 n 496), APOGEE +0.044 ± 0.015 (+2.9, n 1,216), Gaia-only +0.068 ± 0.013 (+5.1, n 3,300).
 R1 combined **+0.0515 ± 0.0088, z +5.83**, 2 samples positive at p < 0.05 → **NOT A PARALLAX-ERROR EFFECT**.
 All four samples now have the same sign (DR19 included).
+
+
+## 番号の対応表と訂正(06:22 UTC、版4スレッドの指摘を受けて)
+「N周目」と事前登録ファイルの番号は一致しない(周目 = PREREG番号 − 4、8周目以降)。版4スレッドが指摘した「34周目」の食い違いは
+この番号のずれによるもの: **34周目 = PREREG38.md**(code/n38_test.py、results/results_n38.json)で、検定した量は
+Q1 **log10 A_LSP** を V_pec に回帰(+0.0919 ± 0.0090、+10.2σ、n 3,063)と Q2 **log10(A_LSP/A_puls)**(+0.0159 ± 0.0097、+1.6σ)。
+一方 **PREREG34.md は30周目**で、検定した量は **K−W4(ちり)** と V_pec(+0.0689 ± 0.0135、+5.1σ)。報告の内容と数値は
+それぞれのファイル・コード・結果と一致している。今後の報告では検定した量の名前とPREREG番号を必ず書く。
+全39件の事前登録ファイルのSHA256は FREEZE_MANIFEST.md に一覧(凍結コミット内の同じファイルと全件一致)。
+
+| 周目 (cycle) | 事前登録ファイル | 検定した量 |
+|---|---|---|
+| 1 | PREREG4.md | RESULTS.md の該当節 |
+| 2 | PREREG5.md | RESULTS.md の該当節 |
+| 3 | PREREG6.md | RESULTS.md の該当節 |
+| 4 | PREREG7.md | RESULTS.md の該当節 |
+| 5 | PREREG8.md | RESULTS.md の該当節 |
+| 6 | PREREG9.md | RESULTS.md の該当節 |
+| 7 | PREREG10 + PREREG11.md | RESULTS.md の該当節 |
+| 8 | PREREG12.md | RESULTS.md の該当節 |
+| 9 | PREREG13.md | RESULTS.md の該当節 |
+| 10 | PREREG14.md | RESULTS.md の該当節 |
+| 11 | PREREG15.md | RESULTS.md の該当節 |
+| 12 | PREREG16.md | RESULTS.md の該当節 |
+| 13 | PREREG17.md | RESULTS.md の該当節 |
+| 14 | PREREG18.md | RESULTS.md の該当節 |
+| 15 | PREREG19.md | RESULTS.md の該当節 |
+| 16 | PREREG20.md | RESULTS.md の該当節 |
+| 17 | PREREG21.md | RESULTS.md の該当節 |
+| 18 | PREREG22.md | MG RVS で K−W4・log A_LSP・log A_puls(未使用Gaiaだけ) |
+| 19 | PREREG23.md | ANN で K−W4・log A_LSP・log A_puls |
+| 20 | PREREG24.md | K−W4 と V_pec(ANN換算) |
+| 21 | PREREG25.md | ANN で K−W4・log A_LSP・log A_puls・MG−ANN(未使用Gaiaだけ) |
+| 22 | PREREG26.md | APOGEE、銀河面・視差 |
+| 23 | PREREG27.md | ANN温度を固定 |
+| 24 | PREREG28.md | ANN温度を固定(未使用Gaiaだけ) |
+| 25 | PREREG29.md | ASPCAPカットの選択 |
+| 26 | PREREG30.md | APOGEEの明るさ |
+| 27 | PREREG31.md | RVSのS/Nで二分、log A_LSP |
+| 28 | PREREG32.md | RVSのS/Nで二分、K−W4・log A_puls |
+| 29 | PREREG33.md | K−W4 と V_pec に年齢 |
+| 30 | PREREG34.md | K−W4(ちり)と V_pec、未使用Gaiaだけ |
+| 31 | PREREG35.md | K−W4 と V_pec、周期をそろえて |
+| 32 | PREREG36.md | K−W4 と V_pec、6<R<11 kpc |
+| 33 | PREREG37.md | ANN F1 で log A_LSP、K−W4、K−W4 と V_pec |
+| 34 | PREREG38.md | log A_LSP と V_pec、log(A_LSP/A_puls) と V_pec(未使用Gaiaだけ) |
+| 35 | PREREG39.md | K−W4 と V_pec、ϖ/σ>10 |
