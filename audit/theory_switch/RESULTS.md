@@ -630,3 +630,15 @@ cycles 1–19, the dust model changed; T_ANN and ANN [M/H] are fitted together.)
 supported; the strong XP-based trend was mostly the APOGEE-system amplitude readout bias.** The robust, readout-free fact that
 dusty O-rich LPVs are kinematically hotter (cycle 20) remains, cause open. Pulsation amplitude: negative on high-S/N ANN
 (−5.4σ, not blind), likely real but weaker than on XP.
+
+## PREREG33.md — cycle 29: age and the kinematic dust gradient, APOGEE (frozen 157e655, 06:05:29 UTC). Bar |z| >= 3.50
+n = 2,002 O-rich APOGEE stars with kinematics and astroNN age.
+| fit | coefficient | z |
+|---|---|---|
+| J1 K−W4 on age (Gyr) + controls | +0.0062 ± 0.0053 | +1.2 → not shown |
+| K−W4 on V_pec, without age | +0.0701 ± 0.0135 | +5.2 |
+| K−W4 on V_pec, with age (J2) | +0.0694 ± 0.0138 | +5.0 → **NOT EXPLAINED BY AGE** |
+| age on V_pec (descriptive) | +0.168 ± 0.064 Gyr per 100 km/s | +2.6 |
+Reading: astroNN age does not explain the kinematic dust gradient (caveat: astroNN ages of luminous LPVs are extrapolations
+and only weakly track V_pec here). With high-S/N ANN [M/H] showing no dust trend (cycle 28), the gradient is explained by
+neither metallicity nor age so far. Open puzzle.
