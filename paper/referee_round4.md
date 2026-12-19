@@ -466,3 +466,17 @@ Checked against `lsp-gc/results/round30_results.json` (H57) and `round31_results
   subsection), 5 (metallicity scale; amplitude-dependent bias), 6.1, conclusion 3, Appendix F note. RVS metallicities are now described as
   not providing an independent check. Caveats: 54 metal-poor clusters; ANN flag-digit meanings not checked against DR4 documentation.
 - `audit/lsp-gc/` updated with rounds 28–31, MANIFEST.md and SHA256SUMS.txt (all non-data files verified).
+
+---
+# Addendum for version 4.12 (parallel analysis `lsp-theory/`, PREREG38 and PREREG40)
+
+Verified: all 40 entries of `lsp-theory/FREEZE_MANIFEST.md` — the SHA-256 of each PREREG file now equals the SHA-256 of the same file in its
+freeze commit on branch `claude/lsp-theory-prereg` (checked with `git show`), and the commit times precede the result files
+(PREREG38 commit a10ea50 06:16:44 UTC, results_n38.json 06:16:52; PREREG40 commit db9dc6a 06:19:34, results_p40.json 06:19:55). Cycle numbers
+differ from PREREG numbers by 4 (cycle 34 = PREREG38). PREREG34 is a dust (K−W4) test and is not used in the paper.
+- PREREG38 Q1 (untouched Gaia-only stars, no metallicity): log A_LSP rises with peculiar velocity, +0.092 ± 0.009 per 100 km/s (10.2σ; bar 3.52σ
+  for 115 tests). Q2 (A_LSP/A_puls, blending-insensitive): +1.6σ, inconclusive.
+- PREREG40: LSP presence −0.013 ± 0.013 and LSP dominance +0.005 ± 0.013 per 100 km/s (5,088 stars): no change.
+Added as one exploratory paragraph-end in Sect. 6 (caveat on LSP amplitudes): supports a population dependence of LSP amplitude, not of the
+catalogue-conditional LSP dominance studied in the paper; kinematics cannot separate metallicity from age and mass. Not added to the
+abstract or conclusions.
