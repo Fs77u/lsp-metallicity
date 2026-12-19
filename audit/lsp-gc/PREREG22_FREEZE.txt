@@ -1,0 +1,1 @@
+PREREG22.md sha256 41a0c4691cab5754e5957e7c896219d7b38ea023acbdcd2d0dcfc40b5bf302c3  frozen 2026-12-19T05:42:36Z (before round-22 computations)

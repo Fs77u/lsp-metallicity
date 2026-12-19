@@ -1,0 +1,1 @@
+PREREG21.md sha256 512d94ccbe6bfb1abcb0f529ed7d4bca2eb42b99dae781ba4d79c6e801363e5e  frozen 2026-12-19T05:41:34Z (before round-21 computations)

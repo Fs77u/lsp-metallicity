@@ -1,0 +1,43 @@
+{
+ "n_expanded": 364,
+ "V18a XP expanded": {
+  "n": 265,
+  "n_cl": 60,
+  "b_gc": -0.2012708771273757,
+  "se": 0.08354367998657276
+ },
+ "V18a verdict": "SUPPORTED",
+ "V18a z": -2.4091693968918317,
+ "V18b APOGEE expanded": {
+  "n": 30,
+  "n_cl": 10,
+  "b_gc": -0.3234295510548737,
+  "se": 0.1726892567237586
+ },
+ "V18b verdict": "not replicated",
+ "V18c XP outside 1 r_h": {
+  "n": 169,
+  "n_cl": 42,
+  "b_gc": -0.21320561370758634,
+  "se": 0.11801214909430828
+ },
+ "V18c verdict": "not robust",
+ "V18d": {
+  "GALAH": {
+   "observed_slope_K+colour": -0.06893677713321017,
+   "predicted_from_bias": -0.07037200216986653,
+   "fraction": 1.0208194391490482
+  },
+  "DR19": {
+   "observed_slope_K+colour": -0.3683603266901783,
+   "predicted_from_bias": -0.2392559759286564,
+   "fraction": 0.6495161356773651
+  },
+  "APOGEE": {
+   "observed_slope_K+colour": -0.4932686027138442,
+   "predicted_from_bias": -0.2159816491101543,
+   "fraction": 0.4378580917615183
+  }
+ },
+ "H18 discovery rule": false
+}

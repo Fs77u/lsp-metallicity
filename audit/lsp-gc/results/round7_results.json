@@ -1,0 +1,64 @@
+{
+ "V22a none": {
+  "M_Ks bins": {
+   "n": 274,
+   "n_lsp": 78,
+   "beta": -0.12963891017714388,
+   "se_hess": 0.2917568660739914,
+   "se_clboot": 0.34106649354878615,
+   "boot_fail": 167,
+   "converged": true
+  },
+  "M_RP bins (reference)": {
+   "n": 274,
+   "n_lsp": 78,
+   "beta": -0.9454821522259966,
+   "se_hess": 0.2917736974566585,
+   "se_clboot": 0.35467026801711354,
+   "boot_fail": 40,
+   "converged": true
+  }
+ },
+ "V22b +logA": {
+  "M_Ks bins": {
+   "n": 274,
+   "n_lsp": 78,
+   "beta": 0.551479067670021,
+   "se_hess": 0.33769704885266427,
+   "se_clboot": 0.38741972556496446,
+   "boot_fail": 121,
+   "converged": true
+  },
+  "M_RP bins (reference)": {
+   "n": 274,
+   "n_lsp": 78,
+   "beta": 1.0321253148591012,
+   "se_hess": 0.4057374597792606,
+   "se_clboot": 0.5059032894606845,
+   "boot_fail": 20,
+   "converged": true
+  }
+ },
+ "V22c +logA+colour": {
+  "M_Ks bins": {
+   "n": 274,
+   "n_lsp": 78,
+   "beta": -0.008510542346152731,
+   "se_hess": 0.4421668183548729,
+   "se_clboot": 0.5291348831957073,
+   "boot_fail": 163,
+   "converged": true
+  },
+  "M_RP bins (reference)": {
+   "n": 274,
+   "n_lsp": 78,
+   "beta": 0.4565654339663538,
+   "se_hess": 0.5017132984443076,
+   "se_clboot": 0.6471947455680296,
+   "boot_fail": 12,
+   "converged": true
+  }
+ },
+ "drop_vs_MRP_sigma": 0.7543021181079483,
+ "verdict": "grey"
+}

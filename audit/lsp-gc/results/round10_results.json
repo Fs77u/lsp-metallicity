@@ -1,0 +1,45 @@
+{
+ "V27a GALAH\u2229APOGEE": {
+  "n": 29,
+  "slope_APOGEE": -0.084662182374412,
+  "slope_GALAH": 0.11215482008018976,
+  "diff": -0.19681700245460176,
+  "se_diff": 0.0759529796819663,
+  "z": -2.5913006083332433,
+  "verdict": "consistent with H27"
+ },
+ "V27b GC both systems": {
+  "n_both": 45,
+  "APOGEE": {
+   "n": 28,
+   "n_cl": 9,
+   "b_gc": -0.3972945832920568,
+   "se": 0.23566160057459656
+  },
+  "GSP-Spec": {
+   "n": 34,
+   "n_cl": 10,
+   "b_gc": 0.15537920660876206,
+   "se": 0.6500576273873112
+  },
+  "difference (APOGEE - GSP)": {
+   "n": 28,
+   "n_cl": 9,
+   "b_gc": -0.778377329044225,
+   "se": 0.8506832416896061
+  }
+ },
+ "V27b verdict": "consistent with H27",
+ "V27c Magellanic Clouds APOGEE": {
+  "n": 1301,
+  "n_SMC": 164,
+  "b_MC": -0.31226409262063204,
+  "se": 0.021069102835220562,
+  "z": -14.820948716365363,
+  "b_MC_XP (descriptive)": -0.2704821747802911,
+  "n_XP": 1278,
+  "FE_H sd": 0.2889997959136963,
+  "verdict": "as predicted by H27 (but ambiguous with real age-metallicity)"
+ },
+ "H27 overall": "suggestive at best (pre-declared ceiling)"
+}

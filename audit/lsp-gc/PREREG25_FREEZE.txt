@@ -1,0 +1,1 @@
+PREREG25.md sha256 f3388c630f0ffc06e8118ce8ae413d08ed22208db1fb915ae47fd6eb17702a14  frozen 2026-12-19T05:50:59Z (before round-25 computations)

@@ -1,0 +1,1 @@
+PREREG14.md sha256 f53ac7f314f0ecdd91a3264b87c88dc8930b25a8aa043cb533a2195cf013e19e  frozen 2026-12-19T05:18:23Z (before round-14 computations)

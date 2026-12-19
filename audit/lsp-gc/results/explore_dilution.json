@@ -1,0 +1,33 @@
+{
+ "note": "EXPLORATORY, after round 13, not pre-registered",
+ "GALAH": {
+  "n": 1098,
+  "var_FE": 0.2858375092662379,
+  "var_GSP": 0.27322745301281537,
+  "cov": 0.1559248666977819,
+  "lambda=cov/var_GSP (attenuation of slopes on GSP)": 0.5706778911798019,
+  "b_FE_on_logA": -0.21438347704889013,
+  "b_GSP_on_logA": -0.28614605410854904,
+  "median G": 11.429537
+ },
+ "DR19": {
+  "n": 2447,
+  "var_FE": 0.08288709189978252,
+  "var_GSP": 0.15747117284957415,
+  "cov": 0.07437785153732918,
+  "lambda=cov/var_GSP (attenuation of slopes on GSP)": 0.47232677696748554,
+  "b_FE_on_logA": -0.3142067888405172,
+  "b_GSP_on_logA": -0.05622764368630254,
+  "median G": 12.420236
+ },
+ "APOGEE": {
+  "n": 2101,
+  "var_FE": 0.07878834769719739,
+  "var_GSP": 0.5048198901899387,
+  "cov": 0.06066455467406071,
+  "lambda=cov/var_GSP (attenuation of slopes on GSP)": 0.12017069028566932,
+  "b_FE_on_logA": -0.4542553941222847,
+  "b_GSP_on_logA": -0.4837272977623125,
+  "median G": 12.532388687133789
+ }
+}
