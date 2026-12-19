@@ -1,0 +1,854 @@
+{
+ "reproduce": {
+  "APOGEE": {
+   "n": 2723,
+   "n_lsp": 1291,
+   "beta": -0.3592033562721164,
+   "se": 0.11450141390686236,
+   "converged": true
+  },
+  "GALAH": {
+   "n": 1399,
+   "n_lsp": 689,
+   "beta": -0.2727244052847516,
+   "se": 0.10175252827276726,
+   "converged": false
+  },
+  "DR19_noflag": {
+   "n": 3112,
+   "n_lsp": 1450,
+   "beta": -0.5478175278317999,
+   "se": 0.10519104138490812,
+   "converged": false
+  },
+  "DR19_prereg": {
+   "n": 2927,
+   "n_lsp": 1372,
+   "beta": -0.7978126497115503,
+   "se": 0.12660948891068888,
+   "converged": false
+  }
+ },
+ "beta_vs_f": {
+  "APOGEE": {
+   "0.3": {
+    "n": 2723,
+    "n_lsp": 962,
+    "beta": 0.045367972289146075,
+    "se": 0.11905318827418976,
+    "converged": false
+   },
+   "0.4": {
+    "n": 2723,
+    "n_lsp": 1051,
+    "beta": -0.06633823892463123,
+    "se": 0.11621422434466762,
+    "converged": false
+   },
+   "0.5": {
+    "n": 2723,
+    "n_lsp": 1125,
+    "beta": -0.09158560563632342,
+    "se": 0.11494613187750587,
+    "converged": true
+   },
+   "0.6": {
+    "n": 2723,
+    "n_lsp": 1170,
+    "beta": -0.14427518468614986,
+    "se": 0.1143735221974911,
+    "converged": true
+   },
+   "0.7": {
+    "n": 2723,
+    "n_lsp": 1204,
+    "beta": -0.19564051251588685,
+    "se": 0.1141195804834879,
+    "converged": true
+   },
+   "0.8": {
+    "n": 2723,
+    "n_lsp": 1243,
+    "beta": -0.3234445547215739,
+    "se": 0.11430869854801043,
+    "converged": true
+   },
+   "0.9": {
+    "n": 2723,
+    "n_lsp": 1271,
+    "beta": -0.35775321646984043,
+    "se": 0.11454349958219934,
+    "converged": true
+   },
+   "1.0": {
+    "n": 2723,
+    "n_lsp": 1291,
+    "beta": -0.3592033562721164,
+    "se": 0.11450141390686236,
+    "converged": true
+   },
+   "1.2": {
+    "n": 2723,
+    "n_lsp": 1325,
+    "beta": -0.37511379543514656,
+    "se": 0.11457905068058176,
+    "converged": true
+   },
+   "1.5": {
+    "n": 2723,
+    "n_lsp": 1369,
+    "beta": -0.40085268495657544,
+    "se": 0.1149289178041315,
+    "converged": true
+   },
+   "2.0": {
+    "n": 2723,
+    "n_lsp": 1430,
+    "beta": -0.4495388351897461,
+    "se": 0.1156795507516505,
+    "converged": true
+   },
+   "agreement_with_published_y_at_f1": 1.0
+  },
+  "GALAH": {
+   "0.3": {
+    "n": 1399,
+    "n_lsp": 468,
+    "beta": -0.17296338830221503,
+    "se": 0.10537710538276637,
+    "converged": false
+   },
+   "0.4": {
+    "n": 1399,
+    "n_lsp": 527,
+    "beta": -0.19797653036506882,
+    "se": 0.1030266710970231,
+    "converged": false
+   },
+   "0.5": {
+    "n": 1399,
+    "n_lsp": 569,
+    "beta": -0.22297204938573656,
+    "se": 0.10209128721113964,
+    "converged": false
+   },
+   "0.6": {
+    "n": 1399,
+    "n_lsp": 607,
+    "beta": -0.25100676423797375,
+    "se": 0.10152043944943666,
+    "converged": false
+   },
+   "0.7": {
+    "n": 1399,
+    "n_lsp": 638,
+    "beta": -0.2741877571117657,
+    "se": 0.10141650052800541,
+    "converged": false
+   },
+   "0.8": {
+    "n": 1399,
+    "n_lsp": 663,
+    "beta": -0.31190464109091165,
+    "se": 0.10191028166791061,
+    "converged": false
+   },
+   "0.9": {
+    "n": 1399,
+    "n_lsp": 678,
+    "beta": -0.275654844561741,
+    "se": 0.10163679486910798,
+    "converged": false
+   },
+   "1.0": {
+    "n": 1399,
+    "n_lsp": 689,
+    "beta": -0.2727244052847516,
+    "se": 0.10175252827276726,
+    "converged": false
+   },
+   "1.2": {
+    "n": 1399,
+    "n_lsp": 703,
+    "beta": -0.2614871240579686,
+    "se": 0.10165348322755177,
+    "converged": false
+   },
+   "1.5": {
+    "n": 1399,
+    "n_lsp": 740,
+    "beta": -0.25417546448489936,
+    "se": 0.10221637659565924,
+    "converged": false
+   },
+   "2.0": {
+    "n": 1399,
+    "n_lsp": 770,
+    "beta": -0.23121250431051643,
+    "se": 0.1027137411978074,
+    "converged": false
+   },
+   "agreement_with_published_y_at_f1": 1.0
+  },
+  "DR19_noflag": {
+   "0.3": {
+    "n": 3112,
+    "n_lsp": 1082,
+    "beta": -0.32076663244049936,
+    "se": 0.10627564346012437,
+    "converged": false
+   },
+   "0.4": {
+    "n": 3112,
+    "n_lsp": 1182,
+    "beta": -0.43223407846194684,
+    "se": 0.10513193411752314,
+    "converged": false
+   },
+   "0.5": {
+    "n": 3112,
+    "n_lsp": 1265,
+    "beta": -0.4799728789035574,
+    "se": 0.10476213809299038,
+    "converged": false
+   },
+   "0.6": {
+    "n": 3112,
+    "n_lsp": 1320,
+    "beta": -0.5330882254795959,
+    "se": 0.10500852043476996,
+    "converged": false
+   },
+   "0.7": {
+    "n": 3112,
+    "n_lsp": 1356,
+    "beta": -0.5346411392991998,
+    "se": 0.10498493436546609,
+    "converged": false
+   },
+   "0.8": {
+    "n": 3112,
+    "n_lsp": 1395,
+    "beta": -0.5372433147392952,
+    "se": 0.1049836912435408,
+    "converged": false
+   },
+   "0.9": {
+    "n": 3112,
+    "n_lsp": 1424,
+    "beta": -0.5080593360790856,
+    "se": 0.10474017539630248,
+    "converged": true
+   },
+   "1.0": {
+    "n": 3112,
+    "n_lsp": 1450,
+    "beta": -0.5478175278317999,
+    "se": 0.10519104138490812,
+    "converged": false
+   },
+   "1.2": {
+    "n": 3112,
+    "n_lsp": 1485,
+    "beta": -0.5159986832509162,
+    "se": 0.10502227750315737,
+    "converged": false
+   },
+   "1.5": {
+    "n": 3112,
+    "n_lsp": 1539,
+    "beta": -0.5011575152715233,
+    "se": 0.1051533720323085,
+    "converged": true
+   },
+   "2.0": {
+    "n": 3112,
+    "n_lsp": 1603,
+    "beta": -0.42328066168281836,
+    "se": 0.10476153921682495,
+    "converged": false
+   },
+   "agreement_with_published_y_at_f1": 1.0
+  },
+  "DR19_prereg": {
+   "0.3": {
+    "n": 2927,
+    "n_lsp": 1030,
+    "beta": -0.5723875107702889,
+    "se": 0.12768314315313772,
+    "converged": false
+   },
+   "0.4": {
+    "n": 2927,
+    "n_lsp": 1121,
+    "beta": -0.6958110339623932,
+    "se": 0.12694804675961502,
+    "converged": false
+   },
+   "0.5": {
+    "n": 2927,
+    "n_lsp": 1199,
+    "beta": -0.7389186762729111,
+    "se": 0.12650251003034096,
+    "converged": false
+   },
+   "0.6": {
+    "n": 2927,
+    "n_lsp": 1249,
+    "beta": -0.783784772481735,
+    "se": 0.12672202380376135,
+    "converged": false
+   },
+   "0.7": {
+    "n": 2927,
+    "n_lsp": 1284,
+    "beta": -0.7984665234267859,
+    "se": 0.1267708517862581,
+    "converged": false
+   },
+   "0.8": {
+    "n": 2927,
+    "n_lsp": 1321,
+    "beta": -0.8128036886777231,
+    "se": 0.12681921004925642,
+    "converged": false
+   },
+   "0.9": {
+    "n": 2927,
+    "n_lsp": 1349,
+    "beta": -0.7830380667655843,
+    "se": 0.12646489933378077,
+    "converged": false
+   },
+   "1.0": {
+    "n": 2927,
+    "n_lsp": 1372,
+    "beta": -0.7978126497115503,
+    "se": 0.12660948891068888,
+    "converged": false
+   },
+   "1.2": {
+    "n": 2927,
+    "n_lsp": 1406,
+    "beta": -0.7634873935869556,
+    "se": 0.12633748622498264,
+    "converged": false
+   },
+   "1.5": {
+    "n": 2927,
+    "n_lsp": 1457,
+    "beta": -0.7591473081807923,
+    "se": 0.1265636215617232,
+    "converged": true
+   },
+   "2.0": {
+    "n": 2927,
+    "n_lsp": 1518,
+    "beta": -0.6541208604558623,
+    "se": 0.12582907621903974,
+    "converged": false
+   },
+   "agreement_with_published_y_at_f1": 1.0
+  }
+ },
+ "hurdle": {
+  "APOGEE": {
+   "dominant (paper outcome)": {
+    "n": 2723,
+    "n_lsp": 1291,
+    "beta": -0.3592033562721164,
+    "se": 0.11450141390686236,
+    "converged": true
+   },
+   "occurrence: any period in LSP region": {
+    "n": 2723,
+    "n_lsp": 1748,
+    "beta": -0.3144828638423809,
+    "se": 0.12008874298239322,
+    "converged": true
+   },
+   "occurrence with A_LSP>=0.01 mag (detectability floor)": {
+    "n": 2723,
+    "n_lsp": 1620,
+    "beta": -0.5017172291856704,
+    "se": 0.11860602965974351,
+    "converged": true
+   },
+   "fraction with LSP present": 0.6419390378259273,
+   "fraction dominant": 0.4741094381197209,
+   "amplitude: dlog10A_LSP/d[Fe/H] among present": {
+    "n": 1748,
+    "coef": -0.15685546731343888,
+    "se": 0.02258571486654911
+   },
+   "dominance | present, A_puls>0": {
+    "n": 1163,
+    "n_lsp": 706,
+    "beta": -0.3301190072704045,
+    "se": 0.19238935749263708,
+    "converged": false
+   },
+   "dominance | present, A_puls>0, +logA_puls": {
+    "n": 1163,
+    "n_lsp": 706,
+    "beta": -0.5319007100521159,
+    "se": 0.2003644643259799,
+    "converged": false
+   },
+   "dominance | present, A_puls>0, +logA_puls+logA_LSP": {
+    "n": 1163,
+    "n_lsp": 706,
+    "beta": 17.087210671820102,
+    "se": 667242.8271738922,
+    "converged": false
+   },
+   "share of present with A_puls=0 (LSP-only)": 0.33466819221967964,
+   "exclude dominant periods 0.5<A/boundary<1": {
+    "n": 2557,
+    "n_lsp": 1125,
+    "beta": -0.234682167998455,
+    "se": 0.11958335112376565,
+    "converged": true
+   },
+   "exclude 0.8<A/boundary<1.25": {
+    "n": 2633,
+    "n_lsp": 1243,
+    "beta": -0.3770907313187024,
+    "se": 0.11684559834071415,
+    "converged": true
+   },
+   "median [Fe/H] of dominant LSP stars at 0.5-1 x boundary vs <0.5": [
+    -0.6385050117969513,
+    -0.5604900121688843
+   ],
+   "n dominant LSP at 0.5-1 x boundary / <0.5": [
+    166,
+    1125
+   ]
+  },
+  "GALAH": {
+   "dominant (paper outcome)": {
+    "n": 1399,
+    "n_lsp": 689,
+    "beta": -0.2727244052847516,
+    "se": 0.10175252827276726,
+    "converged": false
+   },
+   "occurrence: any period in LSP region": {
+    "n": 1399,
+    "n_lsp": 906,
+    "beta": -0.15271672211467943,
+    "se": 0.10622749779377122,
+    "converged": false
+   },
+   "occurrence with A_LSP>=0.01 mag (detectability floor)": {
+    "n": 1399,
+    "n_lsp": 860,
+    "beta": -0.24233025661857757,
+    "se": 0.104824890795826,
+    "converged": false
+   },
+   "fraction with LSP present": 0.6476054324517513,
+   "fraction dominant": 0.49249463902787705,
+   "amplitude: dlog10A_LSP/d[Fe/H] among present": {
+    "n": 906,
+    "coef": -0.05041819543032302,
+    "se": 0.017676006920132246
+   },
+   "dominance | present, A_puls>0": {
+    "n": 610,
+    "n_lsp": 393,
+    "beta": -0.3447570444608183,
+    "se": 0.1699113637115464,
+    "converged": false
+   },
+   "dominance | present, A_puls>0, +logA_puls": {
+    "n": 610,
+    "n_lsp": 393,
+    "beta": -0.3481347265073156,
+    "se": 0.17185982299108854,
+    "converged": false
+   },
+   "dominance | present, A_puls>0, +logA_puls+logA_LSP": {
+    "n": 610,
+    "n_lsp": 393,
+    "beta": -82.28167092759365,
+    "se": 363968.9774322406,
+    "converged": false
+   },
+   "share of present with A_puls=0 (LSP-only)": 0.32671081677704195,
+   "exclude dominant periods 0.5<A/boundary<1": {
+    "n": 1279,
+    "n_lsp": 569,
+    "beta": -0.2657265119765099,
+    "se": 0.10676788992425335,
+    "converged": false
+   },
+   "exclude 0.8<A/boundary<1.25": {
+    "n": 1350,
+    "n_lsp": 663,
+    "beta": -0.31291926176009555,
+    "se": 0.1039779578849871,
+    "converged": false
+   },
+   "median [Fe/H] of dominant LSP stars at 0.5-1 x boundary vs <0.5": [
+    -0.75314183,
+    -0.7082447
+   ],
+   "n dominant LSP at 0.5-1 x boundary / <0.5": [
+    120,
+    569
+   ]
+  },
+  "DR19_noflag": {
+   "dominant (paper outcome)": {
+    "n": 3112,
+    "n_lsp": 1450,
+    "beta": -0.5478175278317999,
+    "se": 0.10519104138490812,
+    "converged": false
+   },
+   "occurrence: any period in LSP region": {
+    "n": 3112,
+    "n_lsp": 2008,
+    "beta": -0.36736302636198703,
+    "se": 0.11064348557277182,
+    "converged": true
+   },
+   "occurrence with A_LSP>=0.01 mag (detectability floor)": {
+    "n": 3112,
+    "n_lsp": 1788,
+    "beta": -0.8366931593200366,
+    "se": 0.11332040463833676,
+    "converged": false
+   },
+   "fraction with LSP present": 0.6452442159383034,
+   "fraction dominant": 0.46593830334190234,
+   "amplitude: dlog10A_LSP/d[Fe/H] among present": {
+    "n": 2008,
+    "coef": -0.29349611897788935,
+    "se": 0.022125422610300472
+   },
+   "dominance | present, A_puls>0": {
+    "n": 1352,
+    "n_lsp": 794,
+    "beta": -0.8032626262675203,
+    "se": 0.1826591134765619,
+    "converged": false
+   },
+   "dominance | present, A_puls>0, +logA_puls": {
+    "n": 1352,
+    "n_lsp": 794,
+    "beta": -1.2763265873039547,
+    "se": 0.20996718906599357,
+    "converged": false
+   },
+   "dominance | present, A_puls>0, +logA_puls+logA_LSP": {
+    "n": 1352,
+    "n_lsp": 794,
+    "beta": 193.78435771436563,
+    "se": 287543.35402391443,
+    "converged": false
+   },
+   "share of present with A_puls=0 (LSP-only)": 0.32669322709163345,
+   "exclude dominant periods 0.5<A/boundary<1": {
+    "n": 2926,
+    "n_lsp": 1265,
+    "beta": -0.5590404428304342,
+    "se": 0.109990498016894,
+    "converged": false
+   },
+   "exclude 0.8<A/boundary<1.25": {
+    "n": 3007,
+    "n_lsp": 1395,
+    "beta": -0.5512446355103456,
+    "se": 0.10781751321749636,
+    "converged": false
+   },
+   "median [Fe/H] of dominant LSP stars at 0.5-1 x boundary vs <0.5": [
+    -0.5986111164093018,
+    -0.5877211093902588
+   ],
+   "n dominant LSP at 0.5-1 x boundary / <0.5": [
+    185,
+    1265
+   ]
+  },
+  "DR19_prereg": {
+   "dominant (paper outcome)": {
+    "n": 2927,
+    "n_lsp": 1372,
+    "beta": -0.7978126497115503,
+    "se": 0.12660948891068888,
+    "converged": false
+   },
+   "occurrence: any period in LSP region": {
+    "n": 2927,
+    "n_lsp": 1902,
+    "beta": -0.6374216617900773,
+    "se": 0.1333397829978812,
+    "converged": false
+   },
+   "occurrence with A_LSP>=0.01 mag (detectability floor)": {
+    "n": 2927,
+    "n_lsp": 1684,
+    "beta": -1.1786817958135143,
+    "se": 0.13606513130235234,
+    "converged": false
+   },
+   "fraction with LSP present": 0.6498120942944995,
+   "fraction dominant": 0.4687393235394602,
+   "amplitude: dlog10A_LSP/d[Fe/H] among present": {
+    "n": 1902,
+    "coef": -0.3381619882693599,
+    "se": 0.025073620860545938
+   },
+   "dominance | present, A_puls>0": {
+    "n": 1279,
+    "n_lsp": 749,
+    "beta": -0.945319930187744,
+    "se": 0.20921614791388174,
+    "converged": true
+   },
+   "dominance | present, A_puls>0, +logA_puls": {
+    "n": 1279,
+    "n_lsp": 749,
+    "beta": -1.3838248885010938,
+    "se": 0.23410605228116468,
+    "converged": false
+   },
+   "dominance | present, A_puls>0, +logA_puls+logA_LSP": {
+    "n": 1279,
+    "n_lsp": 749,
+    "beta": 203.89954678867426,
+    "se": 354633.6402141542,
+    "converged": false
+   },
+   "share of present with A_puls=0 (LSP-only)": 0.3275499474237645,
+   "exclude dominant periods 0.5<A/boundary<1": {
+    "n": 2754,
+    "n_lsp": 1199,
+    "beta": -0.8324826732807021,
+    "se": 0.13271331012761725,
+    "converged": false
+   },
+   "exclude 0.8<A/boundary<1.25": {
+    "n": 2828,
+    "n_lsp": 1321,
+    "beta": -0.8211294466798896,
+    "se": 0.1299249109782447,
+    "converged": false
+   },
+   "median [Fe/H] of dominant LSP stars at 0.5-1 x boundary vs <0.5": [
+    -0.5820111036300659,
+    -0.5784010887145996
+   ],
+   "n dominant LSP at 0.5-1 x boundary / <0.5": [
+    173,
+    1199
+   ]
+  }
+ },
+ "cluster_robust": {
+  "APOGEE": {
+   "beta": -0.3592033562721164,
+   "se_model": 0.11450141390686236,
+   "se_cluster": 0.1187759068517194,
+   "n_cells": 281
+  },
+  "GALAH": {
+   "beta": -0.2727244052847516,
+   "se_model": 0.10175252827276726,
+   "se_cluster": 0.09760423260483611,
+   "n_cells": 206
+  },
+  "DR19_noflag": {
+   "beta": -0.5478175278317999,
+   "se_model": 0.10519104138490812,
+   "se_cluster": 0.11459294746503243,
+   "n_cells": 250
+  },
+  "DR19_prereg": {
+   "beta": -0.7978126497115503,
+   "se_model": 0.12660948891068888,
+   "se_cluster": 0.12269307510596189,
+   "n_cells": 228
+  }
+ },
+ "deltaK": {
+  "APOGEE": {
+   "0.05": {
+    "spurious beta, Delta-K bins (mean, sd)": [
+     -0.007841460049499175,
+     0.12281035725926577
+    ],
+    "same truth, M_Ks bins (mean, sd)": [
+     0.05594572229728561,
+     0.10921261198053919
+    ]
+   },
+   "0.1": {
+    "spurious beta, Delta-K bins (mean, sd)": [
+     0.008997409560382679,
+     0.11037971022361716
+    ],
+    "same truth, M_Ks bins (mean, sd)": [
+     0.06250553234995135,
+     0.10106946168952338
+    ]
+   },
+   "0.2": {
+    "spurious beta, Delta-K bins (mean, sd)": [
+     0.0008063657870708542,
+     0.10757112581532954
+    ],
+    "same truth, M_Ks bins (mean, sd)": [
+     0.042624724048545205,
+     0.09432273189679531
+    ]
+   },
+   "observed": {
+    "DeltaK tip slope -0.4": [
+     -0.4190205331539946,
+     0.12008082250964974
+    ],
+    "DeltaK tip slope -0.62": [
+     -0.45173518391181283,
+     0.12463843317613892
+    ],
+    "DeltaK tip slope -0.8": [
+     -0.4564000275267402,
+     0.128826465318372
+    ],
+    "M_Ks bin width 0.15": [
+     -0.3620790725612734,
+     0.11509604719980375
+    ],
+    "M_Ks bin width 0.25": [
+     -0.3592033562721164,
+     0.11450141390686236
+    ],
+    "M_Ks bin width 0.5": [
+     -0.3651782297310992,
+     0.11378129722376663
+    ]
+   }
+  },
+  "GALAH": {
+   "0.05": {
+    "spurious beta, Delta-K bins (mean, sd)": [
+     0.008238366659346302,
+     0.11383726934191375
+    ],
+    "same truth, M_Ks bins (mean, sd)": [
+     0.02187657723050854,
+     0.10644890989445102
+    ]
+   },
+   "0.1": {
+    "spurious beta, Delta-K bins (mean, sd)": [
+     -0.025867082228258204,
+     0.08374359954010949
+    ],
+    "same truth, M_Ks bins (mean, sd)": [
+     -0.006710862965593168,
+     0.0753368064991588
+    ]
+   },
+   "0.2": {
+    "spurious beta, Delta-K bins (mean, sd)": [
+     -0.017948402712573988,
+     0.09313021950948444
+    ],
+    "same truth, M_Ks bins (mean, sd)": [
+     -0.0021370840291658807,
+     0.08359657510241174
+    ]
+   },
+   "observed": {
+    "DeltaK tip slope -0.4": [
+     -0.30452252143086184,
+     0.09768229129103408
+    ],
+    "DeltaK tip slope -0.62": [
+     -0.35270718864137984,
+     0.1023439836020141
+    ],
+    "DeltaK tip slope -0.8": [
+     -0.3804589993103501,
+     0.10939615776389514
+    ],
+    "M_Ks bin width 0.15": [
+     -0.2765111347016715,
+     0.10287864888744985
+    ],
+    "M_Ks bin width 0.25": [
+     -0.2727244052847516,
+     0.10175252827276726
+    ],
+    "M_Ks bin width 0.5": [
+     -0.2849006566420461,
+     0.10085790867157175
+    ]
+   }
+  },
+  "DR19_noflag": {
+   "0.05": {
+    "spurious beta, Delta-K bins (mean, sd)": [
+     -0.023400562254269786,
+     0.1154847015725017
+    ],
+    "same truth, M_Ks bins (mean, sd)": [
+     -0.1595434954716655,
+     0.10114951019230017
+    ]
+   },
+   "0.1": {
+    "spurious beta, Delta-K bins (mean, sd)": [
+     0.009969391861571524,
+     0.10113003849891572
+    ],
+    "same truth, M_Ks bins (mean, sd)": [
+     -0.13220540749032034,
+     0.10036363823181256
+    ]
+   },
+   "0.2": {
+    "spurious beta, Delta-K bins (mean, sd)": [
+     0.01711661320989507,
+     0.10293005880507619
+    ],
+    "same truth, M_Ks bins (mean, sd)": [
+     -0.11584031486545213,
+     0.09106671299529291
+    ]
+   },
+   "observed": {
+    "DeltaK tip slope -0.4": [
+     -0.5515335693565926,
+     0.1133685837119703
+    ],
+    "DeltaK tip slope -0.62": [
+     -0.5408906066985795,
+     0.11972313556957306
+    ],
+    "DeltaK tip slope -0.8": [
+     -0.5462928493445736,
+     0.12749000638879818
+    ],
+    "M_Ks bin width 0.15": [
+     -0.5521096019652949,
+     0.10565135363658394
+    ],
+    "M_Ks bin width 0.25": [
+     -0.5478175278317999,
+     0.10519104138490812
+    ],
+    "M_Ks bin width 0.5": [
+     -0.5402735357783442,
+     0.1046761957830969
+    ]
+   }
+  }
+ }
+}

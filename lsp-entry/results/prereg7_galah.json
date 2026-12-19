@@ -1,0 +1,33 @@
+{
+ "single fraction faint / luminous": [
+  0.7672291436681912,
+  0.6835797815792017
+ ],
+ "R11 faint single": {
+  "n": 14595,
+  "slope": -0.04300887375570041,
+  "se": 0.0060340649299125615,
+  "z": -7.127678315573519
+ },
+ "R11 verdict": "not explained by close binaries",
+ "R12 logit P(RV-variable) faint": {
+  "n": 18641,
+  "frac": 0.03181159809023121,
+  "beta": 0.03876195749140307,
+  "se": 0.15431822205873547,
+  "z": 0.2511819859915816
+ },
+ "R13 luminous single": {
+  "n": 7073,
+  "slope": -0.06550431260761697,
+  "se": 0.007217997853032674,
+  "z": -9.075136061462672
+ },
+ "R13 verdict": "not explained by close binaries",
+ "(descriptive) faint RV-variable only": {
+  "n": 593,
+  "slope": -0.17327268387472927,
+  "se": 0.04407408538111221,
+  "z": -3.9313960205056158
+ }
+}

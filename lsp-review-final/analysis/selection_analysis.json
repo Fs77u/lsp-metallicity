@@ -1,0 +1,119 @@
+{
+ "n_universe": 10487,
+ "entry_fraction": 0.15037665681319728,
+ "beta_entry": {
+  "n": 10487,
+  "n_lsp": 1577,
+  "beta": -0.6864031943431546,
+  "se": 0.05850162550686498,
+  "converged": false
+ },
+ "beta_LSPdominant_among_entrants": {
+  "n": 1577,
+  "n_lsp": 781,
+  "beta": -0.275428897113389,
+  "se": 0.09561634541426384,
+  "converged": false
+ },
+ "LSP_dominant_fraction_among_entrants": 0.49524413443246673,
+ "by_FeH_bin": {
+  "(-3.0, -1.0]": {
+   "n": 1836,
+   "entry": 0.25272331154684097,
+   "LSP|entry": 0.5387931034482759
+  },
+  "(-1.0, -0.6]": {
+   "n": 2774,
+   "entry": 0.14131218457101657,
+   "LSP|entry": 0.5025510204081632
+  },
+  "(-0.6, -0.3]": {
+   "n": 3386,
+   "entry": 0.0897814530419374,
+   "LSP|entry": 0.4375
+  },
+  "(-0.3, 0.0]": {
+   "n": 2151,
+   "entry": 0.1487680148768015,
+   "LSP|entry": 0.4875
+  },
+  "(0.0, 1.0]": {
+   "n": 339,
+   "entry": 0.2861356932153392,
+   "LSP|entry": 0.4639175257731959
+  }
+ },
+ "bounds": {
+  "non-entrants LSP=0 (lower)": {
+   "n": 10487,
+   "n_lsp": 781,
+   "beta": -0.7219381014501716,
+   "se": 0.07136698907032105,
+   "converged": true
+  },
+  "non-entrants LSP=1 (upper)": {
+   "n": 10487,
+   "n_lsp": 9691,
+   "beta": 0.36727376365622705,
+   "se": 0.07472104006680556,
+   "converged": false
+  },
+  "non-entrants constant p0=0.1": -4713.0297776224,
+  "non-entrants constant p0=0.2": -881.3367046662064,
+  "non-entrants constant p0=0.3": 1025.3494556339404,
+  "non-entrants constant p0=0.4": -0.10113931226715464,
+  "non-entrants constant p0=0.5": -0.04769295047150765,
+  "non-entrant rate 0.3 at median [Fe/H] with logit slope s -> parent beta": {
+   "s=-1.0": -667.1964258661536,
+   "s=-0.5": 1006.0541824726104,
+   "s=+0.0": -15759.475710770876,
+   "s=+0.5": -4588.015986301865,
+   "s=+1.0": 0.5134010664246593,
+   "s=+1.5": -210.59795090644735
+  }
+ },
+ "toy_forward_model": {
+  "A: amplitudes depend on [Fe/H] as measured (gp=-0.18, gl=-0.2), entry on total variability": {
+   "entry fraction": 0.51686,
+   "beta_entry": -0.6241088338100184,
+   "beta dominant, parent (no selection)": -0.08602022851512074,
+   "beta occurrence, among entrants": 0.1352799895500371,
+   "beta dominant, among entrants (paper estimand)": 0.04943933255903079
+  },
+  "B: no LSP-amplitude dependence (gl=0)": {
+   "entry fraction": 0.51873,
+   "beta_entry": -0.41359097261497474,
+   "beta dominant, parent (no selection)": 0.23903354560166828,
+   "beta occurrence, among entrants": 0.24969630378025068,
+   "beta dominant, among entrants (paper estimand)": 0.5717512737723951
+  },
+  "C: no amplitude dependence at all (gp=gl=0): pure collider via LSP only": {
+   "entry fraction": 0.517405,
+   "beta_entry": -0.017345809747365944,
+   "beta dominant, parent (no selection)": -0.0534758706503599,
+   "beta occurrence, among entrants": -0.018361652373893523,
+   "beta dominant, among entrants (paper estimand)": -0.0005006565881644634
+  },
+  "D: gp=-0.18, gl=-0.3, stricter entry (c=-1.45)": {
+   "entry fraction": 0.394885,
+   "beta_entry": -0.7667972070996136,
+   "beta dominant, parent (no selection)": -0.25338256254977876,
+   "beta occurrence, among entrants": 0.023755324555197688,
+   "beta dominant, among entrants (paper estimand)": -0.25782740109115165
+  },
+  "E: entry on pulsation only (no collider path), gl=-0.2": {
+   "entry fraction": 0.378315,
+   "beta_entry": -0.6141901151649688,
+   "beta dominant, parent (no selection)": -0.08602022851512074,
+   "beta occurrence, among entrants": -0.03278571055970686,
+   "beta dominant, among entrants (paper estimand)": -0.2881112590125716
+  },
+  "F: gp=-0.36 (DR19-like), gl=-0.2": {
+   "entry fraction": 0.51835,
+   "beta_entry": -1.038378001304363,
+   "beta dominant, parent (no selection)": 0.214113338790251,
+   "beta occurrence, among entrants": 0.3870091181200916,
+   "beta dominant, among entrants (paper estimand)": 0.5960947517650627
+  }
+ }
+}

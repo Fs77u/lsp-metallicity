@@ -1,0 +1,2 @@
+frozen at 2026-12-19T04:43:48Z (UTC), before computing any PREREG4 quantity
+47b4dcad5b960d1e024159ec9473a77eb9360d1ed03f4ae83ffbad7a0349e950  PREREG4.md

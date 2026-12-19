@@ -1,0 +1,31 @@
+{
+ "stars analysed": 1500,
+ "fraction at noise level (fast)": 0.024,
+ "median noise per epoch": 0.0005871109783045817,
+ "R16 fast": {
+  "n": 1500,
+  "slope": 0.12561367968842257,
+  "se": 0.06517225096532402,
+  "z": 1.9274104826493936,
+  "median (mag)": 0.000791419971930355,
+  "coef LG": 0.08387128454110249
+ },
+ "R16 verdict": "unclear",
+ "R17 slow": {
+  "n": 1500,
+  "slope": -Infinity,
+  "se": NaN,
+  "z": NaN,
+  "median (mag)": 0.0006810693749995649,
+  "coef LG": Infinity
+ },
+ "R17 verdict": "unclear",
+ "(descr) R16 excluding noise-level stars": {
+  "n": 1464,
+  "slope": 0.1185371145729665,
+  "se": 0.051317156158540905,
+  "z": 2.309892508594086,
+  "median (mag)": 0.0008028226855851786,
+  "coef LG": 0.045654990858950084
+ }
+}

@@ -1,0 +1,2 @@
+frozen at 2026-12-19T05:29:49Z (UTC), before computing any PREREG10 quantity or fetching its data
+410fdd2f586dc1bee369c0be1a1f4af0fc779bf9a777bd5427eee447e0cc96cc  PREREG10.md
