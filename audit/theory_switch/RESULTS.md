@@ -190,3 +190,20 @@ results are therefore not a metallicity-readout artefact. The dust (K−W3) tren
 slope predicts — part of it may be a readout effect or masked by extinction near the plane (cycle 5).
 **Caveat found after the run:** |Z| = d·|sin b| grows with distance, and Gaia needs larger amplitudes to classify fainter
 (more distant) stars as LPVs. That selection alone could make amplitudes rise with |Z|. Cycle 5 controls distance.
+
+## PREREG8.md — cycle 5: distance and extinction controls (frozen 07fb7b7, 04:38:33 UTC). Bar |z| >= 3.13
+| outcome | R_d (|Z| slope at fixed log d) | z | per-survey z | log d coefficient | verdict |
+|---|---|---|---|---|---|
+| D1 log A_puls | +0.118 ± 0.007 | +16.5 | 2.8, 11.4, 12.1 | −0.481 ± 0.034 | SURVIVES |
+| D2 log A_LSP | +0.109 ± 0.008 | +13.0 | 3.7, 9.9, 8.0 | −0.452 ± 0.039 | SURVIVES |
+| D3 K−W3 (+T_eff, extinction) | +0.083 ± 0.011 | +7.8 | 1.2, 6.0, 6.9 | +0.023 ± 0.050 | SURVIVES |
+| D4 LSP dominance | +0.049 ± 0.043 | +1.1 | 1.8, 0.7, 0.1 | +0.131 ± 0.198 | INCONCLUSIVE |
+First stages all < −15σ. The faintness selection cannot be the cause: at fixed height, MORE distant stars have SMALLER
+amplitudes (log d coefficient negative), the opposite of what the detection threshold would do; and the height slopes grow.
+With extinction controlled, the dust trend along |Z| appears (z +7.8), so cycle 4's weak dust result was extinction near the
+plane.
+**New caveat found:** at fixed distance, |Z| tracks |sin b|, i.e. how crowded the sky is. Blended light from neighbours dilutes
+measured amplitudes near the plane, and so does distance (more blending) — which fits the negative log d coefficient. Pure
+dilution would raise A_LSP and A_puls by the same factor and leave their ratio, and LSP dominance, unchanged; dominance indeed
+shows no significant |Z| trend (D4). Cycle 6 uses a proxy that is not tied to position on the sky (space velocity) and an
+outcome that dilution cannot change (log A_LSP/A_puls).
