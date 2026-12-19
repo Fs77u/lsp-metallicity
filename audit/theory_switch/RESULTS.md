@@ -725,3 +725,14 @@ reads LARGER-amplitude LSP stars lower (which would fake part of P1) is untested
 - Dust–metallicity: not supported (null on ANN in both flag versions; APOGEE positive).
 - **Kinematic dust gradient: unaffected by the correction** (uses no metallicity; survives F1-metallicity control, +5.95σ,
   3 samples).
+
+## PREREG38.md — cycle 34: metallicity-free check in the untouched Gaia-only stars (frozen a10ea50, 06:16:44 UTC). Bar |z| >= 3.52
+| test | V_pec coefficient (per 100 km/s) | z | verdict |
+|---|---|---|---|
+| Q1 log A_LSP | +0.0919 ± 0.0090 (n 3,063) | +10.2 | **REPLICATED (METALLICITY-FREE)** |
+| Q2 log(A_LSP/A_puls), dilution-immune | +0.0159 ± 0.0097 (n 2,141) | +1.6 | inconclusive (as in cycle 7, +2.7) |
+Reading: without any metallicity, kinematically hotter (older, on average more metal-poor) O-rich giants have larger LSP
+amplitudes, in stars never used before — the same direction as the paper's metallicity result and immune to any
+spectroscopic readout bias. It cannot separate metallicity from age/mass, and the blending-immune ratio test is not
+significant, so part of it could be light dilution in crowded fields (log d and |sin b| are controlled). This is the
+strongest readout-free support available here for the paper's population effect.
