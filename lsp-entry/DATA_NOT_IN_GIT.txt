@@ -1,4 +1,5 @@
-lsp-entry/data/ is not in git: raw downloaded data, too large for the repository.
+UPDATE 2026-12-19 (requested by F): lsp-entry/data/ IS now in git on this branch (all 15,890 files, pushed in several commits).
+This file is kept only as the inventory of data/ (originally written when data/ was left out).
 Location when this branch was pushed (2026-12-19): /mnt/project-files/lsp-entry/data/ (project shared folder).
 Total: 15890 files, 373.3 MB
 
