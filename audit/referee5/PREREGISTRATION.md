@@ -97,3 +97,17 @@ regression of log10 r on [Fe/H]. (d) Fraction of stars in each r-band that have 
 (b) ΔK = M_Ks − (Z0 + s [Fe/H]) bins (0.25 mag), s ∈ {0, −0.3, −0.62, −0.9}, Z0 = −6.92.
 (c) Error propagation: add Gaussian noise σ ∈ {0.05, 0.10} dex to [Fe/H] (200 draws), used either in the covariate only (M_Ks bins)
 or in both the covariate and ΔK (s = −0.62); report the mean β and the ratio to the noise-free value.
+
+---
+## Addendum 4 (written 2026-12-19 ~05:13 UTC, before T13-T16 were computed). Descriptive; reported whatever the outcome.
+### T13. Cluster-robust uncertainties (APOGEE 2,723; GALAH 1,399 if loadable): CR1 sandwich clustered on HEALPix level-5 pixels
+(source_id // (2^35 * 4^7)); report SE ratio to the model SE.
+### T14. Occurrence vs amplitude vs dominance (APOGEE 2,723): (a) logit P(lsp_any) on [Fe/H] at fixed M_Ks; (b) OLS log10 amp_lsp on
+[Fe/H] at fixed M_Ks among lsp_any stars; (c) among lsp_any stars with A_puls > 0, logit P(lsp_dom) on [Fe/H], without and with
+log10 A_puls.
+### T15. ΔK null simulation (APOGEE): fit logit y ~ ΔK bins (tip slope −0.62, no [Fe/H] term), draw y from it (true β = 0),
+add N(0, σ) to [Fe/H] for σ = 0.05, 0.10, 0.20, recompute ΔK from the noisy value, fit ΔK bins + β [Fe/H]_noisy; 200 draws.
+Report mean spurious β and its spread.
+### T16. Manski-type bounds on the parent-population slope (GALAH bright cool giants of x_galah_entry.py): entrants keep their
+lsp_dom label from the GALAH sample; non-entrants set to (i) all 0, (ii) all 1, (iii) 1 for [Fe/H] above the median and 0 below,
+(iv) the reverse. Report β for each.
