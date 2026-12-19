@@ -1,0 +1,49 @@
+{
+ "N universe after ellipsoidal removal and gaia_source match": 10194,
+ "N before": 10487,
+ "N entrants (score>=3)": 1448,
+ "N LSP-dominant entrants": 720,
+ "B0a P(E|U)": {
+  "beta": -0.7109386273736636,
+  "se": 0.06111582191176188,
+  "z": -11.632644463165468
+ },
+ "B0b P(y|E) paper estimand": {
+  "beta": -0.25487036521343387,
+  "se": 0.09942264899616271,
+  "z": -2.563504068607856
+ },
+ "E1 beta_cond (entry | sigma_G, G, n, M_Ks)": {
+  "beta": -0.24530010771708433,
+  "se": 0.07994853899095387,
+  "z": -3.0682250209080104
+ },
+ "E2 beta_IPW floor 0.05": {
+  "beta": -0.6373813423619025,
+  "se_boot": 0.14470238709729433,
+  "z": -4.4047742068922675,
+  "n_boot_ok": 300
+ },
+ "E2 beta_IPW floor 0.02": {
+  "beta": -0.6887934319927154,
+  "se_boot": 0.15484683147732908,
+  "z": -4.44822425761783,
+  "n_boot_ok": 300
+ },
+ "E2 beta_IPW floor 0.1": {
+  "beta": -0.41488519079125935,
+  "se_boot": 0.13538809232397972,
+  "z": -3.064414186429714,
+  "n_boot_ok": 300
+ },
+ "E2 support": {
+  "N giants with p_hat>=0.05": 3482,
+  "entrants in support": 1431
+ },
+ "E2 variant any-score entry": {
+  "beta": -0.6524998764595544,
+  "se_boot": 0.07555202844179422,
+  "z": -8.636430945891078
+ },
+ "E2 verdict": "survives the entry correction"
+}

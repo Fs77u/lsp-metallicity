@@ -1,0 +1,2 @@
+frozen at 2026-12-19T04:44:41Z (UTC), before computing any PREREG5 quantity
+76585b3218278b693befd0304f3e721af27870138af0f93f951515f216aff2d0  PREREG5.md

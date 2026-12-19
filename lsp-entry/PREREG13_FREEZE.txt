@@ -1,0 +1,2 @@
+frozen at 2026-12-19T07:06:36Z (UTC), before computing any PREREG13 quantity
+744d94b40b92c6d4175baa58b82b9f566e39abfc7086f7d04904f321b01c0ad7  PREREG13.md

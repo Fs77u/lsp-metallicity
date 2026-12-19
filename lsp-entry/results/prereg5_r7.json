@@ -1,0 +1,10 @@
+{
+ "R7 dwarfs": {
+  "n": 27481,
+  "slope": 0.07241211246252643,
+  "se": 0.003795465984077234,
+  "z": 19.078582910849484
+ },
+ "median sigma_G dwarfs": 0.002587819733494377,
+ "R7 verdict": "not a generic measurement effect"
+}

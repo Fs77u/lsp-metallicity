@@ -1,0 +1,135 @@
+[1] duplicate sentences: 0
+[2] refs: 160, undefined labels: []
+    sec:method     -> [Method]  ... metallicity dependence of LSP occurrence among all red giants (Sect.~
+    sec:data       -> [Data]  ...he classification, by a measurement bias, or by age and mass. Section~
+    sec:results    -> [The apparent association across surveys]  ... describes the data and Sect.~\ref{sec:method} the method. Section~
+    sec:spec       -> [Spectroscopic and metallicity-scale biases]  ... presents the association as observed in each survey. Sections~
+    sec:amp        -> [Amplitude, boundary and classification biases]  ...--
+    sec:env        -> [Independent environments and populations]  ...talogue entry, and the amplitude boundary and classification. Section~
+    sec:discussion -> [Discussion]  ...tions, the bulge, globular clusters and the Magellanic Clouds), Sect.~
+    sec:conclusions -> [Conclusions]  ...ses what the result does and does not imply for LSP models, and Sect.~
+    app:scales     -> [Metallicity scales for LPVs]  ... several large metallicity catalogues are unusable for LPVs (Appendix~
+    sec:ampbias    -> [Amplitude-dependent metallicity bias]  ...-match (2\,557 of the 2\,723 stars of the main sample have one; Sect.~
+    sec:replic     -> [Replication with independent spectroscopic surveys]  ... an independent pipeline, used as a pre-registered replication (Sect.~
+    sec:collider   -> [Catalogue entry as a collider]  ...the largest-amplitude period does not depend on metallicity. Sections~
+    sec:amp        -> [Amplitude, boundary and classification biases]  ... and 
+    sec:gc         -> [Globular clusters]  ...xcept for the counts of all member giants in globular clusters (Sect.~
+    sec:ep         -> [Direct classification of all giants from the epoch photometry]  ...direct classifications of all giants from the epoch photometry (Sect.~
+    sec:apogee     -> [APOGEE metallicities]  ...-cluster and wide-binary tests, and the two direct bias tests (Sects.~
+    sec:within     -> [Direct tests for a measurement bias]  ..., \ref{sec:pops}, \ref{sec:gc}, 
+    sec:replic     -> [Replication with independent spectroscopic surveys]  ... metallicities were retrieved). The replications and checks of Sects.~
+    sec:env        -> [Independent environments and populations]  ...--
+    sec:apogee     -> [APOGEE metallicities]  ...her analyses in this paper, including the robustness checks in Sects.~
+    sec:gc         -> [Globular clusters]  ... and 
+    sec:env        -> [Independent environments and populations]  ...This section describes what is observed; Sects.~\ref{sec:spec}--
+    app:elements   -> [Individual elements]  ...er rows show an exploratory test of oxygen versus magnesium (Appendix~
+    sec:ampbias    -> [Amplitude-dependent metallicity bias]  ...r the same stars, as expected from the XP offset for LSP stars (Sect.~
+    sec:ampbias    -> [Amplitude-dependent metallicity bias]  ...e two numbers come from two independent cross-match tables, see Sect.~
+    sec:teff       -> [Temperature and C/O]  ...perature; temperatures independent of the spectra are tested in Sect.~
+    sec:teff       -> [Temperature and C/O]  ...stars); this sample is too small to separate [Fe/H] from [C/O] (Sect.~
+    sec:replic     -> [Replication with independent spectroscopic surveys]  ...heterogeneity $Q=0.33$ without and $Q=6.7$ with the DR19 flags (Sect.~
+    sec:flags      -> [Survey quality flags and parallax precision]  ...e selection, and what remains is due to the DR19 quality flags (Sect.~
+    sec:replic     -> [Replication with independent spectroscopic surveys]  ...$M_\mathrm{bol}$ (3 surveys, Sect.~
+    sec:method     -> [Method]  ... error bars). Rows marked with an asterisk were pre-registered (Sect.~
+    sec:replic     -> [Replication with independent spectroscopic surveys]  ...n for all surveys and without the DR19 flags the surveys agree, Sect.~
+    sec:ep         -> [Direct classification of all giants from the epoch photometry]  ...metry rows classify all bright GALAH giants with one algorithm (Sect.~
+    sec:gc         -> [Globular clusters]  ...-photometry slopes with their 95\% cluster-bootstrap intervals (Sect.~
+    sec:gc         -> [Globular clusters]  ...-analysis in this project (exploratory; \texttt{audit/lsp-gc/}, Sect.~
+    app:scales     -> [Metallicity scales for LPVs]  ...8$, but unflagged GSP-Spec values are not reliable for LPVs, Appendix~
+    sec:teff       -> [Temperature and C/O]  ...it is consistent with the [Fe/H]--[C/O] degeneracy discussed in Sect.~
+    sec:gc         -> [Globular clusters]  ...t re-analysis in this project (\texttt{audit/lsp-gc/}; see also Sect.~
+    sec:gc         -> [Globular clusters]  ...n, M54) were not removed; for the stricter cluster selection of Sect.~
+    sec:gc         -> [Globular clusters]  ...ies from \textit{Gaia} DR3, and the globular-cluster members of Sect.~
+    sec:gc         -> [Globular clusters]  ...lusters with $\feh\leq-1.5$, which drive the incidence slope of Sect.~
+    sec:pawlak     -> [Metallicity scales and the opposite trend with \textit{Gaia]  ...d APOGEE DR17 show no offset within their larger uncertainties (Sect.~
+    sec:lum        -> [Large samples and luminosity dependence]  ...stars without the radial-velocity requirement; $-0.44$ with it, Sect.~
+    sec:replic     -> [Replication with independent spectroscopic surveys]  ...r this reason our main results use spectroscopic metallicities (Sect.~
+    sec:gc         -> [Globular clusters]  ...n $K_s$ bins, at fixed pulsation amplitude or per member giant (Sect.~
+    sec:amp        -> [Amplitude, boundary and classification biases]  ...s produce comparable slopes without any metallicity dependence (Sect.~
+    sec:within     -> [Direct tests for a measurement bias]  ...ependent bias is examined separately below. The direct tests of Sect.~
+    sec:selection  -> [Detection efficiency]  ...field giants are older and lighter, and have larger amplitudes; Sect.~
+    sec:within     -> [Direct tests for a measurement bias]  ...oes not produce a net offset between LSP and non-LSP variables (Sect.~
+    app:prereg     -> [Pre-registered tests and their outcomes]  ...R19: 0.93). In an exploratory re-analysis of the same stars (Appendix~
+    sec:lum        -> [Large samples and luminosity dependence]  ...49$ ($-0.32$ with the empirical field ratio). The XP slopes of Sects.~
+    sec:pops       -> [Galactic populations, the bulge and asteroseismic masses]  ... and 
+    sec:pops       -> [Galactic populations, the bulge and asteroseismic masses]  ...12e; 178\,562 stars, because the radial-velocity requirement of Sect.~
+    sec:amp        -> [Amplitude, boundary and classification biases]  ...ove the effect, although such selections are themselves biased (Sect.~
+    sec:gc         -> [Globular clusters]  ...ncern, but they are dominated by amplitude-dependent detection (Sect.~
+    sec:within     -> [Direct tests for a measurement bias]  ...). For the bias, the within-cluster comparison of Sect.~
+    sec:within     -> [Direct tests for a measurement bias]  ...r at fixed cluster and luminosity (XP; $28\pm44$~K with APOGEE, Sect.~
+    sec:pops       -> [Galactic populations, the bulge and asteroseismic masses]  ...mph{cooler} than other giants of the same luminosity and [M/H] (Sect.~
+    app:elements   -> [Individual elements]  ...re systematic. With 2\,700 stars we cannot separate the two (Appendix~
+    sec:data       -> [Data]  ...flag\_bad}): of the 2\,724 DR17 stars of the fresh cross-match (Sect.~
+    sec:results    -> [The apparent association across surveys]  ...ixed in advance. With stars common to two surveys counted once (Sect.~
+    sec:amp        -> [Amplitude, boundary and classification biases]  ...metallicity ($-0.94\pm0.08$ in APOGEE, $-0.69\pm0.06$ in GALAH; Sect.~
+    sec:ep         -> [Direct classification of all giants from the epoch photometry]  ...tion this bias is, or exclude that it produces the whole slope; Sect.~
+    sec:ep         -> [Direct classification of all giants from the epoch photometry]  ...est (selected without the parallax and Magellanic-Cloud cuts of Sect.~
+    sec:amp        -> [Amplitude, boundary and classification biases]  ...; exploratory, and amplitude cuts can themselves create slopes, Sect.~
+    sec:occ        -> [Occurrence, amplitude and dominance]  ...eflect relative dominance and amplitude rather than occurrence (Sect.~
+    sec:selection  -> [Detection efficiency]  ...te more strongly, which makes a secondary LSP harder to detect (Sect.~
+    sec:gc         -> [Globular clusters]  ...tor produces quasi-separation, as in the globular-cluster test (Sect.~
+    app:prereg     -> [Pre-registered tests and their outcomes]  ... surveys. An exploratory analysis pre-registered separately (Appendix~
+    sec:ep         -> [Direct classification of all giants from the epoch photometry]  ...nthetic light curves rather than the real DR4 epoch photometry (Sect.~
+    sec:collider   -> [Catalogue entry as a collider]  ...he LPV catalogue, which itself depends strongly on metallicity (Sect.~
+    app:mc         -> [The Magellanic Clouds]  ...an SMC/LMC odds ratio of 1.3--2.1 in the luminosity range of Appendix~
+    sec:within     -> [Direct tests for a measurement bias]  ...ts were run (it was used later only to phase the APOGEE visits, Sect.~
+    sec:inj        -> [Detection efficiency]  ...ured on synthetic light curves built from the catalogue models (Sect.~
+    app:mc         -> [The Magellanic Clouds]  ...th the steep mass dependence found in the Magellanic Clouds, Appendix~
+    sec:disc_mech  -> [Implications for intrinsic scenarios]  ...hange at fixed $\Delta K$ concerns only the amplitude relation (Sect.~
+    app:mc         -> [The Magellanic Clouds]  ... show that lighter giants are much more likely to show LSPs (Appendix~
+    sec:gc         -> [Globular clusters]  ...value. The last row includes the lowest-quality LPV candidates (Sect.~
+    sec:collider   -> [Catalogue entry as a collider]  ...th a dominant pulsation period. This is the collider pattern of Sect.~
+    sec:amp        -> [Amplitude, boundary and classification biases]  ...it abcce9a; $A_\mathrm{puls}$ from the DR4 Fourier models as in Sect.~
+    app:mc         -> [The Magellanic Clouds]  ...s strongest. A pre-registered comparison does not find this (Appendix~
+    sec:gc         -> [Globular clusters]  ...t re-analysis in this project (\texttt{audit/lsp-gc/}; see also Sect.~
+    sec:pawlak     -> [Metallicity scales and the opposite trend with \textit{Gaia]  ... low inside globular clusters and are not independent evidence; Sect.~
+    sec:caveats    -> [Selection and catalogue-entry biases]  ... the LSP boundary and on the pulsation amplitude of the stars (Sects.~
+    sec:amp        -> [Amplitude, boundary and classification biases]  ... and 
+    sec:ampbias    -> [Amplitude-dependent metallicity bias]  ...y scales that are now known to read strongly varying stars low (Sect.~
+    app:prereg     -> [Pre-registered tests and their outcomes]  ... analysis (pre-registered with git-committed freeze records, Appendix~
+    sec:within     -> [Direct tests for a measurement bias]  ...or open clusters, which would extend the within-cluster test of Sect.~
+    sec:amp        -> [Amplitude, boundary and classification biases]  ...ther the absence of the effect among strongly pulsating giants (Sect.~
+    sec:disc_mech  -> [Implications for intrinsic scenarios]  ... drafted the text. Google Gemini proposed candidate mechanisms (Sect.~
+    sec:replic     -> [Replication with independent spectroscopic surveys]  ...esses that led to the pre-registered replications and checks of Sect.~
+    sec:amp        -> [Amplitude, boundary and classification biases]  ..., Appendix~\ref{app:mc} and Sects.~\ref{sec:spec}--
+    sec:method     -> [Method]  ...results and model prompts are public in the repository cited in Sect.~
+    sec:gc         -> [Globular clusters]  ...e belong to clusters flagged as doubtful, and 54 pass all cuts (Sect.~
+    sec:disc_mech  -> [Implications for intrinsic scenarios]  ...ent tip, and at fixed $M_{K_s}$ the bulge shows the field sign (Sect.~
+    sec:teff       -> [Temperature and C/O]  ...ith 2\,700 stars. Adding [C/O] removes most of the [Fe/H] term (Sect.~
+    sec:amp        -> [Amplitude, boundary and classification biases]  ...Quiet stars, boundary, entry & 7e3200e, 4de67f0 & see Sect.~
+    sec:gc         -> [Globular clusters]  ...GC at fixed pulsation amplitude & abcce9a & see Sect.~
+    sec:flags      -> [Survey quality flags and parallax precision]  ...Random effects, boundary, luminosity & c39c788 & descriptive & Sects.~
+    sec:amp        -> [Amplitude, boundary and classification biases]  ..., 
+    sec:method     -> [Method]  ...ition, $\Delta K$ null, entry bounds & 95dbd36 & descriptive & Sects.~
+    sec:occ        -> [Occurrence, amplitude and dominance]  ..., \ref{sec:replic}, \ref{sec:collider}, 
+    sec:within     -> [Direct tests for a measurement bias]  ...Open clusters, within-cluster offset & c8543aa, 39a891f & see Sects.~
+    sec:gc         -> [Globular clusters]  ..., 
+    sec:replic     -> [Replication with independent spectroscopic surveys]  ...ity scale, null simulation, crowding, parallax & 153dd93 & see Sects.~
+    sec:amp        -> [Amplitude, boundary and classification biases]  ..., \ref{sec:flags}, 
+    sec:disc_mech  -> [Implications for intrinsic scenarios]  ...Bulge amplitudes & b426431 & see Sect.~
+    sec:apogee     -> [APOGEE metallicities]  ..., stars without XP, carbon, score, visit phases & 862617d & see Sect.~
+    app:mc         -> [The Magellanic Clouds]  ...Magellanic depth, harmonic injection & 330cfe0 & see Appendix~
+    sec:pawlak     -> [Metallicity scales and the opposite trend with \textit{Gaia]  ...minosity variable) & \texttt{audit/lsp-gc/} PREREG15--31 & see Sects.~
+    sec:gc         -> [Globular clusters]  ..., \ref{sec:ampbias}, 
+    sec:ampbias    -> [Amplitude-dependent metallicity bias]  ...EREG38, 40 (and exploratory checks in the same analysis) & see Sects.~
+    sec:disc_mech  -> [Implications for intrinsic scenarios]  ..., \ref{sec:amp}, 
+    sec:collider   -> [Catalogue entry as a collider]  ... count & \texttt{lsp-entry/} PREREG1--13 (freeze records) & see Sect.~
+    sec:pawlak     -> [Metallicity scales and the opposite trend with \textit{Gaia]  ...Spec ANN metallicity, from the independent re-analysis cited in Sect.~
+    sec:pawlak     -> [Metallicity scales and the opposite trend with \textit{Gaia]  ...t 0.09~dex low inside globular clusters (flag-clean ANN values; Sect.~
+[2b] hard-coded 'Sect. N': []
+[3] /[Vv]ersion[- ~]\d/: 0 lines []
+[3] /\bv4/: 0 lines []
+[3] /claude//: 0 lines []
+[3] /parallel analysis/: 0 lines []
+[3] /\bearlier\b/: 1 lines [102]
+[3] /[Pp]revious version/: 0 lines []
+[3] /first external/: 0 lines []
+[3] /second external/: 0 lines []
+[3] /third external/: 0 lines []
+[3] /referee/: 3 lines [92, 307, 407]
+[3] /TODO/: 0 lines []
+[3] /PLACEHOLDER/: 0 lines []
+[3] /mentioned above/: 0 lines []
+[3b] % markers: []
+[5] LaTeX errors: 0, undefined: 0, multiply-defined: 69
+[4] repeated bold headings: ['\\textit{Gaia']

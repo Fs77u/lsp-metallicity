@@ -1,0 +1,9 @@
+{
+ "R6 ASAS-SN coherence": {
+  "n": 4877,
+  "slope": -0.008637345308182,
+  "se": 0.0021959801204936534,
+  "z": -3.933252959612556
+ },
+ "R6 verdict": "no replication sample (Gaia epoch pipeline failed its sanity check); discovery part only"
+}

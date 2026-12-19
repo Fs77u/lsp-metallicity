@@ -540,7 +540,7 @@ We thank the referee. With the time available we made the text changes below; th
 - **2,541 / 2,557.** The two numbers come from two independent cross-match tables (2,702 stars in common; 19 project-only stars with XP, 3 fresh-only with XP). No DR3→DR4 identifier changes; the v4.13 inference was wrong and is replaced. [resolved]
 - **XP-less stars and top-1% DFBETA.** 5 of 27 overlap (expected 1.6, p = 0.02); removing both groups gives −0.61 ± 0.13. [resolved, stated]
 - **GALAH "70% disappearance".** Raw LSP−non-LSP T_eff difference 49 ± 12 K, 36 K at fixed M_Ks, 20 ± 9 K at fixed M_Ks and [Fe/H]; added. [resolved]
-- **Literature.** Corsaro et al. 2017 (A&A 605, A3), Ardern-Arentsen et al. 2025 (MNRAS 537, 1984) and Kushwaha et al. 2026 (arXiv:2611.26701) checked against the originals and cited; DOIs added for Jönsson 2020, Mészáros 2020, McDonald & Trabucchi 2019, Zhang et al. 2023. The DR4 period-search range (0.00034–0.03 d⁻¹, 33–2,941 d) is confirmed in Mowlavi et al. (2026). [resolved]
+- **Literature.** Corsaro et al. 2017 (A&A 605, A3), Ardern-Arentsen et al. 2025 (MNRAS 537, 1984) and Kushwahaa et al. 2026 (arXiv:2611.26701) checked against the originals and cited; DOIs added for Jönsson 2020, Mészáros 2020, McDonald & Trabucchi 2019, Zhang et al. 2023. The DR4 period-search range (0.00034–0.03 d⁻¹, 33–2,941 d) is confirmed in Mowlavi et al. (2026). [resolved]
 - **ASAS-SN dilution.** Already estimated in v4.14 (labels keep ~9% of a true slope); unchanged. [resolved as an estimate; entry itself unresolved]
 
 **Still open after v4.15:** forward model of entry + detection + classification; independent test of the amplitude-dependent spectroscopic bias; Gaia epoch-photometry LSP classification (pre-registered in the parallel analysis, data not yet transferred); cause of the DR19 drop fractions (39.5% vs 5.8%); human expert audit.
@@ -555,3 +555,14 @@ We thank the referee. With the time available we made the text changes below; th
 - Priority 1 (noise cuts, commit 985db9b, rule R1): two-band (G_RP) confirmation, alias and P≥1500 d cuts, RUWE<1.4: all giants β=−0.52±0.05 (9,322), non-members −0.41±0.08 (5,233) → "survives the noise cuts". Rule R2 (red noise in G) is unchanged; the red-noise FPR after the two-band cut was not simulated. Sect. 6.3, Conclusion 3, Table E.1.
 - Priority 2 (EP3, commit 3a1e5a1): 2,893 globular-cluster giants (129 clusters, r>r_h, RUWE<1.4) classified from epoch photometry: β=−0.16 (95% −0.43 to +0.08) grey; clean −0.02 grey; red noise +0.02. Sect. 8.2, Table E.1.
 - Deviation: light curves for these two tests were read from the DR4 bulk epoch-photometry parquet files (DataLink returned HTTP 500); identical to DataLink for 10 stars checked (audit/epoch_entry/ep1b_bulk.py).
+
+## Version 5.3 (2026-12-19): final polish (Gemini final check, 9 minor items)
+1. Conclusion 3 now also gives the non-member clean slope (−0.41±0.08) and the clean cluster value (−0.02, −0.42 to +0.44).
+2. Fig. 4 redrawn with the epoch-photometry noise-cut rows and the cluster per-giant and epoch-photometry intervals (paper/v5/make_fig4_v5.py).
+3. Sect. 6.3: non-member clean sample has 986 LSP labels.
+4. Sect. 8.2: states that M_RP bins were fixed in the pre-registration.
+5. "headline" wording replaced; the −0.39→−0.41 change is the bin-edge choice within the same model (not double counting).
+6. Table 1: LSP counts added for The Payne (1,364) and the one-selection rows (1,290; 687; 1,880; 1,789).
+7. "Kushwahaa" is the spelling in the arXiv metadata of 2611.26701 (checked); kept.
+8. ASAS-SN direct-count files (lsp-entry/) are now in the repository (copied from branch claude/lsp-entry-review-final); caveats removed.
+9. Submission build: "Draft" removed from the title page.

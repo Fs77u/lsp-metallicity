@@ -1,0 +1,2 @@
+frozen at 2026-12-19T04:36:35Z (UTC), before computing any PREREG3 quantity or downloading sample X
+8dd857a2d85c50215b50a105a07e68a83c454cf8cca92138c3705af61aa0cb23  PREREG3.md

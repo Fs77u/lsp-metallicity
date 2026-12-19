@@ -1,0 +1,2 @@
+frozen at 2026-12-19T04:45:45Z (UTC), before computing any PREREG6 quantity
+2a864054b073cb0ca0280c69defad5b9ad6bc7b9ce2e4ea5d8eeb7dfbe973e65  PREREG6.md

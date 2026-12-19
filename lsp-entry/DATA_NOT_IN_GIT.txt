@@ -1,0 +1,30 @@
+UPDATE 2026-12-19 (requested by F): lsp-entry/data/ IS now in git on this branch (all 15,890 files, pushed in several commits).
+This file is kept only as the inventory of data/ (originally written when data/ was left out).
+Location when this branch was pushed (2026-12-19): /mnt/project-files/lsp-entry/data/ (project shared folder).
+Total: 15890 files, 373.3 MB
+
+## Folders: path, files, MB
+.	14	71.1
+asassn	9902	93.4
+asassn_snapshot_0615	5279	49.0
+epoch	144	7.7
+epoch_faint	76	4.2
+epoch_p11_galah	38	2.1
+epoch_p11_x	37	2.1
+xp_chunks	400	143.7
+
+## Files directly in data/: name, MB
+xp_all.parquet	37.4
+galah_raw.parquet	13.4
+xp_lpv.parquet	4.5
+galah_gsrc.parquet	3.9
+dwarfs.parquet	3.3
+galah_mass.parquet	2.6
+universe.parquet	2.4
+galah_bin.parquet	1.8
+galah_xgb.parquet	0.7
+asassn_files_0615.txt	0.6
+galah_lpv_all.parquet	0.2
+p11_x3000.parquet	0.1
+p11_galah3000.parquet	0.1
+faint1500.parquet	0.1

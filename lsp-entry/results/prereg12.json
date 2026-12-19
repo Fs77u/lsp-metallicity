@@ -1,0 +1,78 @@
+{
+ "N usable": 4877,
+ "N catalogued calibration stars": 756,
+ "M1 Se, Fp": {
+  "Se": 0.5013333333333333,
+  "Fp": 0.2283464566929134,
+  "Se sd": 0.025227700204610574,
+  "Fp sd": 0.021549834651335146
+ },
+ "M1 variant least-variable tercile": {
+  "n": 252,
+  "Se": 0.3017241379310345,
+  "Fp": 0.22058823529411764,
+  "Se sd": 0.04193905460335491,
+  "Fp sd": 0.03583641068316538
+ },
+ "M1 differential: P(correct) vs FE, DR4 LSP stars": {
+  "n": 375,
+  "beta": -0.5030256634615529,
+  "se": 0.19607544383928932,
+  "z": -2.5654699722309506
+ },
+ "M1 differential: P(correct) vs FE, DR4 non-LSP stars": {
+  "n": 381,
+  "beta": 0.5138515880038607,
+  "se": 0.22078690346965799,
+  "z": 2.3273644402303852
+ },
+ "observed C1 beta": -0.10626551468016379,
+ "M2 beta_true 0.0": {
+  "n_sim": 1000,
+  "median observed": 0.0002607062459779464,
+  "2.5%": -0.1309260839917006,
+  "97.5%": 0.1275640859514786,
+  "attenuation (median/true)": null,
+  "fraction of sims at or above observed": 0.948
+ },
+ "M2 beta_true -0.2": {
+  "n_sim": 1000,
+  "median observed": -0.0137467866047247,
+  "2.5%": -0.14659634019661572,
+  "97.5%": 0.10623426661625669,
+  "attenuation (median/true)": 0.06873393302362349,
+  "fraction of sims at or above observed": 0.909
+ },
+ "M2 beta_true -0.4": {
+  "n_sim": 1000,
+  "median observed": -0.03628083761048817,
+  "2.5%": -0.16998637461082536,
+  "97.5%": 0.0892038523757543,
+  "attenuation (median/true)": 0.09070209402622043,
+  "fraction of sims at or above observed": 0.841
+ },
+ "M2 beta_true -0.6": {
+  "n_sim": 1000,
+  "median observed": -0.05578995669847181,
+  "2.5%": -0.191885334704867,
+  "97.5%": 0.08381204308552971,
+  "attenuation (median/true)": 0.09298326116411969,
+  "fraction of sims at or above observed": 0.778
+ },
+ "M2 verdict": "ASAS-SN C1 is consistent with a true slope of -0.4 diluted by misclassification",
+ "M3 corrected beta": {
+  "beta": -2.468673606034528,
+  "se_boot": 6038.489954821398,
+  "z": -0.0004088230045101639,
+  "2.5%": -8437.8231570233,
+  "97.5%": 839.8155956767022
+ },
+ "M3 verdict": "not seen",
+ "M3 variant least-variable tercile Se,Fp": {
+  "beta": -1891.604790380138,
+  "se_boot": 4859.672640059582,
+  "z": -0.38924531146133867,
+  "2.5%": -10921.839916026638,
+  "97.5%": 2502.2987006382564
+ }
+}

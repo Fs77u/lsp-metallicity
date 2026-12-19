@@ -1,0 +1,20 @@
+{
+ "total epoch scatter": {
+  "n": 1500,
+  "slope": -0.0585,
+  "se": 0.0278,
+  "z": -2.1
+ },
+ "slow = sqrt(total^2 - fast^2)": {
+  "n": 1500,
+  "slope": -0.1151,
+  "se": 0.0487,
+  "z": -2.36
+ },
+ "R17 as written, nonzero only": {
+  "n": 1499,
+  "slope": 0.0822,
+  "se": 0.0511,
+  "z": 1.61
+ }
+}

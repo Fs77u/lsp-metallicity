@@ -1,0 +1,2 @@
+frozen at 2026-12-19T04:49:38Z (UTC), before computing any PREREG8 quantity or fetching its data
+69f614fccb3109ff082e2310e8fad2aa956204dba4543fe4c54b538d06dfabc6  PREREG8.md
