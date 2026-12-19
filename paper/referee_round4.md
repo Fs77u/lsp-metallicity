@@ -41,7 +41,7 @@ the quietest stars (0.005–0.01 mag, +0.50 ± 0.43 against a null of −1.19, f
 (−0.09 ± 0.11) and that stars between 0.5 and 1 times the boundary carry most of the APOGEE signal. Sequence-D definition,
 injection–recovery with real DR4 epoch photometry and Horvitz–Thompson error propagation remain open. [open]
 
-**R1-6 (globular clusters).** [fixed/partly] The cluster test is no longer called a confirmation. Sect. 4.7 states that both
+**R1-6 (globular clusters).** [fixed/new test] The cluster test is no longer called a confirmation; with the pulsation amplitude held fixed it reverses sign (Part 3.3). Sect. 4.7 states that both
 the amplitude confound (+0.71 ± 0.07, i.e. a factor ~5 in amplitude per dex) and the growth of period-less score-1 members at
 low [Fe/H] (−0.76 ± 0.25) act in the direction of the effect, and that the clusters have not been corrected with an
 injection–recovery model. The homogeneous APOGEE cluster scale (Mészáros et al. 2020) and Clement (2001) matching are named
@@ -134,8 +134,15 @@ the paper now states that this regime is exactly where the Galactic effect lives
 point that 73 added LSP stars move β by +0.27 is therefore explained by their extreme metallicities; which DR19 value is right
 depends on whether these metal-poor flagged spectra are reliable, which we cannot decide. The 39.5% vs 5.8% asymmetry (T6a) needs the full DR19 table and the DR17 build and is pending. Note that our reconstruction of the flag-passing DR19 sample from the flag-free one gives 185 added stars (78 LSP) rather than the 179 (73 LSP) of v3, because the pre-registered sample (2,933) was built with a slightly different S/N/Teff selection than the flag-free one; β of the reconstructed flag-passing sample is −0.80 ± 0.13 (v3: −0.82 ± 0.13).
 
-**3.3 Globular-cluster amplitude bias and score-1 dropouts.** [fixed in text, open in substance] See R1-6. Injection–recovery
-correction of the cluster sample: [open].
+**3.3 Globular-cluster amplitude bias and score-1 dropouts.** [new test — referee right] T7 (pre-registered addendum, commit
+abcce9a): with A_puls from the DR4 Fourier models, d log A_puls/d[Fe/H] = +0.61 ± 0.07 in the clusters. Among the 284 cluster LPVs with a
+pulsation period, β = −0.99 ± 0.34 without and **+1.00 ± 0.45 with log A_puls** as a covariate (cluster bootstrap). The pre-registered
+model, which also includes the 110 stars without a pulsation period through an indicator, is quasi-separated (all of these are LSP stars by
+definition) and gives +1.05 ± 0.50 with 28% of bootstrap fits failing (formal verdict "grey"). Split at A_puls = 0.02 mag: −1.8 ± 1.0
+(45 stars) below, −0.18 ± 0.40 (239) above. At fixed pulsation amplitude the cluster slope is not negative, so the clusters do not support
+the field result; the paper (Sect. 4.7, abstract, conclusions, Figs. 4 and 7) now says so. In the field the same control leaves the slope
+negative (T2), so clusters and field behave differently at fixed pulsation amplitude. Injection–recovery correction and the score-1
+dropouts: [open].
 
 **3.4 APOGEE sign reversal below 3,500 K.** [new test] T1: GALAH −0.32 ± 0.11 (T > 3,500 K) and −0.44 ± 0.16 (T > 3,700 K);
 DR19 flag-free −0.73 ± 0.13 and −0.73 ± 0.20; APOGEE pending. Removing the coolest giants does not remove the effect.
@@ -163,7 +170,7 @@ this distortion into the XP slopes]
 2. DR19 179/1,076 stars, T > 3,500/3,700 K, XP-missing/DFBETA: DR19 added stars done (T6b); 1,076 pending; T_eff cut done for
    GALAH/DR19, APOGEE pending; XP-missing done for GALAH/DR19, APOGEE pending.
 3. Cross-calibration and deduplication: done (T4, T5); bulge DR4/OGLE and fixed-ΔK: **open**.
-4. GC detection-efficiency correction: **open**. Full text/figure audit and reduced claims: done.
+4. GC detection-efficiency correction: injection–recovery **open**; the pulsation-amplitude control (T7) removes the cluster support. Full text/figure audit and reduced claims: done.
 
 ## Numbers that changed between v3 and v4
 - Title and abstract rewritten (weaker claim; four open alternatives named).

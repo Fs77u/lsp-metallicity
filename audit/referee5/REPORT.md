@@ -69,6 +69,18 @@ stars alone −0.16 ± 0.27. P(flagged) ~ M_Ks bins + [Fe/H] + LSP + [Fe/H]×LSP
 interaction +1.33 ± 0.41. The flagged stars are far more metal-poor and have high leverage; their inclusion flattens beta.
 (a) pending (needs the full DR19 ASPCAP table and the DR17 build).
 
+## T7. Globular clusters with a pulsation-amplitude control (addendum, commit abcce9a)
+394 cluster LPVs (score>=3, M_RP<−2), all with DR4 Fourier models; 28% have no pulsation period (A_puls = 0; all of them LSP stars).
+- reference: −1.04 ± 0.24 (cluster bootstrap)
+- (a) pre-registered, + log A_puls + [A_puls=0]: +1.05 ± 0.50, 142/500 bootstrap fits failed (quasi-separation: the indicator predicts
+  LSP perfectly). Formal verdict by the rule: "grey". The model is ill-posed; see the exploratory variants below.
+- (b) A_puls<0.02: −1.84 ± 1.04 (45 stars, 30 clusters); A_puls>=0.02: −0.18 ± 0.40 (239, 82)
+- (c) d log A_puls/d[Fe/H] = +0.61 ± 0.07
+- exploratory (`x7_gc_posthoc.py`): A_puls>0, no covariate −0.99 ± 0.34; **A_puls>0, + log A_puls: +1.00 ± 0.45**; all stars with
+  log A_puls (A_puls=0 set to 0.003, no indicator): +1.14 ± 0.49. Share of A_puls=0 stars: 0.32, 0.32, 0.23 for [Fe/H] < −1.5, −1.5..−1, > −1.
+Reading: at fixed pulsation amplitude the cluster slope is not negative; the cluster "confirmation" is accounted for by the larger
+pulsation amplitudes of metal-rich cluster giants.
+
 ## Exploratory additions (not pre-registered)
 - `x_galah_entry.py`: catalogue-entry slope in GALAH, P(bright cool giant is a DR4 LPV, score>=3) ~ M_Ks bins + [Fe/H]: −0.69 ± 0.06 (10,487 giants; any score −0.70 ± 0.05; Teff>3500 −0.70 ± 0.06). The APOGEE value was −0.94 ± 0.08.
 - `x_score.py`: GALAH score 3 −0.35 ± 0.13, score 4 −0.16 ± 0.16; DR19 no flags score 3 −0.55 ± 0.13, score 4 −0.41 ± 0.19.

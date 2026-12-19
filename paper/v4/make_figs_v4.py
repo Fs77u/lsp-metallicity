@@ -23,6 +23,7 @@ right = [("Open clusters (OCCAM scale)", -0.97, 1.20, "N=54"),
          ("Globular clusters, all", -1.05, 0.23, "N=394"),
          ("GCs, beyond 2 half-light radii", -0.59, 0.48, "N=121"),
          ("GCs, dominant amplitude < 0.1 mag", -0.38, 0.30, ""),
+         ("GCs, + log pulsation amplitude", 1.00, 0.45, "N=284"),
          ("Field, APOGEE DR17", -0.36, 0.11, "N=2724")]
 fig, axs = plt.subplots(1, 2, figsize=(10, 4.2))
 for ax, rows, xl, title in [(axs[0], left, r"$\delta$ = [M/H] of LSP minus non-LSP variables (dex)",
