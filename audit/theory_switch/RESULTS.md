@@ -709,3 +709,19 @@ now broken. Consequences:
   "metallicity does not explain it" statements used ANN as a control and are re-checked with F1 below.
 - Dust "not seen" on ANN (cycle 28): a low reading of large-amplitude/dusty stars would push the slope NEGATIVE, so a null
   on ANN still argues against a dust–metallicity trend, but the ANN mixture of failed fits weakens it.
+
+## PREREG37.md — cycle 33: main results with flag-clean ANN F1 (frozen 370e03a, 06:13:24 UTC). Bar |z| >= 3.52
+F1 stars: GALAH 1,220, DR19 2,878, APOGEE 2,411, Gaia-only 5,170 (most stars are F1 in these cool-giant samples).
+| test | per sample | combined | verdict |
+|---|---|---|---|
+| P1 log A_LSP on ANN (high S/N, +T_ANN) | GALAH −0.520 (−8.3), DR19 −0.395 (−5.4), APOGEE −0.379 (−5.1), Gaia-only −0.449 (−7.6) | −0.444 ± 0.033, z −13.4 | STILL NEGATIVE ON F1 |
+| P2 K−W4 on ANN (high S/N) | −0.101 (−1.8), −0.114 (−1.3), **+0.282 (+3.7)**, −0.133 (−1.6) | −0.023 ± 0.036, z −0.6 | NOT SEEN |
+| P3 V_pec with period AND F1 ANN control | +0.037 (+2.1), +0.012 (+0.7), +0.077 (+4.7), +0.051 (+4.1) | +0.0465 ± 0.0078, z +5.95 | KINEMATIC GRADIENT NOT EXPLAINED BY F1 METALLICITY |
+Reading: restricting to clean ANN fits changes none of the numbers materially. But since flag-clean ANN reads LSP stars low
+in clusters (lsp-gc), P1 shows only that the amplitude slope among LSP stars is robust on clean RVS fits; whether RVS also
+reads LARGER-amplitude LSP stars lower (which would fake part of P1) is untested. Status after the correction:
+- Paper's main result vs readout objection: **not settled** by RVS (ANN or MG). Cycle 27/33 slopes are consistent with it,
+  not proof.
+- Dust–metallicity: not supported (null on ANN in both flag versions; APOGEE positive).
+- **Kinematic dust gradient: unaffected by the correction** (uses no metallicity; survives F1-metallicity control, +5.95σ,
+  3 samples).
