@@ -1,0 +1,43 @@
+# Referee round 5 (third external report on version 3): pre-registration
+
+Written 2026-12-19 ~03:30 UTC, **before any of the numbers below were computed**. The samples are rebuilt from the public
+data with the audit code (`audit/REPRODUCIBILITY.md`); no result of the tests below has been looked at.
+
+Samples: APOGEE DR17 main sample (audit fresh build, `base_cuts`, score_lpv>=3); SDSS-V DR19 stars not in the DR17 main sample
+(`followup4/s1_dr19.py`; pre-registered flags and flag-free variant); GALAH DR4 (`followup3`) if the data host can be reached.
+Model: logit P(LSP_dom) = alpha_j(M_Ks bins of 0.25 mag) + beta [Fe/H], as in the paper. Combination: inverse-variance mean.
+
+## T1. Cool-star cut
+Refit beta with T_eff > 3500 K and T_eff > 3700 K (survey's own T_eff) in each survey, and combine.
+Rule: "robust" if the combined beta for T_eff > 3500 K is negative at >= 3 sigma; "weakened" at 2-3 sigma; "not robust" below 2 sigma.
+T_eff > 3700 K is reported descriptively.
+
+## T2. Non-cumulative pulsation-amplitude bins
+A_puls = largest G semi-amplitude among published periods outside the Eq. 10 LSP region (0 if none).
+Bins: A_puls = 0 (LSP-only), (0, 0.01), [0.01, 0.02), [0.02, 0.03), >= 0.03 mag. beta with the paper's dominant-period definition in each
+bin and survey (descriptive; no pass/fail). Also beta in the same bins with log A_puls as a covariate where A_puls > 0.
+
+## T3. Stars without an XP metallicity
+(a) Reason for 2,541 vs 2,557 XP matches (183 vs 166 missing): compare the two XP columns (project table vs DR4 external.xgboost join).
+(b) Compare XP-present vs XP-missing stars in G, BP-RP, RUWE, phot_bp_rp_excess_factor, |b|, a_dom, number of G epochs, [Fe/H], T_eff
+(two-sample KS; report all p values, Bonferroni over the variables).
+(c) Overlap of XP-missing stars with the top 1% |DFBETA| stars; beta of the full sample with both groups removed.
+Descriptive; no pass/fail.
+
+## T4. Combined value without duplicated stars
+Remove stars present in more than one survey sample (keep each star once, in the survey with the smallest beta uncertainty) and
+recompute the inverse-variance combination and the total N. Descriptive.
+
+## T5. Cross-calibration of DR19 (and GALAH) with XP
+For stars with XP metallicity: median and mean (XP - survey) for LSP and non-LSP stars at fixed M_Ks (regression of XP - survey on
+LSP flag with M_Ks bins), and d[Fe/H]/dlog A_LSP among LSP stars. Flag a survey whose LSP offset differs from APOGEE's by > 2 sigma.
+
+## T6. Anatomy of the DR19 flag cuts
+(a) For the DR17 main sample, which DR19 cut removes each of the 1,076 stars (flag_bad, fe_h_flags, T_eff range, S/N, no DR19 spectrum);
+distributions of [Fe/H], T_eff and LSP fraction in each group.
+(b) For DR19 new stars, the stars added when the flags are dropped: counts, [Fe/H], T_eff, LSP fraction, and their influence on beta.
+Descriptive.
+
+## Not attempted in this round (time)
+Catalogue-entry bias with external photometry (ASAS-SN/ZTF/OGLE), detection-efficiency correction of the globular clusters,
+bulge DR4 vs OGLE dominant-period discrepancy, 3-D extinction map replacement. Listed as open in the response.
