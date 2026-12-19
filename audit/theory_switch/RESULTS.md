@@ -825,3 +825,15 @@ size (~0.11 dex per 100 km/s) in four independent samples, one never used before
 What it establishes: the paper's population-level effect on LSP amplitude is real and not a metallicity-readout artefact.
 What it does not establish: whether the driver is metallicity or age/mass (kinematics tracks both). Blending was checked only
 in the Gaia-only sample (cycle 37).
+
+### Scope note for cycles 34–40 (06:28 UTC, at the coordinator's request)
+(1) These tests remove only the metallicity-READOUT objection. All four samples are Gaia DR4 LPV-catalogue stars with
+amplitudes from the same DR4 Fourier models (disjoint star sets except 41 APOGEE∩GALAH stars; Gaia-only excludes all others),
+so a catalogue-entry selection that couples amplitude with kinematics/distance/brightness would be shared and is NOT removed.
+lsp-entry's final result: counted from ASAS-SN light curves without the catalogue, the [Fe/H] dependence of the LSP-dominant
+fraction is −0.11 ± 0.07 (−1.6σ, gray) versus −0.65 through the catalogue (lsp-entry/RESULTS.md).
+(2) The quantity is the LSP AMPLITUDE (log10 A_LSP), not the paper's main quantity (the LSP-dominant FRACTION). Cycle 36
+found the fraction does not change with kinematics (presence −1.0σ, dominance +0.4σ); the ratio log(A_LSP/A_puls) was +1.6σ
+(cycle 34) and +2.7σ (cycle 7). The earlier wording "meets the discovery rule ... paper's population effect is real" is
+narrowed to: "kinematically hotter catalogued O-rich giants have larger LSP amplitudes, independent of any spectroscopic
+metallicity".
