@@ -55,3 +55,24 @@ cluster bootstrap (500).
 (c) descriptive: d log10 A_puls / d[Fe/H] for stars with A_puls > 0, at fixed M_RP.
 Rule for (a): beta < 0 at >= 2 sigma (cluster bootstrap) -> "amplitude does not create the cluster slope"; |beta| < 1 sigma ->
 "cluster slope explained by pulsation amplitude"; otherwise "grey".
+
+---
+## Addendum 2 (written 2026-12-19 ~04:50 UTC, after the external re-review of v4, before T8 and T9 were computed)
+
+### T8. Wide-binary companions with an independent metallicity
+Sample: the 37 pairs of `results/stage4_indep/wb_pairs_targets.csv` (version 1 selection, unchanged).
+Companion metallicities, in this order of preference: GALAH DR4 [Fe/H] (flag_sp == 0 and flag_fe_h == 0), Gaia DR3 GSP-Spec [M/H]
+with the first 13 flag digits all 0 ("strict", as in version 1). APOGEE/SDSS-V and LAMOST cannot be queried from this environment;
+Zhang+2023 XP (VizieR) is unreachable. Gaia DR3 GSP-Phot [M/H] is fetched as an exploratory, known-biased photometric value only.
+Rule: if >= 15 companions have a spectroscopic value, fit logit P(LSP_dom) = M_Ks bins + beta [Fe/H]_companion and compare with the
+primary XP slope; otherwise report "not testable" with the counts, and list the companions that do have a value.
+
+### T9. Propagation of XP scale distortions into the XP slope (proxy on the APOGEE sample)
+The wide sample (stage3) is not available in this environment, so the propagation is simulated on the APOGEE sample (stars with both
+APOGEE [Fe/H] and XP [M/H]), with APOGEE [Fe/H] taken as the truth Z.
+(a) Empirical: slope of XP on APOGEE (ODR-free OLS of XP on Z) and the paired beta_XP / beta_Z for the same stars.
+(b) Simulation: XP_sim = mean(Z) + s (Z - mean Z) + gamma (log10 A_dom - median log10 A_dom) + e, e ~ N(0, 0.11 dex),
+for s in {1, 0.77, 0.57} and gamma in {0, -0.23, -0.29} (dex per dex), with A_dom the dominant amplitude of every star
+(an amplitude bias acting on all variables, as measured in clusters). 200 noise draws each. Report F = beta(XP_sim) / beta(Z).
+(c) Apply 1/F to the wide-sample beta = -0.441 +- 0.016 for each (s, gamma) and report the range.
+Descriptive; no pass/fail. The text will state that this is a proxy, not a rerun of the wide sample.
