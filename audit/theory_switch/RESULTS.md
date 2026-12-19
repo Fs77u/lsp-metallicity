@@ -66,3 +66,50 @@ of H-age. Not supportive.
    clusters metal-rich giants do. An age/mass proxy ([O/Fe]) does not explain it. Gaia G-band amplitude depends on TiO
    absorption and temperature, so a band effect must be excluded before any physical claim.
 4. Not modelled: Gaia LPV catalogue entry (an amplitude-dependent selection). It can shape all amplitude–[Fe/H] slopes here.
+
+## APOGEE hold-out (PREREG.md §4, same script) — run 2026-12-19 ~04:22 UTC
+Input: rebuilt from the 天文 library table `stage4_apogee/stage4_apogee_stars.parquet` (REPRODUCIBILITY.md route 2',
+APOGEE DR17 × Gaia DR4 LPV score>=3, 9,240 rows) + Gaia DR4 Fourier arrays re-fetched by source_id
+(`code/build_apogee.py` → `inputs/apogee_build.parquet`). Deviation from PREREG.md: the registered input was the audit's
+`build_fresh.parquet` (33 MB, not transferable to this session; data.sdss.org resets every connection here). Route 2' gives
+the paper's sample exactly: 2,723 stars, 1,291 LSP-dominant, beta = −0.359 ± 0.115 (paper −0.36 ± 0.12, 2,723); y matches
+the dominance recomputed from the arrays for 100%. The A_puls-regime quantities had not been computed for APOGEE before.
+
+| APOGEE | value |
+|---|---|
+| gamma_W (617 has_LSP) | −0.182 ± 0.029 (−6.2σ) |
+| gamma_S (546) | −0.143 ± 0.036 (−3.9σ) |
+| gamma_L0 (585) | −0.114 ± 0.037 |
+| S − W | +0.039 ± 0.047 (0.8σ) |
+| S observed − masking simulation | +0.024 ± 0.039 (0.6σ) |
+| selection-corrected (truncated) W / S | −0.191 ± 0.012 / −0.231 ± 0.062 (S − W −0.6σ) |
+| P2 delta (log A_puls on [Fe/H], A_puls>0) | −0.213 ± 0.025 (−8.5σ) |
+| P3 incidence W / S | −1.09 ± 0.20 / +0.53 ± 0.20 |
+Verdict (same rules): **MASKING EXPLAINS IT**; P2 "ruled out as main cause". Hold-out confirmation rule (S − W > 0 at ≥2σ
+with W < 0 at ≥2σ): **not met** → the hold-out does not confirm a physical switch; it confirms the GALAH+DR19 verdict.
+(The P4 block printed for the APOGEE run is meaningless — the GALAH/DR19 variants do not exist there.)
+
+## PREREG3.md — GALAH vs DR19 discrepancy (frozen d22b9e4, 04:23:30 UTC)
+Baseline Delta0 = gamma_S(GALAH) − gamma_S(DR19) = +0.218 ± 0.060 (3.6σ); W regime +0.116 ± 0.030 (3.9σ).
+- **C1 (metallicity scale/noise): EXPLAINS.** Same stars (with XP): survey [Fe/H] Delta = +0.219 ± 0.063 (3.5σ);
+  with Gaia XP [M/H] Delta = +0.102 ± 0.081 (1.3σ), 47% of baseline. W regime with XP: +0.024 ± 0.033 (0.7σ).
+- C2 (composition reweighting, n_eff 217, 11% of GALAH S stars in cells without DR19): Delta +0.181 ± 0.076 (2.4σ) —
+  DOES NOT EXPLAIN.
+- C3 (common range −1.0…+0.3): Delta +0.530 ± 0.103 — DOES NOT EXPLAIN (gets worse).
+- C4 (chance): three-survey chi2 = 14.5, p = 0.0007 — "not chance".
+Descriptive: GALAH [Fe/H] − XP robust scatter 0.34 dex overall (DR19 0.11), 0.94 dex for Teff < 3500 K, 0.39 dex at
+3500–3800 K, 0.20 dex above 3800 K, while GALAH's quoted e_fe_h is 0.05–0.06. The spread of GALAH [Fe/H] among S LSP stars is
+0.60 dex vs 0.27 (DR19). This is classical regression dilution.
+
+### Exploratory (not pre-registered): all three surveys on the XP scale (same stars as above)
+gamma_S: GALAH −0.146 ± 0.069, DR19 −0.248 ± 0.042, APOGEE −0.128 ± 0.041 → mean −0.180 ± 0.027, chi2 4.5 (p = 0.11).
+gamma_W: −0.158 ± 0.024, −0.183 ± 0.023, −0.193 ± 0.031 → mean −0.176 ± 0.015, chi2 0.9 (p = 0.63).
+On one common metallicity scale the three surveys agree, and W and S are the same (S − W = −0.004 ± 0.031): no switch.
+(On survey scales: S chi2 12.8, p = 0.002; W chi2 19.0, p = 8e-5.)
+
+### Consequences for v4 (suggestions, not applied)
+1. GALAH survey [Fe/H] is too noisy for these cool giants (worst below 3500 K) → GALAH's survey-scale slopes are diluted.
+   This is a likely reason for GALAH's weaker dominance beta (−0.27 vs XP on the same stars −0.54, v4 T5) and for the
+   GALAH T_eff <= 3500 K value +0.13 ± 0.31 in v4 T1.
+2. The LSP-amplitude metallicity slope is about −0.18 dex per dex in every pulsation regime and every survey once one
+   metallicity scale is used.
