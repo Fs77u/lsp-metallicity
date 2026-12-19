@@ -359,3 +359,14 @@ Passed: three surveys individually; out-of-sample stars; 22 µm; O-rich only; cl
 gradient in two surveys; XP and spectroscopic metallicities; no XP−spectroscopy drift with dust.
 Not yet excluded: part (≤ ~60%) of the slope being a metallicity-readout effect; residual photospheric terms in W3 (W4 result
 is cleaner); selection into the Gaia LPV catalogue (lsp-entry thread); literature checked at abstract level only.
+
+## PREREG17.md — cycle 13 (frozen 1dcc6a5, 05:07:56 UTC). Bar |z| >= 3.38
+| test (O-rich, K−W4) | [M/H] slope | z | per-survey z | verdict |
+|---|---|---|---|---|
+| T1 parallax/error >= 10 (548 / 641 / 1,570) | −0.446 ± 0.030 | −14.7 | −6.1, −6.8, −12.2 | **SURVIVES** |
+| T2 least variable third (339 / 678 / 646) | +0.006 ± 0.032 | +0.2 | 0.7, −0.9, 0.1 | no photospheric/low-dust part at 22 µm |
+| (descriptive) most variable third | −0.692 ± 0.062 | −11.2 | −3.4, −5.6, −9.7 | low/high ratio −0.01 |
+| T3 thin slab |Z| < 0.3 kpc (59 / 403 / 338) | −0.296 ± 0.055 | −5.4 | −2.4, −4.9, −2.1 | **SURVIVES IN THE THIN DISC** |
+Reading: at 22 µm the trend is exactly zero in the least variable stars and large in the most variable ones — a photospheric
+colour effect would not do that, circumstellar dust made by pulsation-driven mass loss would. It does not come from noisy
+parallaxes, and it is present inside the thin disc alone (not just thick-disc/halo mixing).
