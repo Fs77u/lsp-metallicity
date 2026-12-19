@@ -68,13 +68,17 @@ if num.exists():
     colors = {"spec": "#333333", "xgb": "#2a6fdb", "amp": "#16a085", "ind": "#c0392b"}
     fig, ax = plt.subplots(figsize=(5.6, 6.0))
     y = np.arange(len(rows))[::-1]
+    colors["re"] = "#333333"
     for yi, (lab, b, s, g) in zip(y, rows):
-        ax.errorbar(b, yi, xerr=s, fmt="o", color=colors[g], ms=4, capsize=2, lw=1.2)
+        if g == "re":
+            ax.errorbar(b, yi, xerr=[[b - s[0]], [s[1] - b]], fmt="D", mfc="white", color=colors[g], ms=4, capsize=3, lw=1.2, ls="--")
+        else:
+            ax.errorbar(b, yi, xerr=s, fmt="o", color=colors[g], ms=4, capsize=2, lw=1.2)
     ax.axvline(0, color="k", lw=0.8)
     ax.set_yticks(y); ax.set_yticklabels([r[0] for r in rows], fontsize=7)
     ax.set_xlabel(r"$\beta = \partial\,\mathrm{logit}\,P(\mathrm{LSP})/\partial[\mathrm{M/H}]$  (per dex, $1\sigma$)", fontsize=8)
-    handles = [plt.Line2D([], [], color=colors[k], marker="o", ls="", label=l) for k, l in
-               [("spec", "spectroscopic [Fe/H] (*: pre-registered)"), ("xgb", "Gaia XP [M/H]"),
+    handles = [plt.Line2D([], [], color=colors[k], marker=("D" if k == "re" else "o"), mfc=("white" if k == "re" else colors[k]), ls="", label=l) for k, l in
+               [("spec", "spectroscopic [Fe/H] (*: pre-registered)"), ("re", "random effects, 95% interval"), ("xgb", "Gaia XP [M/H]"),
                 ("amp", "split by pulsation amplitude"), ("ind", "bulge / clusters / photometric")]]
     ax.legend(handles=handles, fontsize=6.5, frameon=False, loc="upper center", bbox_to_anchor=(0.3, -0.09), ncol=2)
     fig.tight_layout(); fig.savefig(FIG / "fig4_beta_summary.png", dpi=200); plt.close(fig)

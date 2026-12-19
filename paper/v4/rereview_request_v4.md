@@ -18,7 +18,9 @@
 
 - 版4.2は、さらに2つのAIによる最終査読(題名・要旨の条件付きの書き方、ランダム効果での統合、LSPの境界、カタログ参入の偏りなど)を受けて直したものです。その回答は回答書の最後の節にあります。
 
+- 版4.4は、版4.3への再査読(表1の星の数の誤植、図4の統合値の見せ方、RVSの星団内比較の説明、要旨の目的の書き方、版番号)を直したものです。回答書の最後の節がその回答です。
+
 添付:
-- lsp_metallicity_v4.2_preview.pdf(本文、最新版)
+- lsp_metallicity_v4.4.pdf(本文、版4.4)
 - response_to_referees_v4.md(回答書)
 - コードと事前登録: https://github.com/Fs77u/lsp-metallicity (ブランチ claude/lsp-v4-referee5 の audit/referee5/ 以下)

@@ -4,7 +4,6 @@
  "TODO-COMB-T1": "$-0.49\\pm0.07$",
  "TODO-COMB-SHORT": "$\\beta=-0.38\\pm0.06$",
  "TODO-COMB": "$-0.38\\pm0.06$",
- "Combined$^b$ & 7\\,171": "Combined$^b$ & 7\\,176",
  "TODO-T1-COMB": "The common-effect combination is $-0.49\\pm0.07$ for $T_\\mathrm{eff}>3\\,500$~K (formally $6.9\\sigma$ and ``robust'' by the pre-registered rule, which assumed a common effect; allowing for the between-survey scatter, the random-effects 95\\% interval is $-1.02$ to $+0.02$, and $-1.59$ to $+0.38$ with the pre-registered DR19 sample) and $-0.55\\pm0.10$ for $T_\\mathrm{eff}>3\\,700$~K",
  "TODO-APO-T2": "$-0.96\\pm0.62$, $-1.23\\pm0.32$, $-1.42\\pm0.34$ and $+0.44\\pm0.21$ for the four bins; combined over the three surveys $-1.17\\pm0.15$, $-1.17\\pm0.20$ and $+0.29\\pm0.12$ for the last three",
  "TODO-T4": "gives a combined slope of $-0.38\\pm0.06$ ($\\chi^2=3.5$; APOGEE without its 43 GALAH stars $-0.32\\pm0.12$, DR19 without the 15 GALAH stars $-0.53\\pm0.11$)",

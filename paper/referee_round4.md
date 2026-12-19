@@ -312,3 +312,36 @@ attributed to LSP incidence among red giants as a whole. "Weak" removed.
 marker replaced by "not confirmed"; Metallicity-scale paragraph in Sect. 5 (v4.3, corrected after the parallel analysis revised its own reading): on the RVS GSP-Spec scale LSP stars are 0.075 ± 0.013 dex more metal-poor at fixed M_Ks (the earlier "halving" was dilution by GSP-Spec scatter), but GSP-Spec also reads LSP variables 0.14 ± 0.06 dex low within globular clusters, so it is not an independent confirmation. The "metallicity scale" clause was removed from the abstract.
 Reference DOIs (Jönsson 2020, Mészáros 2020, McDonald & Trabucchi 2019, Zhang 2023) and the 2026 arXiv references are not re-verified in
 this round (HANDOFF). Fig. 4 still shows the common-effect combined value (HANDOFF).
+
+---
+# Response to the re-review of version 4.3 (Gemini: accept after one typo; second referee: major revision)
+
+Version 4.4 (`lsp_metallicity_v4.4.pdf`; cover page now reads "Version 4.4"). All changes are text and figure changes; no new analysis.
+
+**A / Gemini: Table 1, 7,171 vs 7,176.** [fixed] 7,176 is correct: the de-duplicated survey samples in the analysis output are 2,680 (APOGEE
+without its 43 GALAH stars, `results/t_apogee.json`) + 1,399 (GALAH) + 3,097 (DR19 flag-free without its 15 GALAH stars,
+`results/t4_partial.json`) = 7,176 = 2,723 + 1,399 + 3,112 − 58. 7,171 was a stale placeholder in the LaTeX source: it was normally replaced at
+build time, but renaming the row in v4.2 broke that replacement, so v4.2 and v4.3 printed 7,171. No star was excluded. Table 1, Fig. 4,
+footnote b and this letter now all give 7,176.
+
+**B. Fig. 4 shows the common-effect point prominently.** [fixed] The common-effect rows are labelled "comparison only"; two new rows show the
+random-effects estimates with their 95% Hartung–Knapp intervals as open diamonds (−0.38, −0.73 to −0.02; −0.48, −1.20 to +0.25); the caption
+explains both. The globular-cluster row in K_s bins (−0.13 ± 0.34, exploratory) was added.
+
+**C. RVS within-cluster comparison under-described; Discussion 6.1.** [fixed] Sect. 5 ("Metallicity scale") now gives the sample (445 members,
+73 clusters, 209 LSP stars, score_lpv ≥ 1, not ellipsoidal, clusters with ≥ 2 stars, both GSP-Spec and XP), the model (metallicity on cluster
+fixed effects + M_Ks + (BP−RP)_0 + LSP indicator), the uncertainties (cluster bootstrap, 1,000), that GSP-Spec flags were not applied (good flags
+only: −0.08 ± 0.08, 110 stars, 30 clusters), that ω Cen and M54 were not removed, the v4-like subset (−0.13 ± 0.07, 306 stars, 62 clusters) and
+the GSP−XP difference (−0.11 ± 0.06, 1.7σ, "undetermined"). "True metallicity is equal" is softened to "initial metallicity is expected to be
+nearly equal". Sect. 6.1 now says the RVS scale is not independent evidence.
+
+**D. Aims and Introduction.** [fixed] Aims: "We test whether measured metallicity is associated with the probability that the dominant detected
+photometric period is classified as an LSP among Gaia DR4 LPV-catalogue members at fixed luminosity, and whether such an association can be
+attributed to LSP occurrence itself." The last paragraph of the Introduction states the same catalogue-conditional quantity and refers to the
+Estimand paragraph.
+
+**E. Version control.** [fixed] Cover page "Version 4.4, 19 December 2026"; PDF `lsp_metallicity_v4.4.pdf`; this letter; branch
+`claude/lsp-v4-referee5`, commit given in HANDOFF.md. Earlier PDFs are kept under their own version names.
+
+**Still open (not changed in 4.4).** Catalogue entry cannot be resolved with the present data (forward model in HANDOFF); this is stated in the
+title, abstract, Sect. 3.1 and Sect. 5.

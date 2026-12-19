@@ -25,19 +25,37 @@
    "spec"
   ],
   [
-   "Combined, duplicates once (7,176)",
+   "Common effect, dup. once (7,176): comparison only",
    -0.38,
    0.06,
    "spec"
   ],
   [
-   "Combined, Teff > 3500 K*",
+   "Random effects, flag-free DR19 (95%)*",
+   -0.38,
+   [
+    -0.73,
+    -0.02
+   ],
+   "re"
+  ],
+  [
+   "Random effects, pre-reg. DR19 (95%)*",
+   -0.48,
+   [
+    -1.2,
+    0.25
+   ],
+   "re"
+  ],
+  [
+   "Common effect, Teff > 3500 K*: comparison only",
    -0.49,
    0.07,
    "spec"
   ],
   [
-   "Combined, LSP boundary x0.5*",
+   "Common effect, LSP boundary x0.5*",
    -0.27,
    0.06,
    "spec"
@@ -121,9 +139,15 @@
    "ind"
   ],
   [
-   "Globular clusters* (394)",
+   "Globular clusters*, G_RP bins (394)",
    -1.05,
    0.23,
+   "ind"
+  ],
+  [
+   "  K_s bins (284; parallel analysis)",
+   -0.13,
+   0.34,
    "ind"
   ],
   [
