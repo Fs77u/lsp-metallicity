@@ -400,3 +400,53 @@ interpretable, as the parallel analysis itself notes).
   d[M/H]/dlog A_LSP = −0.156 (APOGEE) is therefore stated in Sect. 5 to be mostly a measurement effect of the H-band ASPCAP analyses.
 - Amplitude correction of ASPCAP calibrated on the APOGEE field: works on 1,025 never-used Milky Way APOGEE LPVs (−0.45 → +0.02) but
   over-corrects the Magellanic Clouds (−0.21 → +0.27); verdict "partial". Corrected APOGEE β −0.31 → −0.51 (descriptive). Added as a limitation.
+
+---
+# Response to the two re-reviews of versions 4.5–4.7 (both major revision)
+
+Version 4.10 (`lsp_metallicity_v4.10.pdf`). Section numbers below refer to v4.10. Appendices were reordered (A scales, B other
+spectrum-independent tests, C Magellanic Clouds, D individual elements, E pre-registered tests, F supplementary ANN table), so the
+element appendix is D again and matches the panel labels of Fig. 2(c). Earlier addenda in this letter keep the section numbers of the
+version they answered (for example, the v4.5 addendum's "Sect. 4.4" sentence is in the cluster subsection "Direct tests for a variability bias").
+
+**Combined PDF, first page unreadable.** [fixed] The re-review request is now in English, and the combined PDF is built with an embedded
+font; the manuscript PDF now carries a Unicode map (`glyphtounicode`), so χ², σ, Δ, τ, β and minus signs survive text extraction.
+
+**Gaia DR4 time base "10 yr" (Sect. 4.6 bulge).** [fixed; factual error] DR4 covers 66 months (about 5.5 yr); the sentence now says the OGLE
+time base (8 yr) is the longer one. The period-search lower limit 0.00034 d⁻¹ (≈2,900 d) exceeds the DR4 time base; this is now stated in
+Sect. 3.2 and the check against the published DR4 specification is in HANDOFF.
+
+**"r = 0.25–0.5 (22 stars)".** [no change needed] The LaTeX source and the PDF read 227 stars (898 + 227 + 166 = 1,291; `results/t10_12.json`).
+The "22" was a text-extraction artefact of the PDF the referee read.
+
+**IRLS converged = False.** [checked] `audit/referee5/x_convergence.py`, `results/x_convergence.json`: for the GALAH, DR19 flag-free and DR19
+flagged samples (main and T_eff > 3500 K fits) the non-convergence comes from one to three luminosity bins with 1–5 stars that are all LSP or
+all non-LSP (diverging intercepts). Dropping those bins, the IRLS converges and β and its SE are identical to 3–4 decimals (e.g. GALAH
+−0.2727 ± 0.1018 both ways; DR19 pre-registered −0.7978 ± 0.1266 both ways); statsmodels Newton and BFGS give the same β. Stated in Sect. 3.1.
+
+**Fig. 2(c) labels "App. D".** [fixed by reordering the appendices]. **Sect. 4.8 "−0.11 ± 0.06".** [fixed] now "for the 518 stars with
+both GSP-Spec values". **−0.67 ± 0.07 / 0.08.** [fixed] unrounded −0.671 ± 0.075; ±0.07 throughout manuscript, HANDOFF and this letter.
+
+**MG vs ANN wording, (BP−RP)₀, independence, power.** [fixed] Sect. 5 now says the 1.5σ difference "suggests, but does not establish" a
+MatisseGauguin-specific effect; (BP−RP)₀ uses the Harris (1996) cluster E(B−V) with E(BP−RP) = 1.34 E(B−V), no differential reddening;
+the two pipelines share spectra and model atmospheres; ANN flags were not applied; the v4-like selection and ω Cen/M54 removal were not
+repeated for ANN/GALAH/APOGEE; overlapping stars make the combined SE optimistic; the combined 95% interval (−0.065, +0.058) does not exclude
+a 0.02–0.04 dex common offset and its lower end is close to the DR19 field ANN value.
+
+**GSP-Spec references.** [partly] Recio-Blanco et al. 2023 (A&A 674, A29; Gaia DR3 GSP-Spec) added. The DR4 GSP-Spec paper is not cited yet
+(not verified in this session; HANDOFF).
+
+**Table of pre-registered tests (now Table E.1).** [fixed] Added the missing documents: c8543aa/39a891f, 153dd93, 229aee7, b426431, 862617d,
+330cfe0, 836a2db, 2c163c3 and the parallel analysis PREREG15–27; an introductory sentence; the "β < C" was a text-extraction artefact of
+"β < 0".
+
+**A_puls bins combined without heterogeneity.** [fixed] Sect. 4.3 now gives Q, I² and random-effects intervals: 0.01–0.02 mag Q = 4.4, I² = 0.55,
+RE −1.20 (−2.18, −0.22); 0.02–0.03 mag Q = 10.5, I² = 0.81, RE −1.24 (−3.17, +0.69), "the surveys disagree in this bin"; ≥0.03 mag Q = 0.9.
+
+**Parallel analysis not in the repository.** [fixed] `audit/lsp-gc/` now holds its PREREG*.md, PREREG*_FREEZE.txt (SHA-256 and UTC time),
+code and results; all freeze hashes match the documents (checked). Its README and Sect. 5 state that it was done in a separate session and
+copied afterwards, so the timing rests on the freeze records, not git commits; that the field ANN differences of rounds 18–19 are post hoc;
+and that the round-23 β test was written after the ANN metallicity differences were known (not blind).
+
+**Still open.** Catalogue-entry forward model; ANN quality-flag and v4-like-selection reruns of the cluster comparison; DR4 GSP-Spec reference;
+DR4 period-search specification; latent-variable regression; human expert audit of the main numbers (recommended by the referee).
