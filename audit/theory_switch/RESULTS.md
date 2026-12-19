@@ -377,3 +377,25 @@ distance, |Z| and |sin b|, XP [M/H] RISES with R_gal (+0.013 ± 0.001 dex/kpc fo
 for the LSP stars), i.e. with those controls R_gal does not trace the disc's outward metallicity decline in these samples (at
 fixed distance it mostly encodes longitude, mixing bulge-direction fields). The reduced forms (K−W4: −0.006 ± 0.001 per kpc;
 log A_LSP: −0.017 ± 0.001) are therefore not interpreted. Counted as 2 tests.
+
+## PREREG19.md — cycle 15: metallicities not on the APOGEE system (frozen 7033e8d, 05:09:33 UTC). Bar |z| >= 3.40
+Key point fixed in advance: XP [M/H] is trained on APOGEE labels, so all earlier "XP" results share the APOGEE system and its
+reported amplitude-dependent bias. Strict GSP-Spec (first 13 flags '0') leaves only 288 stars in total.
+| test | metallicity | slope | z | per-survey z | XP slope, same stars | ratio | verdict |
+|---|---|---|---|---|---|---|---|
+| U1 K−W4 (O-rich) | RVS strict (n 32/43/74) | −0.620 ± 0.190 | −3.3 | −0.6, −2.3, −2.4 | −0.608 ± 0.164 | 1.02 | inconclusive (just below the bar) |
+| U2 K−W4 (O-rich) | GALAH survey [Fe/H] (n 888) | −0.091 ± 0.029 | −3.2 | — | −0.437 ± 0.048 | 0.21 | inconclusive |
+| U3 log A_puls | RVS strict (n 40/106/62) | −0.830 ± 0.064 | −13.0 | −2.1, −10.9, −6.7 | −0.565 ± 0.060 | 1.47 | SURVIVES |
+| U4 log A_LSP | RVS strict (n 0/86/51) | −0.779 ± 0.105 | −7.4 | −, −6.6, −3.7 | −0.417 ± 0.084 | 1.87 | SURVIVES |
+EXPLORATORY (not pre-registered; all calibrated GSP-Spec values, no flag cut — known to be less reliable for cool giants):
+K−W4 −0.144 ± 0.014 (z −10.2; −2.4, −5.7, −8.3; ratio to XP 0.24); log A_puls −0.103 ± 0.008 (z −12.9; ratio 0.43);
+log A_LSP −0.107 ± 0.008 (z −13.2; ratio 0.53).
+Reading: on non-APOGEE metallicity scales the dust trend keeps its sign but misses the strict bar (−3.3σ RVS strict with the
+same slope as XP on those stars; −3.2σ GALAH with a slope ~5× smaller than XP on the same stars). The full-sample RVS values
+(exploratory) give the same sign at 10σ but a slope ~4× smaller than XP. So: the SIGN of "metal-poor O-rich LPVs are dustier"
+holds on every scale; its SIZE on the XP/APOGEE scale may be inflated, consistent with the reported amplitude-dependent APOGEE
+bias and with the kinematic IV/O = 0.63 [0.37, 0.90]. Per the pre-registered consequence rule the candidate is not
+downgraded to "artefact" (U1/U2 are not "NOT SEEN"), but it is **no longer called a discovery**: on independent scales it is
+below the strict bar. For the LSP and pulsation amplitudes, strict RVS gives slopes as steep as or steeper than XP (small
+samples of hotter, cleaner stars), which does not match the report that the field amplitude trend is ~0 with RVS; the
+difference may come from the flag selection.
