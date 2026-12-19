@@ -1,0 +1,70 @@
+# Referee round 5 (third external report on v3): results
+
+Pre-registration: `PREREGISTRATION.md`, commit 358951d (pushed before any number below was computed).
+Scripts: `t_common.py`, `t_galah_dr19.py` (GALAH, DR19), `t_apogee.py` (APOGEE; see status). Results: `results/*.json`.
+Inputs: GALAH DR4 sample `h03_sample.parquet`, DR19 new stars without flags `dr19_new_noflag_with_aspcap.parquet` and its DR4
+LPV cache `lpv_cache_v10.parquet` (copied from the 天文 channel library, built by `followup3`/`followup4`); GALAH DR4 LPV rows
+re-fetched with `followup3/h02_lpv_lookup.py`; XP metallicities re-fetched from the Gaia archive (`external.xgboost_table1`).
+
+**APOGEE status:** STATUS-APO
+
+## T1. Cool-star cut (rule: combined beta for Teff>3500 K negative at >=3 sigma -> "robust")
+
+| sample | all | Teff>3500 | Teff>3700 | Teff<=3500 |
+|---|---|---|---|---|
+| GALAH DR4 | −0.27 ± 0.10 (1,399) | −0.32 ± 0.11 (1,267) | −0.44 ± 0.16 (666) | +0.13 ± 0.31 (132) |
+| DR19 new, no flags | −0.55 ± 0.11 (3,112) | −0.73 ± 0.13 (1,997) | −0.73 ± 0.20 (524) | −0.20 ± 0.22 (1,115) |
+| DR19 new, flags (2,927 reconstructed) | −0.80 ± 0.13 | −1.08 ± 0.17 (1,875) | −1.29 ± 0.27 (449) | −0.50 ± 0.25 (1,052) |
+| APOGEE DR17 | T1-APO |
+| combined (APOGEE, GALAH, DR19 no flags) | T1-COMB |
+
+Verdict: T1-VERDICT
+
+## T2. Non-cumulative pulsation-amplitude bins (descriptive)
+A_puls = largest G semi-amplitude of a published non-LSP fundamental period. Stars with A_puls = 0 (21% of each sample) are LSP
+stars by definition (LSP fraction 1.0) and do not constrain beta.
+
+| A_puls bin | GALAH n / f_LSP / beta | DR19 no flags n / f_LSP / beta | DR19 flags |
+|---|---|---|---|
+| (0, 0.01) | 56 / 0.77 / −1.45 ± 1.00 | 263 / 0.48 / −0.99 ± 0.43 | −0.96 ± 0.44 |
+| [0.01, 0.02) | 441 / 0.34 / −0.86 ± 0.22 | 838 / 0.28 / −1.58 ± 0.27 | −1.54 ± 0.29 |
+| [0.02, 0.03) | 197 / 0.36 / −0.43 ± 0.31 | 494 / 0.32 / −1.93 ± 0.37 | −2.12 ± 0.42 |
+| ≥ 0.03 | 409 / 0.31 / +0.27 ± 0.19 | 861 / 0.33 / +0.14 ± 0.23 | −0.47 ± 0.31 |
+| ≥ 0.03, + log A_puls | +0.18 ± 0.20 | −0.55 ± 0.25 | −1.09 ± 0.33 |
+| APOGEE | T2-APO |
+
+Within a bin of fixed A_puls, an LSP is dominant when its amplitude exceeds the pulsation amplitude, so these slopes mix incidence
+with the larger LSP amplitudes of metal-poor giants.
+
+Related (already computed by the pre-registered null simulation of `audit/referee3` R2, not reported in v3): non-cumulative bins of
+the *dominant* amplitude, combined over three surveys, observed vs null mean: [0.005,0.01) +0.50 ± 0.43 vs −1.19; [0.01,0.02)
+−0.61 ± 0.12 vs −0.38; [0.02,0.03) −0.87 ± 0.16 vs +0.08; [0.03,0.05) −0.63 ± 0.15 vs +0.25; [0.05,0.1) +0.29 ± 0.16 vs +0.52.
+
+## T3. Stars without XP metallicity
+GALAH: 92 stars without XP give beta = −0.88 ± 0.43; DR19 no flags: 150 give −0.67 ± 0.47 (DR19 flags: 135, −1.32 ± 0.68).
+Unlike the 183 APOGEE stars (+0.91 ± 0.46), the stars without XP in the two other surveys do not show a positive slope, which
+supports a statistical fluctuation for the APOGEE subset. T3-APO
+
+## T4. Duplicates
+APOGEE–GALAH 49 (from the GALAH replication), GALAH–DR19 (no flags) 15 (12 with flags), APOGEE–DR19 new 0 by construction.
+Rule: keep each star in the survey with the smallest beta uncertainty (GALAH). DR19 no flags without the 15: −0.53 ± 0.11 (3,097).
+T4-APO
+
+## T5. Cross-calibration with XP
+| | GALAH | DR19 no flags | DR19 flags | APOGEE (v3) |
+|---|---|---|---|---|
+| N with XP (missing) | 1,307 (92) | 2,962 (150) | 2,792 (135) | 2,541 (183) |
+| r(XP, survey) | 0.69 | 0.93 | 0.92 | 0.92 |
+| XP − survey, LSP minus non-LSP at fixed M_Ks | −0.029 ± 0.022 | −0.015 ± 0.005 | −0.012 ± 0.005 | −0.020 ± 0.005 |
+| d[Fe/H]/dlog A_LSP (survey), LSP stars | −0.10 ± 0.07 | −0.30 ± 0.03 | −0.29 ± 0.02 | −0.156 ± 0.023 |
+| d[M/H]_XP/dlog A_LSP | −0.26 ± 0.05 | −0.27 ± 0.02 | −0.26 ± 0.02 | −0.149 ± 0.003 |
+| beta survey / beta XP, same stars | −0.23 ± 0.11 / −0.54 ± 0.14 | −0.55 ± 0.11 / −0.72 ± 0.11 | −0.78 ± 0.13 / −0.93 ± 0.13 | −0.47 / −0.64 |
+
+No survey's LSP offset differs from APOGEE's by more than 2 sigma (pre-registered flag not raised).
+
+## T6. DR19 flags
+(b) Dropping the flags adds 185 stars (78 LSP; 176 flag_bad, 14 fe_h_flags). Median [Fe/H] of the added stars −0.95 (LSP) /
+−1.01 (non-LSP) against −0.58 / −0.52 for the rest; median Teff 3,605 vs 3,555 K; LSP fraction 0.42 vs 0.47; beta of the added
+stars alone −0.16 ± 0.27. P(flagged) ~ M_Ks bins + [Fe/H] + LSP + [Fe/H]×LSP: [Fe/H] −3.95 ± 0.33, LSP +0.60 ± 0.41,
+interaction +1.33 ± 0.41. The flagged stars are far more metal-poor and have high leverage; their inclusion flattens beta.
+(a) T6A

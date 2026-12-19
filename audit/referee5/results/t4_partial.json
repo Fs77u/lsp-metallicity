@@ -1,0 +1,18 @@
+{
+ "DR19 noflag minus GALAH overlap": {
+  "n": 3097,
+  "n_lsp": 1440,
+  "beta": -0.533747565111085,
+  "se": 0.10592464687814195,
+  "converged": false
+ },
+ "GALAH minus DR19 overlap": {
+  "n": 1384,
+  "n_lsp": 679,
+  "beta": -0.2700324615886457,
+  "se": 0.10235170974751356,
+  "converged": false
+ },
+ "sd FE GALAH": 0.5664599792131523,
+ "sd FE DR19": 0.3573051752525621
+}
