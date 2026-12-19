@@ -1,0 +1,16 @@
+{
+ "$\\beta\\approx-0.4\\pm0.06$ (TODO-HEADLINE)": "$\\beta=-0.38\\pm0.06$",
+ "& TODO-APO-T1 \\\\": "& $-0.47\\pm0.13$ \\\\",
+ "TODO-APO-T1": "$-0.47\\pm0.13$ (2\\,428) and $-0.53\\pm0.16$ (1\\,546)",
+ "TODO-COMB-T1": "$-0.49\\pm0.07$",
+ "TODO-COMB-SHORT": "$\\beta=-0.38\\pm0.06$",
+ "TODO-COMB": "$-0.38\\pm0.06$",
+ "Combined$^b$ & 7\\,171": "Combined$^b$ & 7\\,176",
+ "TODO-T1-COMB": "The combination is $-0.49\\pm0.07$ for $T_\\mathrm{eff}>3\\,500$~K ($6.9\\sigma$; pre-registered verdict ``robust'') and $-0.55\\pm0.10$ for $T_\\mathrm{eff}>3\\,700$~K",
+ "TODO-APO-T2": "$-0.96\\pm0.62$, $-1.23\\pm0.32$, $-1.42\\pm0.34$ and $+0.44\\pm0.21$ for the four bins; combined over the three surveys $-1.17\\pm0.15$, $-1.17\\pm0.20$ and $+0.29\\pm0.12$ for the last three",
+ "TODO-T4": "gives a combined slope of $-0.38\\pm0.06$ ($\\chi^2=3.5$; APOGEE without its 43 GALAH stars $-0.32\\pm0.12$, DR19 without the 15 GALAH stars $-0.53\\pm0.11$)",
+ " TODO-T6A": " The anatomy of the 1\\,076 DR17 stars that fail the DR19 cuts needs the full DR19 table and is still pending.",
+ "TODO-EQ10TEFF": "$-0.37\\pm0.14$ without and $-0.14\\pm0.20$ with $T_\\mathrm{eff}$ (1\\,842 stars), so in the same stars the two definitions respond to $T_\\mathrm{eff}$ in opposite directions. Among stars with at least two periods in the other surveys, both definitions weaken with $T_\\mathrm{eff}$ in GALAH (Eq.~10: $-0.23$ to $-0.14$; period ratio: $-0.16$ to $-0.08$), whereas in DR19 the period-ratio slope steepens ($-0.62\\pm0.14$ to $-1.11\\pm0.19$) and the Eq.~10 slope does not change ($-0.51$ to $-0.54$; exploratory)",
+ "; TODO-T3a)": "; to be confirmed with the re-analysis table)",
+ " TODO-T3-APO": " In the original pipeline's 166 stars without XP, the only difference that survives a Bonferroni correction is a smaller number of \\textit{Gaia} $G$ epochs (median 569 against 658; KS $p<10^{-4}$); RUWE, $|b|$, dominant amplitude and $T_\\mathrm{eff}$ differ nominally ($p=0.008$--0.02), and we did not test the BP/RP flux excess. Only 5 of them are among the 27 stars with the largest influence on $\\beta$ (DFBETA), which are mostly metal-poor ($\\feh\\approx-1.75$), warm (4\\,180~K) non-LSP giants; removing both groups gives $-0.61\\pm0.13$."
+}

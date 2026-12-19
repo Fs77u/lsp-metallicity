@@ -6,7 +6,7 @@ Inputs: GALAH DR4 sample `h03_sample.parquet`, DR19 new stars without flags `dr1
 LPV cache `lpv_cache_v10.parquet` (copied from the 天文 channel library, built by `followup3`/`followup4`); GALAH DR4 LPV rows
 re-fetched with `followup3/h02_lpv_lookup.py`; XP metallicities re-fetched from the Gaia archive (`external.xgboost_table1`).
 
-**APOGEE status:** pending. From ~03:30 UTC on 2026-12-19 every connection from this session to data.sdss.org (and tapvizier.cds) was reset, so allStarLite could not be downloaded and the APOGEE fresh build could not be rebuilt. `t_apogee.py` is ready; it takes the audit's `build_fresh.parquet` (in the 天文 channel library, audit/samples/) directly.
+**APOGEE sample (deviation from the pre-registration):** from ~03:30 UTC every connection from this session to data.sdss.org was reset, so the audit's fresh build (2,724 stars) could not be rebuilt. The APOGEE refits use instead the project's APOGEE×DR4 table `stage4_apogee_stars.parquet` (天文 channel library) with DR4 Fourier models and score_lpv re-fetched from the Gaia archive (`make_apogee_from_project.py`): 2,723 stars, β = −0.3592 ± 0.1145, identical to the paper. `t_apogee.py` also runs on `build_fresh.parquet`.
 
 ## T1. Cool-star cut (rule: combined beta for Teff>3500 K negative at >=3 sigma -> "robust")
 
@@ -15,10 +15,11 @@ re-fetched with `followup3/h02_lpv_lookup.py`; XP metallicities re-fetched from 
 | GALAH DR4 | −0.27 ± 0.10 (1,399) | −0.32 ± 0.11 (1,267) | −0.44 ± 0.16 (666) | +0.13 ± 0.31 (132) |
 | DR19 new, no flags | −0.55 ± 0.11 (3,112) | −0.73 ± 0.13 (1,997) | −0.73 ± 0.20 (524) | −0.20 ± 0.22 (1,115) |
 | DR19 new, flags (2,927 reconstructed) | −0.80 ± 0.13 | −1.08 ± 0.17 (1,875) | −1.29 ± 0.27 (449) | −0.50 ± 0.25 (1,052) |
-| APOGEE DR17 | pending | | | |
+| APOGEE DR17 (2,723) | −0.36 ± 0.11 | −0.47 ± 0.13 (2,428) | −0.53 ± 0.16 (1,546) | +0.87 ± 0.42 (295) |
+| combined (APOGEE, GALAH, DR19 no flags) | −0.39 ± 0.06 | **−0.49 ± 0.07** (6.9σ) | −0.55 ± 0.10 | |
 | GALAH + DR19 no flags | −0.41 ± 0.07 | −0.49 ± 0.08 | | |
 
-Verdict: cannot be applied formally until APOGEE is refitted (the rule refers to the three-survey combination); the two other surveys combined give −0.49 ± 0.08 (5.8σ) for Teff > 3500 K.
+Verdict: **robust** (combined Teff > 3500 K negative at 6.9σ).
 
 ## T2. Non-cumulative pulsation-amplitude bins (descriptive)
 A_puls = largest G semi-amplitude of a published non-LSP fundamental period. Stars with A_puls = 0 (21% of each sample) are LSP
@@ -31,7 +32,8 @@ stars by definition (LSP fraction 1.0) and do not constrain beta.
 | [0.02, 0.03) | 197 / 0.36 / −0.43 ± 0.31 | 494 / 0.32 / −1.93 ± 0.37 | −2.12 ± 0.42 |
 | ≥ 0.03 | 409 / 0.31 / +0.27 ± 0.19 | 861 / 0.33 / +0.14 ± 0.23 | −0.47 ± 0.31 |
 | ≥ 0.03, + log A_puls | +0.18 ± 0.20 | −0.55 ± 0.25 | −1.09 ± 0.33 |
-| APOGEE | pending | | |
+| APOGEE (2,723): A_puls=0 585 stars (all LSP); (0,0.01) 156 / 0.51 / −0.96 ± 0.62; [0.01,0.02) 615 / 0.29 / −1.23 ± 0.32; [0.02,0.03) 405 / 0.32 / −1.42 ± 0.34; ≥0.03 962 / 0.33 / +0.44 ± 0.21 (+log A_puls −0.07 ± 0.23) | | |
+| combined [0.01,0.02) −1.17 ± 0.15; [0.02,0.03) −1.17 ± 0.20 (chi2 10.5); ≥0.03 +0.29 ± 0.12; ≥0.03 + log A_puls −0.09 ± 0.13 | | |
 
 Within a bin of fixed A_puls, an LSP is dominant when its amplitude exceeds the pulsation amplitude, so these slopes mix incidence
 with the larger LSP amplitudes of metal-poor giants.
@@ -43,12 +45,21 @@ the *dominant* amplitude, combined over three surveys, observed vs null mean: [0
 ## T3. Stars without XP metallicity
 GALAH: 92 stars without XP give beta = −0.88 ± 0.43; DR19 no flags: 150 give −0.67 ± 0.47 (DR19 flags: 135, −1.32 ± 0.68).
 Unlike the 183 APOGEE stars (+0.91 ± 0.46), the stars without XP in the two other surveys do not show a positive slope, which
-supports a statistical fluctuation for the APOGEE subset. APOGEE anatomy (T3a–c): pending.
+supports a statistical fluctuation for the APOGEE subset.
+APOGEE (original pipeline, 2,557 with XP / 166 without; beta without XP +1.03 ± 0.47 with the audit code): KS tests, with/without medians —
+G 12.55/12.47 (p 0.55), BP−RP 2.93/2.95 (0.23), RUWE 1.025/1.040 (0.009), |b| 8.6/10.1 (0.019), a_dom 0.029/0.038 (0.019),
+G epochs 658/569 (p < 1e−4, the only one below the Bonferroni threshold 0.005), [Fe/H] (0.42), Teff 3729/3695 (0.008), M_Ks (0.32).
+BP/RP excess factor: fetch failed (query error), untested. Identifier changes: 0 by construction in the project table (T3a untestable here).
+Top 1% |DFBETA|: 27 stars, 5 without XP; LSP fraction 0.26, median [Fe/H] −1.75, Teff 4,181 K; beta without them −0.51 ± 0.12; without
+them and without the no-XP stars −0.61 ± 0.13.
 
 ## T4. Duplicates
 APOGEE–GALAH 49 (from the GALAH replication), GALAH–DR19 (no flags) 15 (12 with flags), APOGEE–DR19 new 0 by construction.
 Rule: keep each star in the survey with the smallest beta uncertainty (GALAH). DR19 no flags without the 15: −0.53 ± 0.11 (3,097).
-APOGEE without the 49 GALAH stars: pending. Provisional combination (APOGEE full, GALAH, DR19 without the 15): −0.387 ± 0.062 (chi2 = 3.2).
+APOGEE main sample–GALAH overlap: 43 stars (the GALAH replication counted 49 against all APOGEE stars). APOGEE without them: −0.32 ± 0.12 (2,680). Combination (APOGEE −43, GALAH, DR19 −15): **−0.377 ± 0.062** (chi2 = 3.5), N = 7,176.
+
+## Eq. 10 + Teff on stars with >= 2 periods (APOGEE, 1,842 stars)
+Eq. 10: −0.37 ± 0.14 → + Teff −0.14 ± 0.20 (the period-ratio definition on the same kind of sample goes −0.39 → −0.72, v3).
 
 ## T5. Cross-calibration with XP
 | | GALAH | DR19 no flags | DR19 flags | APOGEE (v3) |
