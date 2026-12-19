@@ -339,3 +339,23 @@ index also contains photospheric colour terms (SiO, water) that T_eff does not f
   lower [M/H]. The nearest results (Origlia 2014's per-star rate, the ω Cen and dwarf-galaxy detections) are compatible with
   "metal-poor stars can be dusty" but not with the sign we find at fixed variability. The search covered abstracts only and
   may have missed work; this must be re-checked before any claim.
+
+## PREREG16.md — cycle 12: saturation, blending, fixed period (frozen 29881bb, 04:53:21 UTC). Bar |z| >= 3.36
+Deviation (data availability): the Gaia-archive AllWISE table has no w3sat/w4sat/nb columns, so Q1 uses w4mpro >= −0.4
+(the W4 saturation limit), ext_flag == 0 (point-like) and the existing W4 cc_flags '0' cut; "nb == 1" and "w4sat == 0" could
+not be applied. Removed: saturated 0 / 0 / 0, extended 68 / 75 / 157 (GALAH, DR19, APOGEE).
+| test (O-rich, K−W4) | [M/H] coefficient | z | per-survey z | verdict |
+|---|---|---|---|---|
+| Q1 clean photometry | −0.598 ± 0.026 | −23.3 | −8.3, −16.0, −15.3 | **SURVIVES** |
+| Q2 + log P_dom | −0.589 ± 0.026 | −22.7 | −9.0, −14.6, −15.5 | **SURVIVES** (log P_dom coefficient +0.058 ± 0.010) |
+| Q3 clean + log P_dom + log A_tot | −0.216 ± 0.030 | −7.3 | −2.2, −4.3, −6.1 | **SURVIVES** |
+Readout share (from PREREG14 R1): IV/O = 0.63, 95% interval [0.37, 0.90] → between ~10% and ~63% of the measured [M/H] slope
+could come from readout effects (or from kinematics tracing [M/H] imperfectly); at least ~37% is a real population gradient.
+
+## Status of the candidate finding after 12 cycles (63 decision tests)
+"In Milky Way field oxygen-rich long-period variables, the mid-infrared (12 and 22 µm) excess rises toward LOW metallicity, at
+fixed luminosity (M_K), temperature, extinction, pulsation period and variability amplitude, and at fixed kinematics."
+Passed: three surveys individually; out-of-sample stars; 22 µm; O-rich only; clean photometry; kinematic (spectrum-free)
+gradient in two surveys; XP and spectroscopic metallicities; no XP−spectroscopy drift with dust.
+Not yet excluded: part (≤ ~60%) of the slope being a metallicity-readout effect; residual photospheric terms in W3 (W4 result
+is cleaner); selection into the Gaia LPV catalogue (lsp-entry thread); literature checked at abstract level only.
