@@ -370,3 +370,10 @@ is cleaner); selection into the Gaia LPV catalogue (lsp-entry thread); literatur
 Reading: at 22 µm the trend is exactly zero in the least variable stars and large in the most variable ones — a photospheric
 colour effect would not do that, circumstellar dust made by pulsation-driven mass loss would. It does not come from noisy
 parallaxes, and it is present inside the thin disc alone (not just thick-disc/halo mixing).
+
+## PREREG18.md — cycle 14: radial-gradient instrument (frozen db9fa1c, 05:08:33 UTC)
+Verdict for both G1 (K−W4) and G2 (log A_LSP): **TEST NOT POSSIBLE** — the pre-registered first stage failed: at fixed
+distance, |Z| and |sin b|, XP [M/H] RISES with R_gal (+0.013 ± 0.001 dex/kpc for the O-rich K−W4 stars, z +16; +0.002 ± 0.001
+for the LSP stars), i.e. with those controls R_gal does not trace the disc's outward metallicity decline in these samples (at
+fixed distance it mostly encodes longitude, mixing bulge-direction fields). The reduced forms (K−W4: −0.006 ± 0.001 per kpc;
+log A_LSP: −0.017 ± 0.001) are therefore not interpreted. Counted as 2 tests.
