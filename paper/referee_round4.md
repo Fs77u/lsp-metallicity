@@ -375,9 +375,17 @@ Checked against `lsp-gc/results/round21_results.json` (as summarised in RESULTS.
 
 Checked against `lsp-gc/results/round23_results.json`. The paper's β recomputed with Gaia RVS GSP-Spec ANN metallicities for the same stars:
 GALAH −0.72 ± 0.14 (1,396; survey −0.27), DR19 flag-free −0.71 ± 0.12 (3,086; survey −0.53), APOGEE without GALAH stars −0.58 ± 0.13
-(2,625; survey −0.31); combined −0.67 ± 0.08 (8.9σ, χ² = 0.6) against −0.37 ± 0.06. Pre-registered verdict "survives". APOGEE + log A_puls:
+(2,625; survey −0.31); combined −0.67 ± 0.07 (8.9σ, χ² = 0.6; v4.7 printed ±0.08, the unrounded value is 0.075) against −0.37 ± 0.06. Pre-registered verdict "survives". APOGEE + log A_puls:
 ASPCAP −0.63 ± 0.16, ANN −0.49 ± 0.17 (2,064). Added to Sect. 5, abstract and conclusion 3, with three cautions (wider ANN spread at low
 [Fe/H] not examined; possible RVS biases outside clusters; catalogue entry and classification not addressed). The survey-metallicity values
 remain the main results because they were pre-registered for this paper. The dilution-corrected values in the json are not used (sign
 convention problem noted by the parallel analysis). Literature on APOGEE problems for strongly variable AGB stars (e.g. Schultheis et al.
 2020, suggested by the parallel analysis) has not been verified or cited yet.
+
+---
+# Addendum for version 4.8 (supplementary ANN table)
+
+New Appendix "Supplementary: Table 1 with Gaia RVS ANN metallicities" (Table `tab:ann`), from `lsp-gc/results/table1_ann.md`, checked: the
+inverse-variance combinations recompute to −0.671 ± 0.075 (ANN, Q = 0.65) and −0.371 ± 0.063 (survey, Q = 3.67) from the per-survey values.
+The main results remain the survey-metallicity values (Table 1). The status of each column (pre-registered in the parallel analysis, written
+after the ANN ΔZ results were known; others exploratory) is in the table note. The ANN combination is now quoted as −0.67 ± 0.07 throughout.
