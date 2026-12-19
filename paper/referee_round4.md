@@ -480,3 +480,27 @@ differ from PREREG numbers by 4 (cycle 34 = PREREG38). PREREG34 is a dust (K−W
 Added as one exploratory paragraph-end in Sect. 6 (caveat on LSP amplitudes): supports a population dependence of LSP amplitude, not of the
 catalogue-conditional LSP dominance studied in the paper; kinematics cannot separate metallicity from age and mass. Not added to the
 abstract or conclusions.
+
+---
+# Response to the adversarial re-review of version 4.11 (Major revision) — changes in version 4.13
+
+We thank the referee. With the time available we made the text changes below; the analyses the referee lists as minimum additional work are not done and are listed, in the referee's order of priority, as open items (also in `HANDOFF.md`).
+
+**Text changes (fixed in v4.13)**
+- **4.1 / 5 Heterogeneity first; abstract wording.** The abstract now states that three surveys give negative coefficients whose sizes are heterogeneous and that a common size is not established; the sentence "is associated with measured metallicity in three spectroscopic surveys" is replaced. Conclusion 1 is rewritten in the same way. [fixed]
+- **4.2 Post hoc DR19 selection.** The pre-registered random-effects value −0.48 (95% interval −1.20 to +0.25, includes zero) is now the main combined value in the abstract and conclusion 1; the flag-free value −0.38 (−0.73 to −0.02) is labelled as chosen after the effect of the flags was seen, and conclusion 1 states that which DR19 selection is correct cannot be decided from the data. [fixed in text; sensitivity analysis open]
+- **5 Occurrence vs classification.** The abstract and conclusion 1 now say that the slopes measure how often an LSP is classified as the dominant period, not how often giants have an LSP. [fixed]
+- **4.5 Period-search range.** Sect. 3.2 now states that periods above about 2,000 d are poorly constrained relative to the 66-month time base, that their detection and classification may be unreliable, and that the limit has not been checked against the DR4 specification. [limitation stated; check open]
+- **4.7 2,541/2,557.** Sect. 5 now calls the identifier explanation an inference not confirmed star by star. [partly; open]
+- **2.4 Catalogue entry.** Sect. 5 adds the direct ASAS-SN count from a parallel analysis (pre-registered there, frozen 04:30:55 UTC before any light curve was analysed; exploratory in the paper): P(LSP-dominated | giant) slope −0.11 ± 0.07 for 4,877 GALAH giants, against −0.65 ± 0.10 from the DR4 classification of the same stars; +0.13 ± 0.08 for giants not in the catalogue; −0.41 ± 0.09 with the period-ratio definition. ASAS-SN recovers 188 of 275 DR4 LSP-dominated stars and calls 187 of 481 non-LSP stars LSP-dominated, which dilutes the slope; the dilution has not been estimated, so the count does not show that the catalogue slope is produced by entry. The inverse-probability-weighted values (−0.64 ± 0.14, −0.41 ± 0.05) rest on an assumption with which the ASAS-SN count is in tension. The text now states explicitly that entry is not resolved. Conclusion 3(i) and the abstract mention the count. [unresolved; limitation stated]
+- Also fixed: a garbled clause in the abstract ("on the RVS metallicities themselves" → "and the RVS metallicities themselves").
+
+**Not done in v4.13 (open, in the referee's priority order)**
+1. Forward model combining catalogue entry, LSP detection and dominant-period classification (including the dilution estimate for the ASAS-SN count).
+2. Probabilistic LSP classification propagated into the regression.
+3. Independent test of the amplitude-dependent spectroscopic metallicity bias.
+4. Sensitivity analysis of the DR19 flag choice.
+5. Re-analysis with an independent temperature indicator (4.4).
+6. Numerical and analysis audit by a human expert.
+
+**Items the referee judged resolved or not counted** (R1-4, R1-7, R2-2, R2-6, APOGEE rebuild, title, Table E.1, ANN withdrawal) are unchanged. The other "partly resolved" and "unresolved" items in the referee's tables (R1-1, R1-2, R1-3, R1-5, R1-6, R1-8 to R1-11, R2-1, R2-3 to R2-5, R2-7, R2-8; 4.3 multiple testing; 4.6 cluster luminosity coordinate) are not addressed further in v4.13 and remain as stated in the paper.
