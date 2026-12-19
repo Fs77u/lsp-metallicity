@@ -236,3 +236,15 @@ slope further (to −0.19 on its own). A full rerun on the wide sample is listed
 
 **5. Parallel exploratory results.** The results of the parallel theory work (pulsation-strength "switch" not supported; GALAH cool-star
 scatter ≈ 0.9 dex) are mentioned only as exploratory sentences in Sect. 4.3, with the branch name, and not used for any claim.
+
+---
+# Response to the second external re-review of version 4 (verdict: minor revision)
+
+**1. Table A.1, "XGBoost vs DR19 new" (N = 2,962) vs Table 1 "DR19 new (pre-reg.)" (N = 2,933).** [fixed] We checked the count in the
+analysis output (`audit/referee5/results/t_galah_dr19.json`, DR19_noflag: 2,962 with XP, 150 without): 2,962 + 150 = 3,112, the
+flag-free DR19 sample of Table 1, and r = 0.927. The row is now labelled "XGBoost vs DR19 new (no flags)" with a table note saying it is the
+flag-free sample minus the 150 stars without an XP metallicity, and therefore larger than the pre-registered sample.
+
+**2. Abstract: the constant XP offset.** [fixed] The abstract sentence now reads "... although known distortions of the XP scale could make
+the XP slope up to about 1.6 times too steep, and correcting for the constant 0.020 dex by which XP reads LSP stars lower than APOGEE would
+by itself halve it." This matches Sect. 5 (shift of +0.020 dex: −0.39 → −0.19 over all luminosities, −0.87 → −0.41 near the tip).
