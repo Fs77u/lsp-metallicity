@@ -576,3 +576,18 @@ Descriptive: dropped stars +0.263 ± 0.084 (n 143); log A_LSP kept −0.357 (−
 Reading: **hypothesis rejected** — the ASPCAP cuts remove few DR19 stars and do not make the slope positive. (The small
 dropped group leans positive, which is suggestive but too small to explain the APOGEE sample.) The APOGEE flip remains
 unexplained after three explanations (latitude/parallax, temperature, ASPCAP-cut selection).
+
+## PREREG30.md — cycle 26: APOGEE bright/faint split (frozen e2141cf, 05:59:43 UTC). Bar |z| >= 3.48
+Median G = 12.51 among APOGEE stars in the log A_puls fit (ANN + T_ANN model).
+| fit | ANN slope | z |
+|---|---|---|
+| log A_puls, faint half (G > 12.51) — G1 | +0.194 ± 0.039 (n 981) | +5.0 |
+| log A_puls, bright half | −0.014 ± 0.061 (n 981) | −0.2 |
+| G2 interaction ANN × bright | −0.101 ± 0.053 | −1.9 |
+| log A_LSP faint half (descriptive) | +0.181 ± 0.039 (n 821) | +4.7 |
+| log A_LSP bright half (descriptive) | −0.297 ± 0.065 (n 798) | −4.6 |
+Verdicts: G1 "unclear", G2 "not shown" — **the hypothesis (flip in the bright half) is wrong; the opposite holds**: the APOGEE
+flip lives in the FAINT half, while bright APOGEE stars behave like the other samples (LSP −0.30, −4.6σ). Faint (G > 12.5)
+APOGEE giants with H < 12.2 are very red: heavily reddened or dusty, distant (bulge/inner disk); their RVS spectra have low
+S/N. A plausible but untested reading: ANN [M/H] at low RVS S/N for very red giants is unreliable in a way that tracks
+amplitude. Next test (cycle 27): RVS S/N threshold in all samples.
