@@ -260,3 +260,20 @@ luminous LPVs, so Part B is weak evidence on age, but it does not remove the met
    photospheric explanation in the W3 band is not fully excluded.
 3. Remaining alternative not excluded: part of the measured [M/H] slope could still be a readout bias in dusty variable stars;
    the kinematic size checks (IV ≈ O) limit how large that part can be but do not set it to zero.
+
+## PREREG12.md — cycle 8: out-of-sample replication and 22 µm (frozen 2b5a6ea, 04:45:29 UTC; AllWISE fetched after). Bar |z| >= 3.30
+New stars (not in the 天文 WISE subset) with good W3: GALAH 689, DR19 1,914, APOGEE 1,690. Good W4 (all stars): 1,062 / 2,483 / 2,134.
+| test | combined slope on [M/H] | z | per-survey z | verdict |
+|---|---|---|---|---|
+| O1 K−W3, new stars only | −0.271 ± 0.013 mag/dex | −20.3 | −6.6, −16.4, −11.1 | **REPLICATED** |
+| O2 K−W4 (22 µm), all stars | −0.581 ± 0.024 | −24.5 | −9.0, −16.8, −16.0 | **DUST CONTINUUM SHOWS IT** |
+| O3 [M/H] × log A_tot, new stars | −0.154 ± 0.027 | −5.8 | −2.2, −5.3, −2.3 | **DUST-LIKE** |
+| O4 lowest-amplitude third, new stars | −0.034 ± 0.007 | −4.8 | −2.9, −4.1, −0.9 | PHOTOSPHERIC (or low-dust) PART PRESENT |
+| (descriptive) middle / highest third | −0.058 ± 0.015 / −0.335 ± 0.035 | −3.9 / −9.5 | | |
+| (descriptive) K−W3 all stars, AllWISE | −0.325 ± 0.013 | −25.2 | −9.6, −18.7, −14.6 | |
+Tercile edges (new stars, log10 A_tot): −1.780, −1.466.
+Reading: the result replicates in about 4,300 stars never used before, at 22 µm it is twice as strong as at 12 µm (as warm dust
+continuum would be), and it grows tenfold from the least to the most variable third. A small residual (−0.03 mag/dex) in the
+least variable stars is either photospheric or a little dust. Unexamined confounder: carbon stars (more common at low
+metallicity, very dusty). APOGEE already removes C-rich stars ([C/Fe]−[O/Fe] > 0.2) and shows the effect; GALAH and DR19 have
+not been cleaned yet (cycle 9).
