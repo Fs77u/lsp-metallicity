@@ -7,3 +7,4 @@ results/stage3_mc/cache/
 results/stage3_mc/maps_rg_*.csv.gz
 results/stage3_mc/detect_*.csv.gz
 results/stage4_electrons/*.parquet
+build/
