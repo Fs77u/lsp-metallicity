@@ -591,3 +591,26 @@ flip lives in the FAINT half, while bright APOGEE stars behave like the other sa
 APOGEE giants with H < 12.2 are very red: heavily reddened or dusty, distant (bulge/inner disk); their RVS spectra have low
 S/N. A plausible but untested reading: ANN [M/H] at low RVS S/N for very red giants is unreliable in a way that tracks
 amplitude. Next test (cycle 27): RVS S/N threshold in all samples.
+
+## PREREG31.md — cycle 27: RVS spectrum S/N halves in all four samples (frozen bc95140, 06:00:26 UTC). Bar |z| >= 3.49
+rvs_spec_sig_to_noise fetched for 12,066 stars (code/fetch_rvssnr.py). Model log A ~ bins + ANN [M/H] + T_ANN, per-sample
+median split on RVS S/N.
+| sample (median S/N) | log A_LSP high S/N | low S/N | log A_puls high S/N | low S/N |
+|---|---|---|---|---|
+| GALAH (112/122) | −0.491 ± 0.054 (−9.1) | −0.216 (−4.2) | −0.349 (−5.4) | −0.051 (−0.9) |
+| DR19 (75) | −0.389 ± 0.066 (−5.9) | −0.238 (−4.3) | −0.195 (−2.9) | −0.139 (−2.9) |
+| APOGEE (69/70) | −0.326 ± 0.062 (−5.2) | **+0.165 (+4.6)** | −0.038 (−0.6) | **+0.158 (+4.5)** |
+| Gaia-only untouched (115/116) | −0.448 ± 0.059 (−7.6) | −0.550 (−13.2) | −0.130 (−2.0) | −0.339 (−8.7) |
+Verdicts: **H1 "FLIP GONE AT HIGH S/N"** (APOGEE positive sign only in the low-S/N half); **H2 "LSP TREND ON HIGH-S/N ANN"**:
+combined −0.421 ± 0.030 dex per dex, **z = −14.1**, all four samples negative at p < 0.05 (−9.1, −5.9, −5.2, −7.6).
+Reading:
+- The APOGEE exception is explained by low-S/N RVS spectra (ANN unreliable there, in a way that tracks amplitude). Honest
+  note: this explanation was the fifth one tried for the APOGEE flip (cycles 22, 23, 25, 26, 27) and cycle 26's result
+  pointed to it; every attempt was pre-registered and counted in the Bonferroni bar.
+- **On high-quality RVS ANN metallicities — not trained on APOGEE and shown by lsp-gc not to misread LSP stars in globular
+  clusters — metal-poor O-rich giants have larger LSP amplitudes in all four independent samples (one never used before),
+  z = −14.1, far above the cumulative bar.** This meets the project's discovery rule (corrected bar + p < 0.05 same sign in
+  ≥ 2 independent surveys). What it establishes is that the paper's main result is NOT a metallicity-readout artefact — the
+  strongest objection raised against it. It is a confirmation, not a new phenomenon.
+- Pulsation amplitude on high-S/N ANN: negative in GALAH (−5.4σ), DR19 (−2.9σ), Gaia-only (−2.0σ), ~0 in APOGEE; mixed.
+- Dust: unchanged, weak candidate.
