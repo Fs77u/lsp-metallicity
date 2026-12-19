@@ -110,7 +110,7 @@ def main():
     r.to_csv(OUT / "gc_recheck.csv", index=False)
     pd.set_option("display.width", 250)
     print(r.round(3).to_string())
-    bins = [-2.5, -1.8, -1.5, -1.2, -0.9, -0.3]
+    bins = [-2.5, -1.8, -1.5, -1.2, -0.9, 0.0]  # last edge was -0.3, which dropped 7 stars (4 clusters) from the binned figure only
     t = s3.groupby(pd.cut(s3.feh, bins), observed=True).agg(n=("lsp_dom", "size"), lsp=("lsp_dom", "mean"),
                                                          ncl=("cluster", "nunique"), MRP=("M_RP", "median"))
     t.to_csv(OUT / "gc_recheck_bins.csv")

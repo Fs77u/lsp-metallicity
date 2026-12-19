@@ -1,0 +1,17 @@
+{
+ "n": 2723,
+ "n_lsp": 1291,
+ "source": "/home/user/audit_work/data/build_projgaia.parquet",
+ "statsmodels_beta": -0.35920335627211347,
+ "statsmodels_se": 0.11450141297093108,
+ "delta_at_z>-3": 0.001816926155693472,
+ "delta_amp_at_z>-3": 0.0012517507086372355,
+ "delta_at_z>-2": 0.015024374600255921,
+ "delta_amp_at_z>-2": 0.010348610869969358,
+ "delta_at_z>-1": 0.028151887435484697,
+ "delta_amp_at_z>-1": 0.019370213264459275,
+ "delta_at_beta>0": 0.041242402259475626,
+ "delta_amp_at_beta>0": 0.02835920641618303,
+ "mean_diff_LSP_minus_non_at_fixed_MKs": -0.04077978718028853,
+ "sd_FeH_within_bins": 0.33976347765514714
+}

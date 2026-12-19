@@ -1,0 +1,214 @@
+{
+ "n fresh / project": [
+  2724,
+  2723
+ ],
+ "XP in fresh (column) / project (column)": [
+  2541,
+  2557
+ ],
+ "XP re-fetched by DR3 id: fresh / project": [
+  2560,
+  2557
+ ],
+ "XP stars only in project table": 19,
+ "XP stars only in fresh table": 3,
+ "per star (project-only)": [
+  {
+   "APOGEE_ID": "2M17261490-1341553",
+   "source_id": 4138357257792299392,
+   "edr3_id": 4138357257792299392,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M09251704+2958474",
+   "source_id": 697248637261739648,
+   "edr3_id": 697248637261739648,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M18475319-3105220",
+   "source_id": 6737076766978527232,
+   "edr3_id": 6737076766978527232,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M19524318+1741463",
+   "source_id": 1821251199395006592,
+   "edr3_id": 1821251199395006592,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M17154998-1828343",
+   "source_id": 4134425576008557824,
+   "edr3_id": 4134425576008557824,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M17332632-0940169",
+   "source_id": 4166611171870264320,
+   "edr3_id": 4166611171870264320,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M18442431-1029377",
+   "source_id": 4107163395738594688,
+   "edr3_id": 4107163395738594688,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M19001510+1605126",
+   "source_id": 4513804267842838912,
+   "edr3_id": 4513804267842838912,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M18020646-3018432",
+   "source_id": 4050167732225381888,
+   "edr3_id": 4050167732225381888,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M19335780+4005049",
+   "source_id": 2053260694125354112,
+   "edr3_id": 2053260694125354112,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M19015648+5031337",
+   "source_id": 2133675087626903168,
+   "edr3_id": 2133675087626903168,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M17404316-2500540",
+   "source_id": 4068171066905441920,
+   "edr3_id": 4068171066905441920,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M18024861-2848352",
+   "source_id": 4062416154320590080,
+   "edr3_id": 4062416154320590080,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M18065376-2503400",
+   "source_id": 4065693871590196352,
+   "edr3_id": 4065693871590196352,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M17594151-3049597",
+   "source_id": 4044124202148617344,
+   "edr3_id": 4044124202148617344,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M17160065-2912267",
+   "source_id": 4107348903945065472,
+   "edr3_id": 4107348903945065472,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M18525514-2845019",
+   "source_id": 6761953080113991552,
+   "edr3_id": 6761953080113991552,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M18042315-3001327",
+   "source_id": 4050192917915730688,
+   "edr3_id": 4050192917915730688,
+   "reason": "not in fresh sample"
+  },
+  {
+   "APOGEE_ID": "2M18114847-2727553",
+   "source_id": 4050981856263652352,
+   "edr3_id": 4050981856263652352,
+   "reason": "not in fresh sample"
+  }
+ ],
+ "stars in project not fresh": [
+  "2M09251704+2958474",
+  "2M17154998-1828343",
+  "2M17160065-2912267",
+  "2M17261490-1341553",
+  "2M17332632-0940169",
+  "2M17404316-2500540",
+  "2M17594151-3049597",
+  "2M18020646-3018432",
+  "2M18024861-2848352",
+  "2M18042315-3001327",
+  "2M18065376-2503400",
+  "2M18114847-2727553",
+  "2M18154794-2852145",
+  "2M18442431-1029377",
+  "2M18475319-3105220",
+  "2M18525514-2845019",
+  "2M19001510+1605126",
+  "2M19015648+5031337",
+  "2M19201588-2753195",
+  "2M19335780+4005049",
+  "2M19524318+1741463"
+ ],
+ "stars in fresh not project": [
+  "2M00294015+6007556",
+  "2M02473546+3817561",
+  "2M04231969+1922499",
+  "2M06162826+7419170",
+  "2M06324212-3130486",
+  "2M08122243-2000454",
+  "2M09370032+0154410",
+  "2M13291093-1627513",
+  "2M14281813-6153352",
+  "2M14294018-6307003",
+  "2M16005783-1848064",
+  "2M16111078+1817539",
+  "2M16281463+2328328",
+  "2M16412408+3625306",
+  "2M17245211-1337018",
+  "2M17452823-0029171",
+  "2M18162430-4357565",
+  "2M18393213+2015226",
+  "2M18590399+4616453",
+  "2M20315996+2123558",
+  "2M20421024+6319015",
+  "2M20445507+0057468"
+ ],
+ "GALAH LSP-nonLSP Teff, raw mean difference": [
+  49.473742308509856,
+  11.518781543130489
+ ],
+ "GALAH LSP-nonLSP Teff, at fixed M_Ks bin": [
+  35.709244535279616,
+  10.380188249195788
+ ],
+ "GALAH LSP-nonLSP Teff, at fixed M_Ks bin and [Fe/H]": [
+  20.02492479645301,
+  8.58962323099271
+ ],
+ "U2 overlap": {
+  "top1%": 27,
+  "noXP": 166,
+  "N": 2723,
+  "observed": 5,
+  "expected": 1.6459786999632757,
+  "P(>=obs)": 0.021409038794646545,
+  "beta without top1%": {
+   "n": 2696,
+   "n_lsp": 1284,
+   "beta": -0.5139226653925862,
+   "se": 0.12334860968342916,
+   "converged": true
+  },
+  "beta without both": {
+   "n": 2535,
+   "n_lsp": 1203,
+   "beta": -0.609439063202708,
+   "se": 0.12787732233903776,
+   "converged": true
+  }
+ },
+ "conclusion (a)": "2,541 = Fig. 2 drawn from build_fresh (2,724 stars, independent APOGEE x DR4 cross-match); 2,557 = apogee_from_project (2,723). 2,702 stars common. 21 project-only stars (19 with XP) and 22 fresh-only stars (3 with XP) are absent from the other table before any cut (upstream cross-match/dedup difference). 2,557 - 19 + 3 = 2,541. DR3->DR4 id changes: 0 in both. The v4 text attributing the difference to renumbering is wrong."
+}

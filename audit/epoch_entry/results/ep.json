@@ -1,0 +1,99 @@
+{
+ "counts": {
+  "sample": 10135,
+  "light curve returned": 10002,
+  "returned but < 20 usable epochs or failed": 0,
+  "analysed": 10002,
+  "members score>=3": 1528,
+  "non-members": 5469
+ },
+ "scale s": {
+  "value": 0.9995922350070414,
+  "n": 1199
+ },
+ "E0": {
+  "members (no ELL)": 1399,
+  "catalogue LSP-dom": 689,
+  "sensitivity": 0.8548621190130624,
+  "false_positive_rate": 0.07605633802816901,
+  "agreement": 0.8899213724088635,
+  "own dominant period within 10% of catalogue": 0.7846858638743456,
+  "sens/fpr by [Fe/H] tercile (low->high)": {
+   "0": [
+    0.8849206349206349,
+    0.05116279069767442
+   ],
+   "1": [
+    0.8348214285714286,
+    0.09504132231404959
+   ],
+   "2": [
+    0.8403755868544601,
+    0.07905138339920949
+   ]
+  },
+  "own LSP-dom fraction: members / non-members": [
+   0.4607329842931937,
+   0.3457670506491132
+  ],
+  "dilution: mean observed beta for true -0.4 (200 sims)": [
+   -0.3117579326229828,
+   0.04908004607379842
+  ],
+  "attenuation factor": 0.7793948315574569,
+  "passes (sens>=0.7, fpr<=0.15)": true
+ },
+ "E1 P(own LSP-dom | giant)": {
+  "n": 10002,
+  "n_pos": 3470,
+  "beta": -0.36701354456731605,
+  "se": 0.04706265843764659,
+  "z": -7.798402316213671,
+  "converged": false
+ },
+ "E1 dilution-corrected beta": [
+  -0.47089553292766456,
+  0.060383590616840184
+ ],
+ "E2 non-members (any score)": {
+  "n": 5469,
+  "n_pos": 1891,
+  "beta": -0.2993553986295054,
+  "se": 0.06900728157794185,
+  "z": -4.338026245699761,
+  "converged": false
+ },
+ "E2 members score>=3": {
+  "n": 1528,
+  "n_pos": 704,
+  "beta": -0.2367187843661257,
+  "se": 0.10010531399255412,
+  "z": -2.3646974863265795,
+  "converged": false
+ },
+ "E2 members score>=3, catalogue labels": {
+  "n": 1399,
+  "n_pos": 689,
+  "beta": -0.22879950007804645,
+  "se": 0.10481632445574761,
+  "z": -2.182861317319358,
+  "converged": false
+ },
+ "E3 P(own any LSP | giant)": {
+  "n": 10002,
+  "n_pos": 4573,
+  "beta": -0.42572360171248397,
+  "se": 0.046634154443646623,
+  "z": -9.129008701700261,
+  "converged": false
+ },
+ "E4 P(member & catalogue LSP-dom | giant)": {
+  "n": 10002,
+  "n_pos": 689,
+  "beta": -0.6797692828784246,
+  "se": 0.07982046380835273,
+  "z": -8.516228175653508,
+  "converged": false
+ },
+ "E1 verdict": "association survives without conditioning on catalogue entry"
+}

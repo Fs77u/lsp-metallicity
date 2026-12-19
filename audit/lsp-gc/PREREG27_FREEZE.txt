@@ -1,0 +1,1 @@
+PREREG27.md sha256 ff6666f7adf3297482e704c18f85df9d5b4cbca57e85eadcebe0a97ab1ceb2e6  frozen 2026-12-19T05:53:24Z (before round-27 computations)

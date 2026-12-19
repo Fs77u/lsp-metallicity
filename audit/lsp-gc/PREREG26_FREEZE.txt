@@ -1,0 +1,1 @@
+PREREG26.md sha256 f3c3ced7b21ce818ef1be2ce18c7e76760f1794eb0036d90a4221bdafe612774  frozen 2026-12-19T05:52:15Z (before round-26 computations)

@@ -1,0 +1,51 @@
+{
+ "Eq.10 (paper definition), fresh build": {
+  "n": 2724,
+  "n_lsp": 1292,
+  "frac": 0.47430249632892807,
+  "beta": -0.35897020969166116,
+  "se": 0.11419466575400745,
+  "z": -3.1434936765342187,
+  "converged": false
+ },
+ "fresh build vs project: n stars": {
+  "fresh": 2724,
+  "project": 2723
+ },
+ "base sample stars whose DR4 source_id != EDR3 id": 19,
+ "all score>=3 LPV matches whose DR4 source_id != EDR3 id": 78,
+ "n with >=2 fundamental periods": 1844,
+ ">=2 periods, Eq.10 (reference)": {
+  "n": 1844,
+  "n_lsp": 858,
+  "frac": 0.46529284164859,
+  "beta": -0.3444214803188211,
+  "se": 0.1404565330820998,
+  "z": -2.452157067820402,
+  "converged": false
+ },
+ "R (main)": {
+  "n": 1844,
+  "n_lsp": 580,
+  "frac": 0.31453362255965295,
+  "beta": -0.3854737782359847,
+  "se": 0.14907351569189398,
+  "z": -2.5857965209104226,
+  "converged": false
+ },
+ "R-any": {
+  "n": 1844,
+  "n_lsp": 928,
+  "frac": 0.5032537960954447,
+  "beta": -0.22727146272783566,
+  "se": 0.14079394482623475,
+  "z": -1.6142133314634364,
+  "converged": false
+ },
+ "agreement R vs Eq.10 (>=2 periods)": 0.8318872017353579,
+ "R (main) + Teff": {
+  "beta": -0.7380627031080804,
+  "se": 0.21444740064884243
+ },
+ "verdict (R main)": "gray"
+}

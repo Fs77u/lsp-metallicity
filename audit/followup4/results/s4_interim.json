@@ -1,0 +1,73 @@
+{
+ "counts": {
+  "APOGEE_DR17": {
+   "n": 2724,
+   "lsp": 1292.0
+  },
+  "GALAH_DR4": {
+   "n": 1356,
+   "lsp": 664.0
+  }
+ },
+ "[Fe/H] only": {
+  "FE": {
+   "coef": -0.2963165853386545,
+   "se": 0.07664575710059447
+  },
+  "n": 4080,
+  "n_lsp": 1956,
+  "converged": true
+ },
+ "Teff only": {
+  "T100": {
+   "coef": 0.07410674014861812,
+   "se": 0.01810737940487326
+  },
+  "n": 4080,
+  "n_lsp": 1956,
+  "converged": true
+ },
+ "[Fe/H] + Teff (main)": {
+  "FE": {
+   "coef": -0.16433892831315003,
+   "se": 0.09807807197950158
+  },
+  "T100": {
+   "coef": 0.049828804875602345,
+   "se": 0.023173924638225808
+  },
+  "n": 4080,
+  "n_lsp": 1956,
+  "converged": true
+ },
+ "verdict": "temperature dominant",
+ "corr(FE, T100) within pooled sample": -0.5934672078376592,
+ "empirical dTeff/d[Fe/H] at fixed M_Ks (K/dex, non-LSP)": -215.20025711686512,
+ "Teff coefficient expressed per equivalent 1 dex of [Fe/H]": -0.10723171621055727,
+ "per survey APOGEE_DR17": {
+  "FE": {
+   "coef": -0.23421282694467735,
+   "se": 0.1614543857558839
+  },
+  "T100": {
+   "coef": 0.033144120688174156,
+   "se": 0.03253831751065179
+  },
+  "n": 2724,
+  "n_lsp": 1292,
+  "converged": true
+ },
+ "per survey GALAH_DR4": {
+  "FE": {
+   "coef": -0.12116656324207259,
+   "se": 0.12356825365410631
+  },
+  "T100": {
+   "coef": 0.06754704845254034,
+   "se": 0.03516532008520028
+  },
+  "n": 1356,
+  "n_lsp": 664,
+  "converged": true
+ }
+}

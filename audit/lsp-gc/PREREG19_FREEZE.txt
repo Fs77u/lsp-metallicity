@@ -1,0 +1,1 @@
+PREREG19.md sha256 8c9d0147144150b0f9e33834824e3613b64ba7466d50637f11e65b65eeb49d89  frozen 2026-12-19T05:37:11Z (before round-19 computations)

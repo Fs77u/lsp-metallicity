@@ -1,0 +1,48 @@
+{
+ "ASPCAP<=3500": {
+  "n": 295,
+  "median XGB Teff": 3417.2,
+  "frac XGB>3500": 0.09491525423728814,
+  "median JK raw": 1.4930000305175781,
+  "median JK0": 0.8815038800239563,
+  "median AK_TARG": 0.4217319190502167,
+  "median [Fe/H]": -0.2781600058078766,
+  "median MKs": -7.450330772673354,
+  "LSP frac": 0.4271186440677966,
+  "median ASPCAP-XGB": -2.035449218749818
+ },
+ "ASPCAP>3500": {
+  "n": 2428,
+  "median XGB Teff": 3745.45,
+  "frac XGB>3500": 0.9299835255354201,
+  "median JK raw": 1.2849998474121094,
+  "median JK0": 0.931658923625946,
+  "median AK_TARG": 0.2515318691730499,
+  "median [Fe/H]": -0.5725800096988678,
+  "median MKs": -6.914010065284178,
+  "LSP frac": 0.4798187808896211,
+  "median ASPCAP-XGB": -1.5480712890623636
+ },
+ "ASPCAP<=3500: slope of (ASPCAP-XGB) on [Fe/H] [K/dex]": 29.167805443300725,
+ "ASPCAP<=3500: corr(FE, ASPCAP-XGB)": 0.2656169560336823,
+ "ASPCAP<=3500 & XGB<=3500: beta": {
+  "n": 239,
+  "n_lsp": 101,
+  "beta": 0.5540677092091975,
+  "se": 0.5318161494817298,
+  "converged": true
+ },
+ "ASPCAP<=3500 & XGB>3500: beta": {
+  "n": 28,
+  "beta": NaN,
+  "se": NaN
+ },
+ "ASPCAP>3500 & XGB<=3500: beta": {
+  "n": 32,
+  "n_lsp": 20,
+  "beta": 2.5915327182777825,
+  "se": 2.96295224015057,
+  "converged": false
+ },
+ "raw J-K cut (no dereddening) at ASPCAP median 3500: n redder": null
+}

@@ -1,0 +1,1 @@
+PREREG3.md sha256 bacf9d6060105cd62b574fcf27d8f589ae39cfaf7d9cc34e08cf40f756d50025  frozen 2026-12-19T04:46:42Z (before round-3 computations and XP download)

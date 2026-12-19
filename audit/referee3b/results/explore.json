@@ -1,0 +1,91 @@
+{
+ "share without XP by telescope": {
+  "mean": {
+   "apo25m": 0.06417112299465241,
+   "lco25m": 0.07646176911544228
+  },
+  "size": {
+   "apo25m": 2057,
+   "lco25m": 667
+  }
+ },
+ "share without XP by |b|<5": {
+  "mean": {
+   "false": 0.06533192834562697,
+   "true": 0.07142857142857142
+  },
+  "size": {
+   "false": 1898,
+   "true": 826
+  }
+ },
+ "median ruwe with/without": [
+  1.024998426437378,
+  1.0394853353500366
+ ],
+ "median NVISITS with/without": [
+  3.0,
+  3.0
+ ],
+ "median |b| with/without": [
+  8.600652673900193,
+  10.858400910600416
+ ],
+ "median G with/without": [
+  12.539031028747559,
+  12.344066619873047
+ ],
+ "frac G<10 with/without": [
+  0.0011806375442739079,
+  0.0
+ ],
+ "mean FE LSP-nonLSP, without XP": 0.1366980945244165,
+ "mean FE LSP-nonLSP, with XP": -0.048392018193396114,
+ "random 183-star subsets: frac beta >= +0.906": 0.008,
+ "random subsets sd": 0.48083249905839315,
+ "Table1 D0=0.0 centring=none": {
+  "n": 2724,
+  "beta": -0.3791124977356971,
+  "se": 0.11441538270794158
+ },
+ "Table1 D0=0.0 centring=median": {
+  "n": 2724,
+  "beta": -0.5355877900949563,
+  "se": 0.1186930885120916
+ },
+ "Table1 D0=0.0 centring=mean": {
+  "n": 2724,
+  "beta": -0.3736105590656294,
+  "se": 0.11774691486516162
+ },
+ "Table1 D0=0.02 centring=none": {
+  "n": 2724,
+  "beta": -0.20565700179986687,
+  "se": 0.11380958286913205
+ },
+ "Table1 D0=0.02 centring=median": {
+  "n": 2724,
+  "beta": -0.35060833002021435,
+  "se": 0.11764054144781362
+ },
+ "Table1 D0=0.02 centring=mean": {
+  "n": 2724,
+  "beta": -0.1898466701506343,
+  "se": 0.11709660596714787
+ },
+ "Table1 D0=0.04 centring=none": {
+  "n": 2724,
+  "beta": -0.03274044753423433,
+  "se": 0.11360604925439537
+ },
+ "Table1 D0=0.04 centring=median": {
+  "n": 2724,
+  "beta": -0.16696813895509655,
+  "se": 0.11704781182234443
+ },
+ "Table1 D0=0.04 centring=mean": {
+  "n": 2724,
+  "beta": -0.006725884509620332,
+  "se": 0.11690631518412732
+ }
+}

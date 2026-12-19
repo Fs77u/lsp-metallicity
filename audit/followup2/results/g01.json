@@ -1,0 +1,115 @@
+{
+ "ucc_members": 1094716,
+ "ucc_clusters": 18299,
+ "ucc_members_with_good_APOGEE": 3849,
+ "... of which giants (logg<3.5)": 1345,
+ "giants covered by the fresh build": 298,
+ "giants looked up directly by id": 1047,
+ "DR4 LPV rows among these giants (any score)": 59,
+ "OA main (probs>=0.5, bad_oc=n, [Fe/H]_ref>-0.5)": {
+  "n_ref_clusters_disk": 11,
+  "n_LPV": 0,
+  "n_LSP": 0,
+  "n_nonLSP_LPV": 0,
+  "median_within_cluster_sd_FeH(ref giants)": 0.11288954317569733,
+  "stars": [],
+  "N_LSP needed for sigma=0.015": 114,
+  "verdict": "not feasible (fewer than 5 LSP stars)"
+ },
+ "variant probs>=0.3": {
+  "n_ref_clusters_disk": 11,
+  "n_LPV": 0,
+  "n_LSP": 0,
+  "n_nonLSP_LPV": 0,
+  "median_within_cluster_sd_FeH(ref giants)": 0.11288954317569733,
+  "stars": [],
+  "N_LSP needed for sigma=0.015": 114,
+  "verdict": "not feasible (fewer than 5 LSP stars)"
+ },
+ "variant bad_oc included": {
+  "n_ref_clusters_disk": 75,
+  "n_LPV": 2,
+  "n_LSP": 1,
+  "n_nonLSP_LPV": 1,
+  "median_within_cluster_sd_FeH(ref giants)": 0.05153637006878853,
+  "stars": [
+   {
+    "name": "berkeley20",
+    "Source": 3221068795889561600,
+    "FE_H": -0.5401700139045715,
+    "d": -0.10854002833366394,
+    "lsp": false,
+    "TEFF": 3895.404541015625,
+    "LOGG": 0.8546652793884277,
+    "a_dom": 0.009389515966176987,
+    "p_dom": 38.06162052821797,
+    "probs": 1.0
+   },
+   {
+    "name": "tombaugh2",
+    "Source": 2929388255341324288,
+    "FE_H": -0.5637500286102295,
+    "d": -0.19245004653930664,
+    "lsp": true,
+    "TEFF": 3548.92822265625,
+    "LOGG": 0.24394863843917847,
+    "a_dom": 0.19688788056373596,
+    "p_dom": 879.0831575967107,
+    "probs": 1.0
+   }
+  ],
+  "N_LSP needed for sigma=0.015": 24,
+  "mean d (LSP)": -0.19245004653930664,
+  "mean d (non-LSP LPV)": -0.10854002833366394,
+  "verdict": "not feasible (fewer than 5 LSP stars)"
+ },
+ "variant probs>=0.3 + bad_oc, any metallicity": {
+  "n_ref_clusters_disk": 85,
+  "n_LPV": 2,
+  "n_LSP": 1,
+  "n_nonLSP_LPV": 1,
+  "median_within_cluster_sd_FeH(ref giants)": 0.057068850845098495,
+  "stars": [
+   {
+    "name": "berkeley20",
+    "Source": 3221068795889561600,
+    "FE_H": -0.5401700139045715,
+    "d": -0.10854002833366394,
+    "lsp": false,
+    "TEFF": 3895.404541015625,
+    "LOGG": 0.8546652793884277,
+    "a_dom": 0.009389515966176987,
+    "p_dom": 38.06162052821797,
+    "probs": 1.0
+   },
+   {
+    "name": "tombaugh2",
+    "Source": 2929388255341324288,
+    "FE_H": -0.5637500286102295,
+    "d": -0.19245004653930664,
+    "lsp": true,
+    "TEFF": 3548.92822265625,
+    "LOGG": 0.24394863843917847,
+    "a_dom": 0.19688788056373596,
+    "p_dom": 879.0831575967107,
+    "probs": 1.0
+   }
+  ],
+  "N_LSP needed for sigma=0.015": 29,
+  "mean d (LSP)": -0.19245004653930664,
+  "mean d (non-LSP LPV)": -0.10854002833366394,
+  "verdict": "not feasible (fewer than 5 LSP stars)"
+ },
+ "variant ref giants logg<2.5": {
+  "n_ref_clusters_disk": 2,
+  "n_LPV": 0,
+  "n_LSP": 0,
+  "n_nonLSP_LPV": 0,
+  "median_within_cluster_sd_FeH(ref giants)": 0.03236551582813263,
+  "stars": [],
+  "N_LSP needed for sigma=0.015": 10,
+  "verdict": "not feasible (fewer than 5 LSP stars)"
+ },
+ "context: UCC members with APOGEE that are in DR4 LPV table (any score)": 59,
+ "context: ... with score>=3": 4
+}

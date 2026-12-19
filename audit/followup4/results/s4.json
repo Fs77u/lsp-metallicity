@@ -1,0 +1,90 @@
+{
+ "counts": {
+  "APOGEE_DR17": {
+   "n": 2724,
+   "lsp": 1292.0
+  },
+  "GALAH_DR4": {
+   "n": 1356,
+   "lsp": 664.0
+  },
+  "SDSSV_DR19_new": {
+   "n": 2921,
+   "lsp": 1369.0
+  }
+ },
+ "[Fe/H] only": {
+  "FE": {
+   "coef": -0.4355516939995892,
+   "se": 0.06554561309350665
+  },
+  "n": 7001,
+  "n_lsp": 3325,
+  "converged": true
+ },
+ "Teff only": {
+  "T100": {
+   "coef": 0.07759925511868171,
+   "se": 0.014034275965176849
+  },
+  "n": 7001,
+  "n_lsp": 3325,
+  "converged": true
+ },
+ "[Fe/H] + Teff (main)": {
+  "FE": {
+   "coef": -0.3438827325817104,
+   "se": 0.08334697630874764
+  },
+  "T100": {
+   "coef": 0.031755528752301344,
+   "se": 0.01789211787981545
+  },
+  "n": 7001,
+  "n_lsp": 3325,
+  "converged": true
+ },
+ "verdict": "metallicity dominant",
+ "corr(FE, T100) within pooled sample": -0.5827322379240811,
+ "empirical dTeff/d[Fe/H] at fixed M_Ks (K/dex, non-LSP)": -250.86083468812507,
+ "Teff coefficient expressed per equivalent 1 dex of [Fe/H]": -0.0796621844876507,
+ "per survey APOGEE_DR17": {
+  "FE": {
+   "coef": -0.23421282694467735,
+   "se": 0.1614543857558839
+  },
+  "T100": {
+   "coef": 0.033144120688174156,
+   "se": 0.03253831751065179
+  },
+  "n": 2724,
+  "n_lsp": 1292,
+  "converged": true
+ },
+ "per survey GALAH_DR4": {
+  "FE": {
+   "coef": -0.12116656324207259,
+   "se": 0.12356825365410631
+  },
+  "T100": {
+   "coef": 0.06754704845254034,
+   "se": 0.03516532008520028
+  },
+  "n": 1356,
+  "n_lsp": 664,
+  "converged": true
+ },
+ "per survey SDSSV_DR19_new": {
+  "FE": {
+   "coef": -0.8387465005004942,
+   "se": 0.16070575681812166
+  },
+  "T100": {
+   "coef": -0.010505313107933666,
+   "se": 0.028574584553585063
+  },
+  "n": 2921,
+  "n_lsp": 1369,
+  "converged": true
+ }
+}

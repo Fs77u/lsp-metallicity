@@ -1,0 +1,14 @@
+{
+ "n_rows": 363457,
+ "n_sources": 9776,
+ "in_rrlyrae": 6403,
+ "in_cepheid": 3140,
+ "in_both": 29,
+ "other": 262,
+ "other_in_lpv_table": 15,
+ "lsp_dom_among_lpv": 0,
+ "lsp_any_among_lpv": 2,
+ "gate_stars": 0,
+ "gate_needed": 30,
+ "verdict": "INFEASIBLE"
+}

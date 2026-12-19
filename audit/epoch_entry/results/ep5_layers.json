@@ -1,0 +1,45 @@
+{
+ "layers (n, own LSP-dom fraction)": {
+  "score>=3 non-ELL": [
+   1399,
+   0.45961401000714797
+  ],
+  "score>=3 ELL": [
+   129,
+   0.4728682170542636
+  ],
+  "score 1-2": [
+   3005,
+   0.2911813643926789
+  ],
+  "not in catalogue": [
+   5469,
+   0.3457670506491132
+  ]
+ },
+ "score 1-2, own labels": {
+  "n": 3005,
+  "n_pos": 875,
+  "beta": -0.43222253101785973,
+  "se": 0.08906732557417653
+ },
+ "score 1-2 + score>=3 ELL, own labels": {
+  "n": 3134,
+  "n_pos": 936,
+  "beta": -0.41866062227245565,
+  "se": 0.08634369849341847
+ },
+ "members non-ELL, catalogue labels, with G and logN": {
+  "n": 1399,
+  "n_pos": 689,
+  "beta": -0.22785940681673217,
+  "se": 0.10436204634481572
+ },
+ "members non-ELL, catalogue labels, FE only": {
+  "n": 1399,
+  "n_pos": 689,
+  "beta": -0.2716182982125582,
+  "se": 0.10131759840232861
+ },
+ "overlap with Table-1 GALAH sample (1,399)": 1399
+}

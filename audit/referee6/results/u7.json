@@ -1,0 +1,68 @@
+{
+ "clusters queried": 150,
+ "failed": 0,
+ "member giants (-5<=M_RP<-2)": 7517,
+ "clusters with members": 141,
+ "listed any score / score>=3 non-ELL / LSP-dominant": [
+  2241,
+  394,
+  190
+ ],
+ "fits": {
+  "P(listed score>=3 | giant)": {
+   "n": 7517,
+   "frac": 0.0524145270719702,
+   "beta": 0.6599121291622178,
+   "se_model": 0.09801276847233677,
+   "se_boot": 0.278937605270317,
+   "boot 95%": [
+    0.1297425062303939,
+    1.2331201787905617
+   ]
+  },
+  "P(LSP-dominant listed | giant)": {
+   "n": 7517,
+   "frac": 0.025276040973792737,
+   "beta": 0.31695015557958767,
+   "se_model": 0.13092133858989785,
+   "se_boot": 0.2602830886499262,
+   "boot 95%": [
+    -0.19148506875933596,
+    0.8297233444692896
+   ]
+  },
+  "P(LSP-dominant | listed score>=3) [reproduces GC test]": {
+   "n": 394,
+   "frac": 0.48223350253807107,
+   "beta": -1.0487241748662588,
+   "se_model": 0.23553379775739158,
+   "se_boot": 0.2291220776191377,
+   "boot 95%": [
+    -1.512450891132793,
+    -0.6121424043605141
+   ]
+  },
+  "P(listed any score | giant)": {
+   "n": 7517,
+   "frac": 0.29812425169615536,
+   "beta": 1.2128194980076537,
+   "se_model": 0.05391329709567386,
+   "se_boot": 0.2785851951928171,
+   "boot 95%": [
+    0.7146207901744425,
+    1.7993247538650345
+   ]
+  }
+ },
+ "RULE": "does not hold (interval includes 0)",
+ "fraction listed3 / lsp_dom3 among giants, [Fe/H]<=-1.5": [
+  0.036612543775867555,
+  0.022604266157274754,
+  3141
+ ],
+ "fraction listed3 / lsp_dom3 among giants, [Fe/H]>-1.5": [
+  0.06375685557586837,
+  0.027193784277879343,
+  4376
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "$\\beta\\approx-0.4\\pm0.06$ (TODO-HEADLINE)": "$\\beta=-0.39\\pm0.06$",
+ "TODO-APO-T1": "pending",
+ "TODO-COMB-T1": "$-0.49\\pm0.08^c$",
+ "TODO-COMB": "$-0.39\\pm0.06^c$",
+ "Combined$^b$ & 7\\,171": "Combined$^b$ & 7\\,220",
+ "TODO-T1-COMB": "Combining GALAH and DR19 gives $-0.49\\pm0.08$ for $T_\\mathrm{eff}>3\\,500$~K ($5.8\\sigma$); the APOGEE refit, which needs the APOGEE catalogue that we could not download for this version, is pending, and the pre-registered rule, which refers to the combination of all three surveys, can therefore not yet be applied formally",
+ "TODO-APO-T2": "pending",
+ "TODO-T4": "gives a combined slope of $-0.39\\pm0.06$; the DR19 value without the 15 GALAH stars is $-0.53\\pm0.11$, and the refit of APOGEE without the 49 GALAH stars is pending (49 of 2\\,724 stars)",
+ " TODO-T6A": " The anatomy of the 1\\,076 DR17 stars that fail the DR19 cuts needs the full DR19 table and is pending.",
+ "TODO-EQ10TEFF": "not yet computed (the APOGEE refit is pending); among stars with at least two periods in the other surveys, both definitions weaken with $T_\\mathrm{eff}$ in GALAH (Eq.~10: $-0.23$ to $-0.14$; period ratio: $-0.16$ to $-0.08$), whereas in DR19 the period-ratio slope steepens ($-0.62\\pm0.14$ to $-1.11\\pm0.19$) and the Eq.~10 slope does not change ($-0.51$ to $-0.54$; exploratory)",
+ "; TODO-T3a)": ", to be confirmed)",
+ " TODO-T3-APO": "",
+ "TODO-COMB-SHORT": "$\\beta=-0.39\\pm0.06$ (the removal of the 49 APOGEE--GALAH stars from APOGEE is pending)",
+ "$^b$ Inverse-variance mean of APOGEE, GALAH and flag-free DR19, with the 49 APOGEE--GALAH and 15 GALAH--DR19 stars counted once (version~3 counted them twice and gave $N=7\\,235$, $\\beta=-0.39\\pm0.06$).": "$^b$ Inverse-variance mean of APOGEE, GALAH and flag-free DR19 (version~3 counted the 64 stars shared by two surveys twice and gave $N=7\\,235$). $^c$ Provisional: the 15 GALAH--DR19 stars are counted once, but the 49 APOGEE--GALAH stars are still counted twice (APOGEE refit pending); for the $T_\\mathrm{eff}$ cut, GALAH and DR19 only."
+}
