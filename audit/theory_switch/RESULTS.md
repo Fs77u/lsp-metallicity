@@ -565,3 +565,14 @@ cycles 19–24 on ANN: **"metal-poor O-rich giants have larger LSP amplitudes" h
 untouched stars (−12.6 to −12.8σ, both sky halves), and is not a metallicity readout artefact there; the APOGEE main sample
 is the exception and is unexplained (not latitude/parallax, LSP part partly temperature).** Pulsation amplitude is negative on
 ANN in the Gaia-only stars (−5.6σ with T, −5.5σ without), and in GALAH/DR19 once T is held fixed; APOGEE again positive.
+
+## PREREG29.md — cycle 25: ASPCAP quality cuts as a selection effect (frozen 4d03681, 05:58:55 UTC). Bar |z| >= 3.48
+APOGEE-style cuts applied to DR19 keep 2,771 of 2,937 stars.
+| test | value | z | verdict |
+|---|---|---|---|
+| F1 log A_puls on ANN (+T_ANN), DR19 kept | −0.226 ± 0.045 (n 2,185) | −5.0 | **NO FLIP** |
+| F2 ANN × kept interaction | −0.179 ± 0.092 | −1.9 | not shown (wrong sign for the hypothesis) |
+Descriptive: dropped stars +0.263 ± 0.084 (n 143); log A_LSP kept −0.357 (−7.5σ), dropped +0.088 (n 94).
+Reading: **hypothesis rejected** — the ASPCAP cuts remove few DR19 stars and do not make the slope positive. (The small
+dropped group leans positive, which is suggestive but too small to explain the APOGEE sample.) The APOGEE flip remains
+unexplained after three explanations (latitude/parallax, temperature, ASPCAP-cut selection).
