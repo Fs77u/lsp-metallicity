@@ -462,7 +462,7 @@ The SMC is about 0.3--0.55~dex more metal-poor than the LMC, so the Clouds offer
 APOGEE allows a first look at which elements matter, but the abundance ratios of LPVs span a narrow range. At fixed [Fe/H], LSP incidence increases with [O/Fe] ($+2.5\pm0.9$) and decreases with [Mg/Fe] ($-1.9\pm0.9$), opposite to the prediction of a model in which oxygen-bearing molecules cool the outer layers. However, [O/Mg] varies by only 0.05~dex in our sample, comparable to systematic uncertainties, and the signal is confined to stars with $T_\mathrm{eff}\leq3700$~K. A combination weighting the elements that supply free electrons to H$^-$ (Mg, Ca, Al, Na, Fe) correlates with [Fe/H] at $r=0.98$ and cannot be distinguished from it with 2\,700 stars. Adding [C/O] removes most of the [Fe/H] term (Sect.~\ref{sec:caveats}), but the [C/O] coefficient changes sign between temperature bins. We therefore draw no conclusion about individual elements.
 
 \section{Pre-registered tests and their outcomes}\label{app:prereg}
-Table~\ref{tab:prereg} lists the pre-registered tests of this paper and of the parallel analysis cited in Sect.~\ref{sec:gc}, with the commit or document that fixed each criterion before the data were examined, and the outcome.
+Table~\ref{tab:prereg} lists the pre-registered tests of this paper and of the independent re-analyses cited in Sect.~\ref{sec:gc}, with the commit or document that fixed each criterion before the data were examined, and the outcome.
 \begin{table*}[htbp]
 \caption{Pre-registered tests, their criteria and outcomes. The table lists every pre-registration document cited in the text. Commits refer to the repository; ``common effect'' marks verdicts whose rule assumed one value for all surveys.}
 \label{tab:prereg}
@@ -486,7 +486,6 @@ Temperature-matched pairs & 33ddf11 & residual difference & grey \\
 Quiet stars, boundary, entry & 7e3200e, 4de67f0 & see Sect.~\ref{sec:replic} & quiet-star test supports a bias; boundary $f=0.5$ removes APOGEE \\
 Cool stars ($T_\mathrm{eff}>3500$~K) & 358951d & ``robust'' if combined $<0$ at $\geq3\sigma$ & robust (common effect); random effects includes 0 \\
 GC at fixed pulsation amplitude & abcce9a & see Sect.~\ref{sec:gc} & grey (quasi-separated) \\
-XP distortion propagation & 2c163c3 & descriptive & XP slope up to 1.6 times too steep \\
 Random effects, boundary, luminosity & c39c788 & descriptive & Sect.~\ref{sec:replic}, Table~\ref{tab:lumcoupling} \\
 Robust errors, decomposition, $\Delta K$ null, entry bounds & 95dbd36 & descriptive & Sects.~\ref{sec:method}, \ref{sec:caveats}, \ref{sec:discussion} \\
 Probabilistic LSP classification & 23eb437 & ``attenuated'' if slope moves $>25$\% towards 0 (predicted) & failed: $-0.34$ vs $-0.36$ (APOGEE); combination interval still includes 0 \\
@@ -504,7 +503,10 @@ Second external report checks & 862617d & see Sect.~\ref{sec:apogee} & paired XP
 Magellanic depth, harmonic injection & 330cfe0 & see Appendix~\ref{app:mc} & see text \\
 Amplitude-dependent bias & 836a2db & three criteria & undecided \\
 Wide-binary companions, XP propagation & 2c163c3 & $\geq15$ companions; descriptive & not testable; factor up to 1.6 \\
-Parallel analysis (ANN, clusters) & \texttt{audit/lsp-gc/} PREREG15--27 & see Sect.~\ref{sec:caveats} & freeze records, not git commits \\
+Epoch photometry, red-noise control & 985db9b & non-member result interpretable unless red noise gives $\beta\leq-0.15$ or FPR $\geq0.17$ & not interpretable (FPR 0.89--0.96) \\
+One selection for all surveys & 3a1e5a1 & heterogeneity from selection if $Q<5.99$ and RE interval excludes 0 & yes without DR19 flags ($Q=0.33$); with flags $Q=6.7$ \\
+%EP3ROW
+Independent re-analysis (ANN, clusters) & \texttt{audit/lsp-gc/} PREREG15--27 & see Sect.~\ref{sec:caveats} & freeze records, not git commits \\
 \hline
 \end{tabular}
 \end{table*}
