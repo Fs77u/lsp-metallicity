@@ -113,3 +113,46 @@ On one common metallicity scale the three surveys agree, and W and S are the sam
    GALAH T_eff <= 3500 K value +0.13 ± 0.31 in v4 T1.
 2. The LSP-amplitude metallicity slope is about −0.18 dex per dex in every pulsation regime and every survey once one
    metallicity scale is used.
+
+## PREREG4.md — five hypotheses (frozen 9cf2062, 04:32:08 UTC), run ~04:36 UTC. Metallicity = Gaia XP [M/H] (primary)
+Bonferroni per PREREG4: |z| >= 2.58. Coordinator/F's discovery bar (added after freezing, stricter, applied on top):
+corrected over ALL decision tests so far (PREREG1 P1, P2; PREREG2 Q1; PREREG3 C1–C4; PREREG4 H1–H6 = 12) → |z| >= 2.86,
+AND the same sign at p < 0.05 in at least two independent surveys.
+
+| | combined (XP) | z | per-survey z (GALAH, DR19, APOGEE) | verdict (PREREG4) | discovery bar |
+|---|---|---|---|---|---|
+| H1 log(P_LSP/P_puls) on [M/H] | +0.045 ± 0.015 | +3.0 | 0.5, 0.7, 4.1 | ratio depends on metallicity | fails (one survey) |
+| H5 log P_LSP on [M/H] | +0.032 ± 0.009 | +3.4 | 0.0, 0.1, 5.6 | supported | fails (one survey; het chi2 19.8) |
+| H2 has-harmonic logit | — | — | — | **not testable**: every Gaia DR4 Fourier model carries a 2f term (fraction 1.00) | — |
+| H3 K−W3 on [M/H] (+T_eff) | −0.394 ± 0.032 mag/dex | −12.2 | −6.0, −8.6, −6.7 | **dust rises toward LOW metallicity** | **passes** |
+| H6 log A_RV,LSP on [M/H] | −0.166 ± 0.014 | −12.0 | −8.7, −7.2, −4.8 | RV follows brightness | passes |
+| H6 log A_G (same stars) | −0.121 ± 0.026 | −4.7 | −2.1, −2.5, −3.8 | | |
+| H6 b_RV − b_G | −0.055 ± 0.021 | −2.6 | −3.9, −1.3, +1.3 | (RV at least as steep) | |
+Secondary (survey [Fe/H]): same verdicts; H3 −0.171 ± 0.022 (z −7.9; GALAH −2.9, DR19 −9.3, APOGEE −6.8).
+H2 descriptive (A(2f)/A(f), log): −0.023 ± 0.013 (z −1.8) — metal-poor LSPs slightly less sinusoidal, not significant.
+H3 secondary: adding E to log A_LSP ~ [M/H] reduces the [M/H] slope from −0.17/−0.18/−0.24 to −0.10/−0.14/−0.19 (GALAH,
+DR19, APOGEE): part of the amplitude–metallicity link goes with the infrared excess.
+Sample sizes (has_LSP with XP): GALAH 850, DR19 1,909, APOGEE 1,646; H3 subsets 373/601/422; H6 284/441/334.
+Caveats: the WISE table covers only the Gaia-RV subset (bright stars); K−W3 can carry photospheric/molecular colour terms
+not fully removed by a linear T_eff; Gaia RV amplitudes are published only where detected (truncation, like the photometry).
+
+Reading: two results pass the strict bar. (1) Metal-poor LSP giants show MORE mid-IR excess (dust) at fixed luminosity and
+temperature — the opposite of the usual "dust needs metals". (2) The LSP radial-velocity amplitude rises toward low
+metallicity at least as steeply as the brightness amplitude — the metallicity effect is not only in the light, which argues
+against "a companion of fixed size plus metallicity-dependent obscuration" and fits an intrinsic (envelope/atmosphere) origin.
+Both need the confounders of cycle 2 checked before being called surprising.
+
+## PREREG5.md — cycle 2: the dust trend (frozen 590a218, 04:34:17 UTC). Bar: |z| >= 2.96 (16 tests cumulative)
+| | combined | z | per-survey z (GALAH, DR19, APOGEE) | verdict |
+|---|---|---|---|---|
+| K1 E on [M/H], same stars, without log A_puls | −0.354 ± 0.035 | −10.1 | −4.6, −6.8, −6.3 | |
+| K1 with log A_puls | −0.173 ± 0.038 | −4.6 | −1.5, −2.1, −4.3 | **partly** (51% drop, still significant) |
+| K1 log A_puls coefficient | +0.213 ± 0.040 | +5.3 | 5.3, 3.6, 1.8 | |
+| K2 interaction LSP × [M/H] | +0.098 ± 0.030 | +3.3 | 1.5, 1.8, 3.3 | undetermined by the rule; the trend is WEAKER in LSP stars |
+| K2 main effect (non-LSP LPVs) | −0.465 ± 0.034 | −13.8 | −7.6, −9.8, −7.0 | → the dust–metallicity anti-correlation is general to LPVs |
+| K3 E on log A_LSP (+[M/H], T_eff) | +0.252 ± 0.024 mag/dex | +10.4 | 7.3, 5.3, 5.5 | **supported** (passes discovery bar) |
+| K3 [M/H] in the same fit | −0.178 ± 0.033 | −5.5 | −2.3, −4.1, −3.5 | |
+| K4 E on [M/H] with J−K instead of T_eff | −0.239 ± 0.025 | −9.5 | −5.3, −6.3, −5.1 | **robust** |
+Reading: about half of "metal-poor LPVs are dustier" goes with their stronger pulsation; the rest remains. It is a property
+of LPVs in general, not of LSP stars (non-LSP LPVs show it more strongly). Larger LSP amplitude goes with more dust at fixed
+[M/H] and T_eff (consistent with Wood & Nicholls 2009 and the dusty-cloud picture, so this part is not new by itself).
