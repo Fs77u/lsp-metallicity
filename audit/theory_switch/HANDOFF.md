@@ -7,8 +7,8 @@
 >   4つの独立な標本(GALAH、DR19、APOGEE、未使用のGaiaだけ)すべてで負(−9.1、−5.9、−5.2、−7.6σ)、合計 −0.421±0.030 dex/dex、z=−14.1(累積102検定の基準3.49を大きく超える)。
 >   APOGEEだけ逆向きだったのはRVSのS/Nが低い半分のせい(27周目)。この説明は5つ目に試したもので、26周目の結果がヒントになった(すべて事前登録・本数に算入)。
 >   → 版4の査読の「金属量の読み違い」指摘への決定的な反論材料。新しい現象ではなく主結果の確認。
-> - 「金属が少ないほどちりが多い」: 癖のない金属量では傾きがXPの約5分の1で、単独で基準を越えたことはない → 弱い候補。
-> - 脈動の揺れと金属量: 高S/NのANNでGALAH −5.4σ、DR19 −2.9σ、Gaiaだけ −2.0σ、APOGEE 0 → 割れている。
+> - 「金属が少ないほどちりが多い」: **支持されない**(28周目、高S/NのANNで合計 −0.031±0.035、z −0.9。APOGEEは逆向き)。XPでの強い傾きは、ほぼAPOGEE系の振幅による読み違いだった。
+> - 脈動の揺れと金属量: 高S/NのANNで合計 −5.4σ(GALAH −5.4、DR19 −2.9、Gaiaだけ −2.0、APOGEE 0)。27周目で値を見た後の合算なので発見扱いにはしない。
 > - 金属量と無関係な事実: ちりの多いO型LPVほど銀河の中の動きが速い(+4.97σ)。原因(金属量か年齢・質量か)は未決。
 > - MatisseGauguin版RVSは揺れの大きい星ほど低く読む(−11σ)。16周目の「XPと一致」はこの癖のせい。XPもAPOGEE較正の癖を受け継ぐので、XPでの傾き(特にちり・脈動)は大きすぎる可能性が高い。
 
@@ -97,7 +97,8 @@
 - 25(PREREG29): APOGEE型のASPCAP品質カットによる選択の偏り説は不支持(DR19に当てても負のまま −5.0σ)。
 - 26(PREREG30): 逆向きは明るい半分ではなく暗い半分(G>12.5)にあった(予想と反対)。明るい半分はLSP −4.6σ で他と同じ。
 - 27(PREREG31、RVSのS/Nで二分): APOGEEの逆向きは低S/N側だけ(「高S/Nで消える」)。高S/N側のLSP揺れは4標本すべて負、合計z=−14.1。累積102検定、|z|≥3.49。
-- コード: w21_test.py, x22_test.py, y23_test.py, z24_test.py, a25_test.py, b26_test.py, c27_test.py, d28_test.py, e29_test.py, f30_test.py, g31_test.py, fetch_rvssnr.py, fetch_gaiaonly2.py, fetch_ann_gaiaonly.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
+- 28(PREREG32、高S/NのANNでちりと脈動): ちり NOT SEEN(−0.031±0.035)、脈動 −0.173±0.032(−5.4σ、事前に値を見ているので参考)。累積104検定。
+- コード: h32_test.py, w21_test.py, x22_test.py, y23_test.py, z24_test.py, a25_test.py, b26_test.py, c27_test.py, d28_test.py, e29_test.py, f30_test.py, g31_test.py, fetch_rvssnr.py, fetch_gaiaonly2.py, fetch_ann_gaiaonly.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
 
 ## 宿題(優先順)
 0. **(済み、27周目)** APOGEEの逆向きはRVSの低S/N。版4に入れるなら「高S/NのANN金属量で4標本すべて同じ向き」を図にする(元の値は results/results_g31.json)。次に、ちりと動きの関係が年齢・質量で説明できるかを
@@ -130,4 +131,5 @@
 旧更新7: 05:57 UTC
 旧更新8: 06:00 UTC
 旧更新9: 06:02 UTC
-最終更新: 06:05 UTC
+旧更新10: 06:05 UTC
+最終更新: 06:07 UTC

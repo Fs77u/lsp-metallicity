@@ -614,3 +614,19 @@ Reading:
   strongest objection raised against it. It is a confirmation, not a new phenomenon.
 - Pulsation amplitude on high-S/N ANN: negative in GALAH (−5.4σ), DR19 (−2.9σ), Gaia-only (−2.0σ), ~0 in APOGEE; mixed.
 - Dust: unchanged, weak candidate.
+
+## PREREG32.md — cycle 28: dust and pulsation amplitude on high-S/N ANN (frozen 5f973b0, 06:04:08 UTC). Bar |z| >= 3.50 (as written; exact 3.49)
+| sample | K−W4 high S/N | low S/N | log A_puls high S/N | low S/N |
+|---|---|---|---|---|
+| GALAH | −0.108 ± 0.056 (−1.9) | −0.181 (−2.0) | −0.349 (−5.4) | −0.051 (−0.9) |
+| DR19 | −0.130 ± 0.084 (−1.5) | −0.200 (−2.3) | −0.195 (−2.9) | −0.139 (−2.9) |
+| APOGEE | **+0.236 ± 0.071 (+3.3)** | +0.337 (+5.2) | −0.038 (−0.6) | +0.158 (+4.5) |
+| Gaia-only | −0.134 ± 0.083 (−1.6) | −0.270 (−3.9) | −0.130 (−2.0) | −0.339 (−8.7) |
+I1 dust, high-S/N combined: **−0.031 ± 0.035, z −0.88 → "NOT SEEN"** (no sample negative at p < 0.05).
+I2 pulsation, high-S/N combined: −0.173 ± 0.032, z −5.4, 3 samples negative (not blind; no discovery use).
+Reading: **the dust–metallicity candidate is not supported** on the cleanest metallicity: on high-S/N ANN with ANN T_eff held
+fixed the combined slope is zero, and APOGEE is even positive. (Caveat: with T_ANN rather than the XP/photometric T_eff used in
+cycles 1–19, the dust model changed; T_ANN and ANN [M/H] are fitted together.) Final status of the dust idea: **not
+supported; the strong XP-based trend was mostly the APOGEE-system amplitude readout bias.** The robust, readout-free fact that
+dusty O-rich LPVs are kinematically hotter (cycle 20) remains, cause open. Pulsation amplitude: negative on high-S/N ANN
+(−5.4σ, not blind), likely real but weaker than on XP.
