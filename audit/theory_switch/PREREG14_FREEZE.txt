@@ -1,0 +1,1 @@
+commit 931859c4f4db6bda1bd71e479b0ea175e60d39f4 pushed to origin/claude/lsp-theory-prereg at 2026-12-19T04:49:02Z (PREREG14.md sha256 1d0bc2d6d8eef69d)

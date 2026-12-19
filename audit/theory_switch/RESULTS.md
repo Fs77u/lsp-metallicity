@@ -293,3 +293,24 @@ Si, Al: e.g. Ferrarotti & Gail 2006; Mattsson et al. 2015), and Magellanic-Cloud
 et al. 2008). Literature also finds O-rich mass-loss rates nearly independent of metallicity from half to twice solar (Goldman
 et al. 2017) and dust around metal-poor M-type stars in dwarf galaxies (Boyer et al. 2017; Jones et al. 2018). Remaining
 alternative: dust lowering the metallicity READOUT (cycle 10).
+
+### Correction to cycle 9 (found during cycle 10)
+Two data problems were found while running cycle 10: (a) one DR19 star has a sentinel K_s magnitude (−999999), and (b) the
+kinematic map used in cycle 9 had not applied PREREG9's V_pec < 500 km/s rule, leaving extreme V outliers in APOGEE.
+(a) had no effect on any earlier slope (the star sits alone in its own M_Ks bin, whose dummy absorbs it) but breaks fits where
+K−W4 is a covariate; it is now dropped. (b) affected only C3: corrected C3 = −0.559 ± 0.030 (z −18.6; −7.7, −12.7, −11.6),
+was −0.589 ± 0.028. Verdict unchanged. C1/C2 unchanged.
+
+## PREREG14.md — cycle 10: could dust lower the measured metallicity? (frozen 931859c, 04:49:02 UTC). Bar |z| >= 3.34
+O-rich stars, K−W4.
+| test | value | z | per-survey z | verdict |
+|---|---|---|---|---|
+| R1 K−W4 on V_pec (log d, |sin b| controlled) | +0.038 ± 0.008 per 100 km/s | +4.95 | 3.7, −0.3, 5.1 | **REAL POPULATION GRADIENT** (2 surveys) |
+| R1 first stage XP [M/H] on V_pec | −0.103 ± 0.005 | −21.7 | | |
+| R1 IV = R/F vs O | −0.37 ± 0.08 vs −0.58 ± 0.03 | | | IV/O = 0.63 |
+| R2 (XP − survey [Fe/H]) on K−W4 | +0.013 ± 0.007 | +1.7 | −1.9, 0.4, 2.5 | no readout bias detected (sign opposite to a dust bias) |
+| R3 K−W4 on survey [Fe/H] | −0.378 ± 0.021 | −18.0 | −3.2, −14.9, −17.6 | **SEEN WITH SPECTROSCOPIC [Fe/H]** |
+Reading: the dust–metallicity gradient appears with a spectrum-free proxy (kinematics, at fixed distance and latitude), with
+both XP and spectroscopic metallicities, and the XP−spectroscopy difference does not track dust. The kinematic size is about
+60% of what the XP slope predicts, so at most roughly 40% of the measured slope could come from readout effects or from
+kinematics tracing [M/H] imperfectly; the rest is a real population gradient.

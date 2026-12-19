@@ -14,7 +14,8 @@ for k, D in P.items():
         orich = D.c_h.notna() & D.o_h.notna() & ((D.c_h - D.o_h) <= 0.2)
     else:
         orich = pd.Series(True, index=D.index)
-    O = D[orich].dropna(subset=["E4"]).copy(); O["V"] = O[DR3[k]].astype(np.int64).map(vmap)
+    O = D[orich].dropna(subset=["E4"]).copy(); O = O[O[go["KC"][k]].abs() < 50]  # data fix: DR19 sentinel K
+    O["V"] = O[DR3[k]].astype(np.int64).map(vmap); O.loc[O.V >= 5, "V"] = np.nan  # PREREG9 rule V_pec < 500 km/s
     O["W34"] = O.E4 - O.E3
     out[k] = {"n_orich_E4": int(len(O)), "n_removed_carbon_or_unknown": int((~orich).sum()),
               "C1": st.ols(O, "E4", ["M", "TEFF", "EXT"], "M"),
