@@ -505,3 +505,24 @@ values read LSP stars low inside clusters; ANN (cycle 19) does not, and on ANN t
 survey samples. So cycle 18 shows that the RVS-MG trends replicate in untouched stars, i.e. they are not a sample-selection
 accident; it does NOT show they are free of the MG readout bias. The dust slope here (−0.145) is close to the ANN slope in the
 survey samples (−0.128), much smaller than the XP slope (−0.6).
+
+## PREREG25.md — cycle 21: the untouched Gaia-only sample on ANN [M/H] (frozen 53dde32, 05:51:46 UTC). Bar |z| >= 3.45
+5,179 stars, all with ANN (code/fetch_ann_gaiaonly.py, a25_test.py; A_tot = max(A_LSP, A_puls) as in o12_test.py, a detail
+the pre-registration did not spell out). Correlation MG–ANN 0.68.
+| test | ANN slope | z | half l<180 | half l≥180 | MG, same stars | verdict |
+|---|---|---|---|---|---|---|
+| A1 K−W4 | −0.169 ± 0.055 (n 4,322) | −3.1 | −2.7 | −1.5 | −0.090 ± 0.032 (−2.8) | inconclusive |
+| A2 log A_LSP | −0.454 ± 0.036 (n 3,120) | −12.6 | −9.9 | −8.1 | (−0.282, cycle 18) | **REPLICATED ON ANN** |
+| A3 log A_puls | −0.198 ± 0.036 (n 4,250) | −5.5 | −3.0 | −4.8 | −0.194 ± 0.020 (−9.5) | **REPLICATED ON ANN** |
+| A4 (MG − ANN) on log A_tot | −0.147 ± 0.013 dex per dex | −11.0 | −9.2 | −6.4 | | MG READS LARGE-AMPLITUDE STARS LOW (evidence, see caveat) |
+Reading:
+- **LSP amplitude:** in stars never used before, with a metallicity that does not misread LSP stars in clusters, metal-poor
+  O-rich giants have much larger LSP amplitudes (−12.6σ, both halves of the sky). Together with GALAH (−4.1σ) and DR19
+  (−3.6σ) on ANN this is the paper's main result surviving the readout objection. The APOGEE sample on ANN (+2.8σ) disagrees
+  and is unexplained. This is a confirmation of the paper, not a new discovery.
+- **Pulsation amplitude:** negative on ANN here (−5.5σ) but not in the survey samples (cycle 19: GALAH −2.4, DR19 −0.7,
+  APOGEE +5.5). Mixed; not settled.
+- **Dust:** same sign again (−3.1σ), again below the bar. Across all bias-free metallicities (cycles 15, 17, 19, 21) the dust
+  slope is always negative, roughly −0.1 to −0.2 mag per dex, and never passes the bar alone. Status: weak candidate.
+- **A4:** MatisseGauguin reads larger-amplitude stars about 0.15 dex lower per dex of amplitude than ANN, consistent with the
+  lsp-gc cluster finding; subject to the cycle-17 W3 caveat (pipeline noise differences can mimic it).
