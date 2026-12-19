@@ -17,8 +17,7 @@ remains the main open issue; the paper says so in the abstract and conclusions.
 **2. Magellanic Clouds and the bulge I/G sign flip.** [fixed] The MC tension is reported as a tension (Appendix C; pre-registered test,
 OR 0.78 ± 0.12 and 0.79 ± 0.02 against an expected 1.18). The bulge flip comes from how luminosity was controlled, not from the band:
 OGLE +0.24 was measured at fixed ΔK and Gaia −0.22 at fixed M_K. At fixed M_K, OGLE gives −0.14 ± 0.02, the same sign as Gaia. On the
-same 588 stars the I and G slopes agree (`audit/bulge_band`). The Discussion and Appendix C now say this. Depth smearing and the
-harmonic-ratio test are being run separately.
+same 588 stars the I and G slopes agree (`audit/bulge_band`). The Discussion and Appendix C now say this. Depth smearing (σ = 0.2–0.5 mag) gives OR 0.96–0.99, not the observed 0.71, so depth does not explain the SMC deficit (`audit/referee4`).
 
 **3. [Fe/H]/[C/O]/Teff/mass degeneracy.** [v2] This is stated as a limitation in the abstract, Sect. 4.3 and Sect. 5.
 
@@ -107,7 +106,7 @@ beyond our means; the paper states that the test uses our own model.
   detection. "Nearly coeval bulge" is replaced by "old, narrower age range".
 - The bulge dominant-period slope is now given (−0.32 ± 0.09 with DR4 Eq. 10; −0.94 ± 0.14 with OGLE periods), and blending of XP in
   the bulge is stated as uncorrected.
-- [open] MC depth smearing and the A2/A1 injection test are running in a separate thread.
+- [new test] MC depth smearing does not reproduce the SMC deficit (OR 0.96–0.99 vs 0.71). A2/A1 injection–recovery with real OGLE epochs: Ricean bias and undetected harmonics give +0.013 ± 0.007 against the observed +0.090 ± 0.016, so they do not create the difference, but the difference is confined to stars above 0.04 mag and vanishes with log A1 as a covariate; Appendix C now calls it exploratory (`audit/referee4`, pre-registered 330cfe0).
 
 **6. Inconsistencies.** [fixed]
 - Fig. 2 has been redrawn: the internal label is replaced, and a panel of offset vs J−Ks is added (slope +0.01 ± 0.01).
@@ -148,4 +147,4 @@ beyond our means; the paper states that the test uses our own model.
 - The fragile globular-cluster confirmation.
 - The temperature and C/O degeneracies.
 - The Magellanic tension.
-- The pending extinction-map and Magellanic depth tests.
+- The pending extinction-map test.
