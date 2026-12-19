@@ -26,7 +26,9 @@
 
 - 版4.8では、ANN版の表1を補足の付表として加えました(主結果はサーベイ金属量のまま)。
 
+- 版4.9では、LSP星の中の「振幅が大きいほど金属量が低い」関係の大部分がAPOGEE/DR19の読み違いであること、APOGEEの補正式がマゼラン雲では効きすぎることを限界の節に加えました。
+
 添付:
-- lsp_metallicity_v4.8.pdf(本文、版4.8)
+- lsp_metallicity_v4.9.pdf(本文、版4.9)
 - response_to_referees_v4.md(回答書)
 - コードと事前登録: https://github.com/Fs77u/lsp-metallicity (ブランチ claude/lsp-v4-referee5 の audit/referee5/ 以下)

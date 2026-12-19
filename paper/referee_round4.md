@@ -389,3 +389,14 @@ New Appendix "Supplementary: Table 1 with Gaia RVS ANN metallicities" (Table `ta
 inverse-variance combinations recompute to −0.671 ± 0.075 (ANN, Q = 0.65) and −0.371 ± 0.063 (survey, Q = 3.67) from the per-survey values.
 The main results remain the survey-metallicity values (Table 1). The status of each column (pre-registered in the parallel analysis, written
 after the ANN ΔZ results were known; others exploratory) is in the table note. The ANN combination is now quoted as −0.67 ± 0.07 throughout.
+
+---
+# Addendum for version 4.9 (parallel analysis `lsp-gc/` rounds 25–27)
+
+Checked against `lsp-gc/results/round25_results.json` and `round26_results.json` (round 27 not used: its interaction term is not
+interpretable, as the parallel analysis itself notes).
+- Among LSP stars, survey minus ANN metallicity falls with log A_LSP: APOGEE −0.29 ± 0.02, DR19 −0.23 ± 0.01, GALAH −0.01 ± 0.05 (pre-registered,
+  verdict "mixed"). On ANN the relation is −0.08 ± 0.04 (APOGEE stars), −0.05 ± 0.02 (DR19), −0.27 ± 0.06 (GALAH). The v4 value
+  d[M/H]/dlog A_LSP = −0.156 (APOGEE) is therefore stated in Sect. 5 to be mostly a measurement effect of the H-band ASPCAP analyses.
+- Amplitude correction of ASPCAP calibrated on the APOGEE field: works on 1,025 never-used Milky Way APOGEE LPVs (−0.45 → +0.02) but
+  over-corrects the Magellanic Clouds (−0.21 → +0.27); verdict "partial". Corrected APOGEE β −0.31 → −0.51 (descriptive). Added as a limitation.
