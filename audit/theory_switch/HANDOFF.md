@@ -18,6 +18,7 @@
 >   lsp-entry の最終結果: ASAS-SNの光度曲線で直接数えると、LSPが主役になる割合の金属量依存は −0.11±0.07(−1.6σ、灰色)で、カタログ経由の −0.65 からほぼ消えた(lsp-entry/RESULTS.md)。
 > - 調べた量は「LSPの揺れ幅」で、**論文の主結果(LSPが主役になる星の割合)とは別の量**。
 >   36周目(PREREG40、未使用Gaiaだけ): LSPを持つ割合 −0.013±0.013(−1.0σ)、LSPが主役(A_LSP > A_puls)の割合 +0.005±0.013(+0.4σ) → **割合は動きで変わらない**。
+>   42周目(PREREG46、4標本): LSPが主役の割合 +0.028±0.011(+2.6σ、基準未満、未使用Gaiaだけでは 0.000)、LSPを持つ割合 −0.003(−0.3σ)。
 >   6〜7周目の比 log(A_LSP/A_puls) も +1.6〜+2.7σ で未決着。つまり金属量なしで確かめられたのは「揺れ幅」であり、「割合」ではない。
 > **いま一番確かな新しい結果: 金属量を使わずに示せる「速く動くO型LPVほどちりが多い」(周期・明るさ・温度・距離・緯度をそろえて、3標本、円盤の星だけでも、視差の精度が高い星だけでも残る)。**
 >
@@ -133,7 +134,8 @@
 - 39(PREREG43、量は log A_LSP と V_pec): LSPの周期をそろえても +0.091±0.009(+10.1σ)→ 周期の違いのせいではない。累積121検定、|z|≥3.53。
 - 40(PREREG44): 上の注記どおり。累積122検定、|z|≥3.53。
 - 41(PREREG45、量は log A_LSP と K−W4 を V_pec に): 像の混ざりがない星だけ・混み合いの指標で調整しても、4標本すべてで正。LSP揺れ幅 +0.110±0.009(z +12.5)、ちり +0.052±0.010(z +5.4)→ 光の混ざりのせいではない。累積124検定、|z|≥3.54。
-- コード: u45_test.py, fetch_blend_surveys.py, t44_test.py, s43_test.py, r42_test.py, q41_test.py, fetch_blend_gaiaonly.py, p40_test.py, o39_test.py, n38_test.py, m37_test.py, fetch_annflag_gaiaonly.py, l36_test.py, i33_test.py, j34_test.py, k35_test.py, fetch_kin_gaiaonly.py, h32_test.py, w21_test.py, x22_test.py, y23_test.py, z24_test.py, a25_test.py, b26_test.py, c27_test.py, d28_test.py, e29_test.py, f30_test.py, g31_test.py, fetch_rvssnr.py, fetch_gaiaonly2.py, fetch_ann_gaiaonly.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
+- 42(PREREG46、量は LSPが主役の割合・LSPを持つ割合 を V_pec に、4標本): 主役の割合 +2.6σ(未達)、持つ割合 −0.3σ(変化なし)。累積126検定、|z|≥3.54。
+- コード: v46_test.py, u45_test.py, fetch_blend_surveys.py, t44_test.py, s43_test.py, r42_test.py, q41_test.py, fetch_blend_gaiaonly.py, p40_test.py, o39_test.py, n38_test.py, m37_test.py, fetch_annflag_gaiaonly.py, l36_test.py, i33_test.py, j34_test.py, k35_test.py, fetch_kin_gaiaonly.py, h32_test.py, w21_test.py, x22_test.py, y23_test.py, z24_test.py, a25_test.py, b26_test.py, c27_test.py, d28_test.py, e29_test.py, f30_test.py, g31_test.py, fetch_rvssnr.py, fetch_gaiaonly2.py, fetch_ann_gaiaonly.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
 
 ## 宿題(優先順)
 0a. **(新、最優先)ちりと動きの関係の正体**: 動きが「質量」を表しているのか(Tcの有無、[C/N]、周期-光度での位置)、それとも銀河のふくらみ・厚い円盤の別の集団なのか。DR19だけゼロの理由。先行研究の本文確認(Tc Miraの論文群)。
@@ -180,7 +182,8 @@
 旧更新20: 06:27 UTC
 旧更新21: 06:28 UTC
 旧更新22: 06:30 UTC
-最終更新: 06:34 UTC
+旧更新23: 06:34 UTC
+最終更新: 06:36 UTC
 
 
 ## 番号の対応表と訂正(06:22 UTC、版4スレッドの指摘を受けて)
@@ -228,6 +231,7 @@ Q1 **log10 A_LSP** を V_pec に回帰(+0.0919 ± 0.0090、+10.2σ、n 3,063)と
 | 33 | PREREG37.md | ANN F1 で log A_LSP、K−W4、K−W4 と V_pec |
 | 34 | PREREG38.md | log A_LSP と V_pec、log(A_LSP/A_puls) と V_pec(未使用Gaiaだけ) |
 | 35 | PREREG39.md | K−W4 と V_pec、ϖ/σ>10 |
+| 42 | PREREG46.md | LSPが主役の割合・LSPを持つ割合 と V_pec、4標本 |
 | 41 | PREREG45.md | log A_LSP と K−W4 を V_pec に、像の混ざりがない星だけ、4標本 |
 | 40 | PREREG44.md | log A_LSP と V_pec、4標本、すべての調整つき |
 | 39 | PREREG43.md | log A_LSP と V_pec、LSP周期をそろえて(未使用Gaiaだけ) |

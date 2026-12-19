@@ -847,3 +847,13 @@ Clean stars (ipd_frac_multi_peak = 0) with log10(phot_bp_rp_excess_factor) contr
 Reading: neither kinematic relation is produced by blended light; both keep their size among stars with a single clean
 image, and all four samples now agree in sign for both quantities. Scope note above (catalogue entry; amplitude ≠ fraction)
 still applies.
+
+## PREREG46.md — cycle 42: the paper's main quantity (LSP-dominant fraction) vs kinematics, four samples (frozen d104c68, 06:32:21 UTC; sha256 in freeze file). Bar |z| >= 3.54
+| quantity | GALAH | DR19 | APOGEE | Gaia-only | combined | verdict |
+|---|---|---|---|---|---|---|
+| D46a LSP-dominant (0/1) on V_pec | +0.040 (+1.3, n 541) | +0.113 (+3.3, n 635) | +0.039 (+2.1, n 1,525) | +0.000 (0.0, n 4,734) | +0.028 ± 0.011, z +2.6 | inconclusive |
+| D46b LSP present (0/1) on V_pec | −0.031 (−1.0) | +0.052 (+1.7) | +0.006 (+0.3) | −0.017 (−1.1) | −0.003 ± 0.010, z −0.3 | NO CHANGE |
+Reading: without any metallicity, the paper's main quantity (LSP-dominant fraction) shows at most a weak rise with kinematics
+(+2.6σ, below the bar; none in the untouched Gaia-only stars), while the LSP AMPLITUDE rises strongly (+15.4σ, cycle 40). So
+the metallicity-free evidence supports a population effect on LSP amplitude, not clearly on the dominant fraction — in line
+with lsp-entry's finding that the fraction effect nearly vanishes when counted without the catalogue.
