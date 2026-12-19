@@ -490,3 +490,18 @@ that is metallicity is unsettled: ANN metallicity alone explains only about a qu
 the difference is not significant (−1.9σ) because the bootstrap error is large. Either age/mass along with kinematics drives
 dust, or ANN slopes are attenuated; this test cannot separate them. Status of "low metallicity → more dust": **weak candidate**.
 Status of "kinematically hot O-rich LPVs are dustier": robust in 2 of 3 surveys (+4.97σ), cause open.
+
+## PREREG22.md — cycle 18: untouched Gaia-only O-rich LPVs, RVS MatisseGauguin strict [M/H] (frozen 2335a6f, 05:15:07 UTC). Bar |z| >= 3.43
+Sample: Gaia DR4 LPV score ≥ 3, Gaia O-rich, strict RVS [M/H], ϖ/σ > 5, |b| > 5°, none of the 7,176 previously used stars,
+M_Ks < −4.5: 5,179 stars (2MASS/AllWISE fetched by async upload in chunks, code/fetch_gaiaonly2.py, because the planned sync
+upload timed out; the joins and columns are as pre-registered).
+| test | slope | z | half l<180 | half l≥180 | verdict |
+|---|---|---|---|---|---|
+| X1 K−W4 | −0.145 ± 0.036 (n 4,322) | −4.0 | −0.215 ± 0.060 (−3.5) | −0.078 ± 0.039 (−2.0) | REPLICATED IN AN UNTOUCHED SAMPLE |
+| X2 log A_LSP | −0.282 ± 0.026 (n 3,120) | −10.7 | −8.7 | −6.6 | REPLICATED |
+| X3 log A_puls | −0.194 ± 0.020 (n 4,250) | −9.5 | −7.5 | −6.2 | REPLICATED |
+**Caveat that controls the reading:** this pre-registration was written before lsp-gc showed that the MatisseGauguin RVS
+values read LSP stars low inside clusters; ANN (cycle 19) does not, and on ANN the pulsation-amplitude trend vanishes in the
+survey samples. So cycle 18 shows that the RVS-MG trends replicate in untouched stars, i.e. they are not a sample-selection
+accident; it does NOT show they are free of the MG readout bias. The dust slope here (−0.145) is close to the ANN slope in the
+survey samples (−0.128), much smaller than the XP slope (−0.6).
