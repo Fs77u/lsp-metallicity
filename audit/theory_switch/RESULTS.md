@@ -683,3 +683,14 @@ O-rich long-period variables carry more 22-µm dust excess; it is seen in three 
 (unexplained).** Direction is consistent with a lower-mass (no third dredge-up) population being dustier at fixed period
 (Tc-poor vs Tc-rich Miras, abstract level). Not checked: full literature, whether V_pec is tracing mass or something else
 (e.g. a bulge/thick-disc mix of different initial composition), DR19's null.
+
+## PREREG36.md — cycle 32: Galactocentric annulus 6 < R < 11 kpc (frozen 2b4c16d, 06:11:48 UTC). Bar |z| >= 3.51
+| sample | V_pec coef in annulus (period incl.) | R ≤ 6 kpc (descriptive) | n inner / annulus / outer |
+|---|---|---|---|
+| GALAH | +0.028 ± 0.032 (+0.9) | +0.041 (+2.5) | 341 / 312 / 48 |
+| DR19 | +0.034 ± 0.035 (+1.0) | −0.013 (−0.6) | 505 / 461 / 602 |
+| APOGEE | +0.075 ± 0.032 (+2.3) | +0.000 (0.0) | 370 / 590 / 637 |
+| Gaia-only | +0.059 ± 0.021 (+2.9) | +0.069 (+3.5) | 1,282 / 2,057 / 162 |
+N1 combined **+0.0522 ± 0.0140, z = +3.73**, 2 samples positive at p < 0.05 → **SURVIVES OUTSIDE THE INNER GALAXY**.
+Reading: the gradient is present among disc stars in the solar annulus (with DR19 now also positive there, +1.0σ), so it is
+not only a bulge/inner-Galaxy mixture. Slopes in the annulus (0.03–0.075) are similar to the full samples.

@@ -11,6 +11,7 @@
 > - 脈動の揺れと金属量: 高S/NのANNで合計 −5.4σ(GALAH −5.4、DR19 −2.9、Gaiaだけ −2.0、APOGEE 0)。27周目で値を見た後の合算なので発見扱いにはしない。
 > - **新しい結果(30〜31周目)**: 明るさ・温度・距離・銀河の緯度・**脈動周期**をそろえても、銀河の中で速く動く(古い集団の)O型LPVほど22µmのちりが多い。
 >   GALAH +2.6σ、APOGEE +4.1σ、未使用のGaiaだけ +4.6σ、合計 +5.74σ(基準3.51)。DR19 だけゼロ(未解明)。癖のない金属量(高S/NのANN)でも、astroNNの年齢でも説明できない。
+>   銀河中心から6〜11 kpcの円盤の星だけでも残る(+3.73σ、32周目)。
 >   Tc(テクネチウム)のないMira(質量が小さい)は同じ周期でちりが多い、という先行研究(要旨のみ確認)と同じ向き → 「質量の効果」の銀河規模・金属量の読み違いと無関係な裏付けの可能性。
 > - MatisseGauguin版RVSは揺れの大きい星ほど低く読む(−11σ)。16周目の「XPと一致」はこの癖のせい。XPもAPOGEE較正の癖を受け継ぐので、XPでの傾き(特にちり・脈動)は大きすぎる可能性が高い。
 
@@ -103,7 +104,8 @@
 - 29(PREREG33): astroNN年齢ではちりと動きの関係を説明できない(年齢あり +5.0σ のまま)。
 - 30(PREREG34): 未使用のGaiaだけの星で再現 +5.1σ。高S/NのANN金属量を入れても +3.0σ でほぼ変わらず。
 - 31(PREREG35): 脈動周期をそろえても残る(合計 +5.74σ)。累積109検定、|z|≥3.51。
-- コード: i33_test.py, j34_test.py, k35_test.py, fetch_kin_gaiaonly.py, h32_test.py, w21_test.py, x22_test.py, y23_test.py, z24_test.py, a25_test.py, b26_test.py, c27_test.py, d28_test.py, e29_test.py, f30_test.py, g31_test.py, fetch_rvssnr.py, fetch_gaiaonly2.py, fetch_ann_gaiaonly.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
+- 32(PREREG36): 銀河中心から6〜11 kpcの円盤の星だけでも残る(合計 +3.73σ、基準3.51)→ 銀河のふくらみの星が混ざったせいではない。累積110検定。
+- コード: l36_test.py, i33_test.py, j34_test.py, k35_test.py, fetch_kin_gaiaonly.py, h32_test.py, w21_test.py, x22_test.py, y23_test.py, z24_test.py, a25_test.py, b26_test.py, c27_test.py, d28_test.py, e29_test.py, f30_test.py, g31_test.py, fetch_rvssnr.py, fetch_gaiaonly2.py, fetch_ann_gaiaonly.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
 
 ## 宿題(優先順)
 0a. **(新、最優先)ちりと動きの関係の正体**: 動きが「質量」を表しているのか(Tcの有無、[C/N]、周期-光度での位置)、それとも銀河のふくらみ・厚い円盤の別の集団なのか。DR19だけゼロの理由。先行研究の本文確認(Tc Miraの論文群)。
@@ -139,4 +141,5 @@
 旧更新9: 06:02 UTC
 旧更新10: 06:05 UTC
 旧更新11: 06:07 UTC
-最終更新: 06:14 UTC
+旧更新12: 06:14 UTC
+最終更新: 06:16 UTC
