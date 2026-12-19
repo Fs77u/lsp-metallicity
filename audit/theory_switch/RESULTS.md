@@ -419,3 +419,23 @@ amplitude and pulsation amplitude all rise toward lower metallicity at fixed M_K
 amplitude and kinematics)." Strongest checks passed: three surveys, out-of-sample, kinematic proxy, RVS-instrumented
 metallicity, dust signal absent in the least variable stars. Not excluded: a readout bias shared by APOGEE-system and Gaia RVS
 metallicities; Gaia LPV catalogue entry selection (lsp-entry thread); literature checked at abstract level only.
+
+## How cycles 15 and 16 must be read (framing correction, at the coordinator's request)
+Cycle 15 (metallicities off the APOGEE system, no model) is the **primary** test of the readout question; it fell just short
+of the bar (RVS strict −3.3σ, GALAH −3.2σ, both with the same sign). Cycle 16 was designed AFTER that miss to rescue it; even
+though it was pre-registered before computing, choosing a model-dependent method after a failed clean test is a forking path.
+Cycle 16 is therefore a **model-dependent supplement**, not a confirmation. Status: **candidate**, not discovery.
+
+## PREREG21.md — cycle 17 (frozen 83eabd8, 05:13:44 UTC). Bar |z| >= 3.42
+| test | value | z | verdict |
+|---|---|---|---|
+| W1 K−W4, XP instrumented by GALAH [Fe/H] (GALAH O-rich, n 888, F 203) | −0.366 ± 0.113 (OLS-XP −0.437) | −3.2 | not shown (same sign, below bar) |
+| W2 log A_LSP, GALAH-instrumented (n 849, F 838) | −0.085 ± 0.034 (OLS-XP −0.177) | −2.5 | not shown |
+| W3 (XP − RVS_all) on log A_tot, holding RVS_all fixed | −0.448 ± 0.011 dex per dex | −40.7 (−11.7, −26.3, −29.8) | rule: "XP READS LARGE-AMPLITUDE STARS LOWER THAN RVS" |
+**Caveat on W3 found after the run (not anticipated in the pre-registration):** RVS_all is noisy, so holding it fixed does not
+hold the true metallicity fixed; if true metallicity and amplitude are related, the leftover true metallicity enters XP − RVS
+and produces a negative log A_tot coefficient even without any XP bias. W3 therefore cannot separate "XP amplitude bias" from
+"real metallicity–amplitude relation + RVS noise". Its verdict is recorded but should not be read as proof of a bias.
+Reading: with a third, independent metallicity system (GALAH) the dust slope keeps its sign and roughly its size (−0.37 vs
+−0.44) but stays at −3.2σ, below the strict bar. Nothing in cycles 15–17 contradicts the sign; nothing on a non-APOGEE scale
+alone reaches the bar.
