@@ -789,3 +789,12 @@ Q1 **log10 A_LSP** を V_pec に回帰(+0.0919 ± 0.0090、+10.2σ、n 3,063)と
 | 33 | PREREG37.md | ANN F1 で log A_LSP、K−W4、K−W4 と V_pec |
 | 34 | PREREG38.md | log A_LSP と V_pec、log(A_LSP/A_puls) と V_pec(未使用Gaiaだけ) |
 | 35 | PREREG39.md | K−W4 と V_pec、ϖ/σ>10 |
+
+## PREREG40.md — cycle 36: LSP share vs kinematics, untouched Gaia-only (frozen db9dc6a, 06:19:34 UTC; sha256 in manifest). Bar |z| >= 3.52
+n = 5,088 (60% have an LSP component, 41% LSP-dominant).
+| test (quantity) | V_pec coefficient (per 100 km/s) | z | verdict |
+|---|---|---|---|
+| S1 LSP presence (finite A_LSP, 0/1) | −0.013 ± 0.013 | −1.0 | inconclusive |
+| S2 LSP dominance (A_LSP > A_puls, 0/1) | +0.005 ± 0.013 | +0.4 | NO CHANGE |
+Reading: kinematically hot stars do NOT show LSPs more often; what changes with kinematics is the LSP AMPLITUDE among stars
+that have one (cycle 34, log10 A_LSP +10.2σ), together with dust (K−W4, cycles 30–35).
