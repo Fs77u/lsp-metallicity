@@ -1,0 +1,1 @@
+PREREG8.md sha256 64b4b41137a89d9ae6acce9765edc9b352eb7fb700d66663b99489747c2a4c0d  frozen 2026-12-19T04:58:52Z (before round-8 computations)

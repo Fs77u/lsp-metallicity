@@ -1,0 +1,1 @@
+PREREG5.md sha256 ff13e6ab722c8cf6b3c7932d96343320e1e1514eee6af0f7d5c52fd82357921a  frozen 2026-12-19T04:51:05Z (before round-5 computations; OC amplitudes not yet fetched)

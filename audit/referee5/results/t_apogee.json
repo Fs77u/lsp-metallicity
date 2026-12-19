@@ -1,0 +1,249 @@
+{
+ "n": 2723,
+ "beta": {
+  "n": 2723,
+  "n_lsp": 1291,
+  "beta": -0.3592033562721167,
+  "se": 0.11450141390686217,
+  "converged": true
+ },
+ "T1": {
+  "Teff>3500": {
+   "n": 2428,
+   "n_lsp": 1165,
+   "beta": -0.4742095273451118,
+   "se": 0.12766696681856612,
+   "converged": true
+  },
+  "Teff>3700": {
+   "n": 1546,
+   "n_lsp": 754,
+   "beta": -0.5309542813683827,
+   "se": 0.16215564054755535,
+   "converged": false
+  },
+  "Teff<=3500": {
+   "n": 295,
+   "n_lsp": 126,
+   "beta": 0.86509708936618,
+   "se": 0.41686858467593746,
+   "converged": false
+  }
+ },
+ "T2": {
+  "A_puls=0 (LSP-only)": {
+   "n": 585,
+   "LSP fraction": 1.0,
+   "beta": {
+    "n": 585,
+    "beta": NaN,
+    "se": NaN
+   }
+  },
+  "0<A_puls<0.01": {
+   "n": 156,
+   "LSP fraction": 0.5064102564102564,
+   "beta": {
+    "n": 156,
+    "n_lsp": 79,
+    "beta": -0.960267550368075,
+    "se": 0.6204379213903514,
+    "converged": false
+   },
+   "beta +logA_puls": {
+    "n": 156,
+    "n_lsp": 79,
+    "beta": -1.012055039165527,
+    "se": 0.6495779889432396,
+    "converged": false
+   }
+  },
+  "0.01-0.02": {
+   "n": 615,
+   "LSP fraction": 0.2894308943089431,
+   "beta": {
+    "n": 615,
+    "n_lsp": 178,
+    "beta": -1.2349512207180833,
+    "se": 0.3162729712671971,
+    "converged": false
+   },
+   "beta +logA_puls": {
+    "n": 615,
+    "n_lsp": 178,
+    "beta": -1.2789794062476743,
+    "se": 0.3188160300943452,
+    "converged": false
+   }
+  },
+  "0.02-0.03": {
+   "n": 405,
+   "LSP fraction": 0.31851851851851853,
+   "beta": {
+    "n": 405,
+    "n_lsp": 129,
+    "beta": -1.4170516734359988,
+    "se": 0.3397599782400651,
+    "converged": false
+   },
+   "beta +logA_puls": {
+    "n": 405,
+    "n_lsp": 129,
+    "beta": -1.3880152087580564,
+    "se": 0.3405622280234617,
+    "converged": false
+   }
+  },
+  ">=0.03": {
+   "n": 962,
+   "LSP fraction": 0.33264033264033266,
+   "beta": {
+    "n": 962,
+    "n_lsp": 320,
+    "beta": 0.4392520010100383,
+    "se": 0.21027982441142545,
+    "converged": false
+   },
+   "beta +logA_puls": {
+    "n": 962,
+    "n_lsp": 320,
+    "beta": -0.07222953181583855,
+    "se": 0.22882124467067166,
+    "converged": false
+   }
+  }
+ },
+ "T3": {
+  "n with / without XP": [
+   2557,
+   166
+  ],
+  "id changed DR3->DR4 among without / with XP": [
+   0,
+   0
+  ],
+  "beta without XP": {
+   "n": 166,
+   "n_lsp": 82,
+   "beta": 1.0342951991447755,
+   "se": 0.4710563935152316,
+   "converged": true
+  },
+  "excess factor fetch failed": "400 Client Error: 400 for url: https://gea.esac.esa.int/tap-server/tap/sync",
+  "KS (Bonferroni threshold 0.005 for 10 variables)": {
+   "G": {
+    "median with / without": [
+     12.544556617736816,
+     12.46883773803711
+    ],
+    "KS p": 0.5501281023025513
+   },
+   "BPRP": {
+    "median with / without": [
+     2.925985336303711,
+     2.953564167022705
+    ],
+    "KS p": 0.23405589163303375
+   },
+   "ruwe": {
+    "median with / without": [
+     1.0250351428985596,
+     1.0400458574295044
+    ],
+    "KS p": 0.009227891452610493
+   },
+   "absb": {
+    "median with / without": [
+     8.591542924912217,
+     10.087557814001539
+    ],
+    "KS p": 0.018627694121718746
+   },
+   "a_dom": {
+    "median with / without": [
+     0.02897455543279648,
+     0.03753429651260376
+    ],
+    "KS p": 0.01899330950001883
+   },
+   "phot_g_n_obs": {
+    "median with / without": [
+     658.0,
+     569.0
+    ],
+    "KS p": 1.2574005224883726e-08
+   },
+   "FE": {
+    "median with / without": [
+     -0.5511999726295471,
+     -0.5819500088691711
+    ],
+    "KS p": 0.42352716522666123
+   },
+   "TEFF": {
+    "median with / without": [
+     3728.601806640625,
+     3694.8955078125
+    ],
+    "KS p": 0.007633608300238848
+   },
+   "MKs": {
+    "median with / without": [
+     -6.987875918281283,
+     -6.85225893550808
+    ],
+    "KS p": 0.3204324480292336
+   }
+  },
+  "top 1% |DFBETA|: n, overlap with no-XP stars": [
+   27,
+   5
+  ],
+  "top 1%: LSP fraction, median FE, median TEFF": [
+   0.25925925925925924,
+   -1.750599980354309,
+   4180.71142578125
+  ],
+  "beta without top 1%": {
+   "n": 2696,
+   "n_lsp": 1284,
+   "beta": -0.5139226653925862,
+   "se": 0.12334860968342916,
+   "converged": true
+  },
+  "beta without top 1% and without no-XP stars": {
+   "n": 2535,
+   "n_lsp": 1203,
+   "beta": -0.609439063202708,
+   "se": 0.12787732233903776,
+   "converged": true
+  }
+ },
+ "T4": {
+  "APOGEE-GALAH overlap": 43,
+  "APOGEE without GALAH stars": {
+   "n": 2680,
+   "n_lsp": 1266,
+   "beta": -0.31957787800213255,
+   "se": 0.11756940952562889,
+   "converged": true
+  }
+ },
+ "Eq10 on >=2-period stars": {
+  "beta": {
+   "n": 1842,
+   "n_lsp": 856,
+   "beta": -0.36650072270243567,
+   "se": 0.14060303499251495,
+   "converged": false
+  },
+  "+Teff": {
+   "n": 1842,
+   "n_lsp": 856,
+   "beta": -0.1364391830791278,
+   "se": 0.19812377001670944,
+   "converged": false
+  }
+ },
+ "sd FE": 0.34716089702578795
+}

@@ -1,0 +1,25 @@
+{
+ "n giants": 10487,
+ "LPV score>=3 fraction": 0.15037665681319728,
+ "beta_entry (score>=3)": {
+  "n": 10487,
+  "n_lsp": 1577,
+  "beta": -0.6864031943431546,
+  "se": 0.058501625506864996,
+  "converged": false
+ },
+ "beta_entry (any score)": {
+  "n": 10487,
+  "n_lsp": 4683,
+  "beta": -0.7023381214793839,
+  "se": 0.05264437592505736,
+  "converged": true
+ },
+ "beta_entry, Teff>3500": {
+  "n": 10235,
+  "n_lsp": 1436,
+  "beta": -0.6985741094875773,
+  "se": 0.060804363175975214,
+  "converged": true
+ }
+}

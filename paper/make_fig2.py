@@ -26,9 +26,9 @@ a = ax[2]
 items = [("[Fe/H] APOGEE, all stars", r.loc["T1 main FE_H", "FE_H"], r.loc["T1 main FE_H", "FE_H_se"], B),
          ("[Fe/H] APOGEE, stars with XP", r.loc["T1 same stars FE_H (xgb subset)", "FE_H"], r.loc["T1 same stars FE_H (xgb subset)", "FE_H_se"], B),
          ("[M/H] XP, same stars", r.loc["T1 same stars XGBoost", "mh_xgboost"], r.loc["T1 same stars XGBoost", "mh_xgboost_se"], O),
-         ("$b_\\mathrm{O}$ [O/Fe] (App. D)", r.loc["T2 main", "O_FE"], r.loc["T2 main", "O_FE_se"], INK2),
-         ("$b_\\mathrm{Mg}$ [Mg/Fe] (App. D)", r.loc["T2 main", "MG_FE"], r.loc["T2 main", "MG_FE_se"], INK2),
-         ("$b_\\mathrm{O}-b_\\mathrm{Mg}$ (App. D)", r.loc["T2 main", "Delta"], r.loc["T2 main", "Delta_se"], INK)]
+         ("$b_\\mathrm{O}$ [O/Fe] (App. E)", r.loc["T2 main", "O_FE"], r.loc["T2 main", "O_FE_se"], INK2),
+         ("$b_\\mathrm{Mg}$ [Mg/Fe] (App. E)", r.loc["T2 main", "MG_FE"], r.loc["T2 main", "MG_FE_se"], INK2),
+         ("$b_\\mathrm{O}-b_\\mathrm{Mg}$ (App. E)", r.loc["T2 main", "Delta"], r.loc["T2 main", "Delta_se"], INK)]
 for i, (lab, v, e_, col) in enumerate(items[::-1]):
     a.errorbar(v, i, xerr=2 * e_, fmt="o", color=col, ms=5, lw=1.5)
 a.set_yticks(range(len(items))); a.set_yticklabels([t[0] for t in items[::-1]], fontsize=7)

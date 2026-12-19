@@ -1,0 +1,1 @@
+PREREG12.md sha256 88bc7202f53532e3202f83ed203cb6be1ef3ee127afe8a3e951f41e8beff8b67  frozen 2026-12-19T05:04:56Z (before round-12 computations)

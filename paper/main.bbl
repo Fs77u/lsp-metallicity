@@ -1,4 +1,4 @@
-\begin{thebibliography}{61}
+\begin{thebibliography}{66}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{{Abdurro'uf} {et~al.}(2022)}]{Abdurrouf2022}
@@ -153,6 +153,9 @@ Saio, H., Wood, P.~R., Takayama, M., \& Ita, Y. 2015, MNRAS, 452, 3863
 \bibitem[{{Planck Collaboration} {et~al.}(2014)}]{Planck2014}
 {Planck Collaboration}, Abergel, A., {et~al.} 2014, A\&A, 571, A11
 
+\bibitem[{{Recio-Blanco} {et~al.}(2023)}]{RecioBlanco2023}
+{Recio-Blanco}, A. {et~al.} 2023, A\&A, 674, A29
+
 \bibitem[{{Rosales-Guzm{\'a}n} {et~al.}(2024)}]{RosalesGuzman2024}
 {Rosales-Guzm{\'a}n}, A. {et~al.} 2024, A\&A, 688, A124
 
@@ -209,5 +212,18 @@ Wood, P.~R. {et~al.} 1999, in Asymptotic Giant Branch Stars, IAU Symp. 191, ed.
 
 \bibitem[{Wood \& Nicholls(2009)}]{Wood2009}
 Wood, P.~R. \& Nicholls, C.~P. 2009, ApJ, 707, 573
+
+
+\bibitem[{J{\"o}nsson {et~al.}(2020)}]{Jonsson2020}
+J{\"o}nsson, H. {et~al.} 2020, AJ, 160, 120
+
+\bibitem[{McDonald \& Trabucchi(2019)}]{McDonaldTrabucchi2019}
+McDonald, I., \& Trabucchi, M. 2019, MNRAS, 484, 4678
+
+\bibitem[{M{\'e}sz{\'a}ros {et~al.}(2020)}]{Meszaros2020}
+M{\'e}sz{\'a}ros, S. {et~al.} 2020, MNRAS, 492, 1641
+
+\bibitem[{Zhang {et~al.}(2023)Zhang, Green, \& Rix}]{Zhang2023}
+Zhang, X., Green, G.~M., \& Rix, H.-W. 2023, MNRAS, 524, 1855
 
 \end{thebibliography}

@@ -1,0 +1,58 @@
+{
+ "note": "EXPLORATORY, after round 11; not pre-registered",
+ "base (LMC+SMC, col0, logP)": {
+  "n": 1301,
+  "b": -0.35,
+  "se": 0.025
+ },
+ "+ TEFF, LOGG (ASPCAP)": {
+  "n": 1301,
+  "b": -0.412,
+  "se": 0.023
+ },
+ "+ [C/Fe], [O/Fe]": {
+  "n": 1274,
+  "b": -0.333,
+  "se": 0.023
+ },
+ "+ C/O proxy only": {
+  "n": 1274,
+  "b": -0.328,
+  "se": 0.021
+ },
+ "C/O < -0.1 only (clearly O-rich)": {
+  "n": 705,
+  "b": -0.448,
+  "se": 0.031
+ },
+ "A_puls < 0.05 (SRs)": {
+  "n": 585,
+  "b": -0.22,
+  "se": 0.039
+ },
+ "A_puls >= 0.05": {
+  "n": 716,
+  "b": -0.456,
+  "se": 0.045
+ },
+ "M_Ks > -7 (below TP-AGB-rich range)": {
+  "n": 232,
+  "b": -0.568,
+  "se": 0.043
+ },
+ "RP amplitude instead of G": {
+  "n": 1301,
+  "b": -0.346,
+  "se": 0.024
+ },
+ "dependent = [M/H] (M_H)": {
+  "n": 1301,
+  "b": -0.396,
+  "se": 0.026
+ },
+ "MKs range": [
+  -11.799595269858838,
+  -8.127916615009308,
+  -5.697132542282343
+ ]
+}

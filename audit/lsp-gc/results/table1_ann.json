@@ -1,0 +1,199 @@
+{
+ "rows": [
+  {
+   "sample": "APOGEE DR17 (GALAH duplicates removed)",
+   "N": 2625,
+   "N_LSP": 1240,
+   "beta_survey_same_stars": {
+    "n": 2625,
+    "n_lsp": 1240,
+    "beta": -0.3085570887629474,
+    "se": 0.11995051360654828,
+    "converged": true
+   },
+   "beta_ANN": {
+    "n": 2625,
+    "n_lsp": 1240,
+    "beta": -0.5841934560441774,
+    "se": 0.13154068714148415,
+    "converged": true
+   },
+   "beta_ANN_plus_logApuls": {
+    "n": 2064,
+    "n_lsp": 679,
+    "beta": -0.48838493780956793,
+    "se": 0.1672993355413052,
+    "converged": false
+   },
+   "beta_ANN_Teff>3500": {
+    "n": 2364,
+    "n_lsp": 1131,
+    "beta": -0.6111359460798098,
+    "se": 0.1536095746183363,
+    "converged": true
+   },
+   "status": "beta_ANN: pre-registered in lsp-gc PREREG23 (combined SURVIVES rule; written after ANN \u0394Z results were known); other columns exploratory"
+  },
+  {
+   "sample": "GALAH DR4",
+   "N": 1396,
+   "N_LSP": 688,
+   "beta_survey_same_stars": {
+    "n": 1396,
+    "n_lsp": 688,
+    "beta": -0.26584288222010743,
+    "se": 0.10204022456217428,
+    "converged": false
+   },
+   "beta_ANN": {
+    "n": 1396,
+    "n_lsp": 688,
+    "beta": -0.7150300895677641,
+    "se": 0.1369080041006884,
+    "converged": false
+   },
+   "beta_ANN_plus_logApuls": {
+    "n": 1100,
+    "n_lsp": 392,
+    "beta": -0.862182949231554,
+    "se": 0.1698758527046912,
+    "converged": false
+   },
+   "beta_ANN_Teff>3500": {
+    "n": 1267,
+    "n_lsp": 624,
+    "beta": -0.7070513624015646,
+    "se": 0.1437719753993223,
+    "converged": false
+   },
+   "status": "as above"
+  },
+  {
+   "sample": "DR19 new, no flags (GALAH duplicates removed)",
+   "N": 3086,
+   "N_LSP": 1434,
+   "beta_survey_same_stars": {
+    "n": 3086,
+    "n_lsp": 1434,
+    "beta": -0.5330538224663967,
+    "se": 0.10603893237403932,
+    "converged": false
+   },
+   "beta_ANN": {
+    "n": 3086,
+    "n_lsp": 1434,
+    "beta": -0.7108611082968506,
+    "se": 0.12173828332835475,
+    "converged": false
+   },
+   "beta_ANN_plus_logApuls": {
+    "n": 2442,
+    "n_lsp": 790,
+    "beta": -0.8692807279248361,
+    "se": 0.154851942835541,
+    "converged": false
+   },
+   "beta_ANN_Teff>3500": {
+    "n": 1980,
+    "n_lsp": 928,
+    "beta": -1.0324704257942774,
+    "se": 0.15797567209035315,
+    "converged": false
+   },
+   "status": "as above"
+  },
+  {
+   "sample": "DR19 new, flag_bad and fe_h_flags applied",
+   "N": 2907,
+   "N_LSP": 1359,
+   "beta_survey_same_stars": {
+    "n": 2907,
+    "n_lsp": 1359,
+    "beta": -0.783564725623511,
+    "se": 0.12749853779665357,
+    "converged": false
+   },
+   "beta_ANN": {
+    "n": 2907,
+    "n_lsp": 1359,
+    "beta": -0.8103276455820423,
+    "se": 0.144655550235768,
+    "converged": false
+   },
+   "beta_ANN_plus_logApuls": {
+    "n": 2293,
+    "n_lsp": 745,
+    "beta": -0.9301239465040567,
+    "se": 0.18212024376116107,
+    "converged": false
+   },
+   "beta_ANN_Teff>3500": {
+    "n": 1862,
+    "n_lsp": 873,
+    "beta": -1.22344683067773,
+    "se": 0.188710483905839,
+    "converged": true
+   },
+   "status": "exploratory (not in the combination, as in v4)"
+  }
+ ],
+ "combined (APOGEE, GALAH, DR19 no-flag; duplicates once, in GALAH)": {
+  "beta_survey_same_stars": {
+   "fixed": [
+    -0.3708932913809827,
+    0.06268672543929259
+   ],
+   "random_DL": [
+    -0.3703907969158949,
+    0.08526215817746703
+   ],
+   "Q": 3.6685600856707383,
+   "k": 3,
+   "tau2": 0.009921979943381013,
+   "I2": 0.45482697480901924
+  },
+  "beta_ANN": {
+   "fixed": [
+    -0.6711222160640945,
+    0.0748229715948313
+   ],
+   "random_DL": [
+    -0.6711222160640945,
+    0.0748229715948313
+   ],
+   "Q": 0.6461349218799253,
+   "k": 3,
+   "tau2": 0.0,
+   "I2": 0.0
+  },
+  "beta_ANN_plus_logApuls": {
+   "fixed": [
+    -0.7456706634608082,
+    0.09445576880483776
+   ],
+   "random_DL": [
+    -0.7430951671132415,
+    0.12465853111777608
+   ],
+   "Q": 3.4726761140759645,
+   "k": 3,
+   "tau2": 0.019776719325452337,
+   "I2": 0.4240752853704657
+  },
+  "beta_ANN_Teff>3500": {
+   "fixed": [
+    -0.7756497110857166,
+    0.0874275976074122
+   ],
+   "random_DL": [
+    -0.7795598500860863,
+    0.12411132017665624
+   ],
+   "Q": 4.017561316076621,
+   "k": 3,
+   "tau2": 0.023206906662366647,
+   "I2": 0.5021855691419503
+  },
+  "N": 7107
+ }
+}
