@@ -1,0 +1,1 @@
+PREREG30.md sha256 eecf110ea7c7cb67df169578956ea59cc01152586fab5e5230b14a65b54f60d0  frozen 2026-12-19T05:57:24Z (before round-30 computations)

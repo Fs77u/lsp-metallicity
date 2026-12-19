@@ -284,3 +284,67 @@ biased. The MC/Milky Way difference in the size of the ASPCAP effect remains une
   0.026. Verdict **mixed** (H53 not supported within the Milky Way G range 11.1–14.1; the MC stars are fainter than this range).
 Reading: the weaker ASPCAP effect in the MC is not explained by a faintness dependence of ANN that is visible in the Milky Way;
 ANN has a large zero-point offset in the MC, so MC results that rely on ANN should be treated with care.
+
+## Round 29 (PREREG29.md, frozen 05:55:35Z) — ASPCAP amplitude effect at matched luminosity
+Common range −9.0 < M_Ks < −7.5, model FE − ANN ~ col0 + log P + log A_puls (+ SMC dummy for MC), bootstrap by star.
+- Milky Way −0.51 ± 0.05 (494 stars); MC −0.08 ± 0.08 (592). Difference −0.43 ± 0.09 (z −4.7) → **DIFFER** (as predicted).
+- 0.5-mag bins: MW −0.89 ± 0.15 / −0.60 ± 0.10 / −0.43 ± 0.05; MC −0.16 ± 0.10 / +0.02 ± 0.17 / −0.22 ± 0.12.
+Reading: the weaker effect in the MC is not a luminosity mismatch. The cause stays open (metallicity of the MC stars,
+ANN zero point in the MC from round 28, or dust; not separable here).
+
+## Round 30 (PREREG30.md, frozen 05:57:24Z) — referee robustness of the within-GC offsets
+Full sample (same as rounds 18–19, new bootstrap seed): ANN −0.003 ± 0.046 (539 stars, 78 clusters), GALAH +0.006 ± 0.090
+(45, 9), APOGEE −0.009 ± 0.057 (44, 12), MatisseGauguin −0.111 ± 0.060 (523, 77); meta −0.004 ± 0.033.
+- H55 without ω Cen and M54 (57 stars removed): ANN +0.006 ± 0.041, GALAH +0.054 ± 0.072, APOGEE +0.023 ± 0.037, MG −0.092 ±
+  0.066; meta +0.020 ± 0.026. All moves < 1σ → **supported**.
+- H56 v4-like (score_lpv ≥ 3, M_GRP < −2): ANN −0.040 ± 0.044 (316, 63), GALAH +0.043 ± 0.128 (22, 6), APOGEE unchanged
+  (all 44 already pass), MG −0.128 ± 0.073 (306, 62); meta −0.023 ± 0.034 → **supported** (meta consistent with 0).
+- H57 flags_gspspec_ann: F1 (no digit 2/3) ANN **−0.089 ± 0.026** (346 stars, 54 clusters; z −3.4); F2 −0.081 ± 0.030
+  (232, 45). Prediction (move < 1σ) **FAILED**: with flag-clean ANN values the LSP stars read ~0.09 dex low inside clusters.
+- H59 overlap: ANN∩GALAH 50, ANN∩APOGEE 53, GALAH∩APOGEE 11 (all three 11) of 563/50/55 stars. Joint cluster bootstrap:
+  correlations between systems +0.15, −0.18, +0.07; meta SE 0.0326 vs 0.0331 assuming independence (ratio 0.98) →
+  **supported** (overlap does not shrink the SE).
+- H58 (descriptive) ANN − other, all cool LPVs / Teff_ANN < 3500 K: APOGEE field r 0.71 / 0.31, median +0.07 / +0.17, slope
+  on log A_puls +0.44 / +0.87; DR19 r 0.81 / 0.49, +0.05 / +0.15, +0.37 / +0.61; GALAH r 0.72 / 0.19, +0.03 / −0.32,
+  +0.04 / +0.38; XP r 0.84 / 0.25, +0.03 / +0.10, +0.30 / +0.66; GC members vs Harris r 0.65, median +0.22 (548 of 563
+  have Teff_ANN ≥ 3500 K). ANN agrees with GALAH on the amplitude trend (+0.04) but not with APOGEE/DR19/XP (+0.3 to
+  +0.44), as in round 22. Below 3500 K all agreements collapse (r 0.2–0.5).
+- Reddening for (BP−RP)_0 and M_Ks in the GC sample: one Harris (2010) E(B−V) per cluster, A_BP − A_RP = 1.34 E(B−V),
+  A_RP = 1.83 E(B−V), A_Ks = 0.36 E(B−V) (scripts/stage2_massloss/04_gc_lsp.py lines 126–128 and common.py); no
+  differential reddening.
+
+### Post hoc after round 30 (NOT pre-registered; results/explore_r30_flags.json, explore_r30_field_flags.json)
+- Stars failing F1 give ANN +0.23 ± 0.11 (170 stars, 41 clusters); they have median Teff_ANN 4,990 K versus 4,100 K for F1
+  stars (same M_Ks, same LSP share 46–47%), i.e. ANN failed on them (80% fail digit 7). The round-18 "no offset" was an
+  average of −0.09 (clean) and +0.23 (failed fits).
+- MatisseGauguin on the same F1 stars −0.079 ± 0.060; adding Teff_ANN as covariate leaves ANN F1 at −0.090 ± 0.024.
+- Field ANN LSP difference (round-18 machinery) on F1 stars: APOGEE −0.046 ± 0.011, DR19 −0.055 ± 0.011, GALAH −0.083 ±
+  0.020; on F2: −0.040, −0.042, −0.055.
+Reading: on flag-clean ANN values the within-cluster offset (−0.09 ± 0.03, where true [Fe/H] is equal) is at least as large
+as the field difference (−0.05 to −0.08). The round-19/21 argument that ANN shows a field difference with no measurement
+offset therefore does not hold for flag-clean stars: the field ANN difference is consistent with being a measurement offset.
+Caveats: digit meanings of the DR4 ANN flag not checked against documentation; GC stars are metal-poor (offset may depend
+on [Fe/H]); 54 clusters. This weakens the "independent spectroscopic confirmation" in v4.6–4.7 §5.
+- Documentation check (post hoc, 06:10Z): the DR4 GSP-Spec paper (arXiv:2612.03724, App. E, read on arXiv) does not give the
+  meaning of each digit of flags_gspspec_ann; it defines its Medium-Quality ANN sample by "flags_gspspec_ann ≠ 9",
+  says no post-processing calibration was applied to ANN, recommends the main-table parameters, and gives no cool-star
+  caveat for ANN. Digit meanings remain unchecked (DR4 documentation Sect. 16.3.4.5/25.4 not read).
+
+## Round 31 (PREREG31.md, frozen 06:09:31Z) — paper's β with flag-clean ANN
+Round-23 machinery restricted to F1 (results/round31_results_F1.json) and F2 (…_F2.json):
+- F1: GALAH, DR19 −0.68 ± 0.13 (3,021), APOGEE −0.58 ± 0.14 (2,520); combined ANN **−0.64 ± 0.08 → SURVIVES** (prediction
+  grey/FAILS was wrong). Same stars on survey scales −0.32 ± 0.07. F2: ANN −0.52 ± 0.09, survey −0.20 ± 0.07.
+- Summary (not a test): field ANN difference on F1 (IVW) −0.055 ± 0.007 minus within-GC F1 offset −0.089 ± 0.026 =
+  **+0.034 ± 0.027** (95% −0.019 to +0.088).
+Reading: β is a rescaling of the measured LSP–non-LSP metallicity difference (β ≈ ΔZ/σ²_Z), so a constant measurement
+offset for LSP stars of −0.09 dex on its own would produce β of about −0.7 with σ_Z ≈ 0.35. β surviving on ANN therefore
+does not show that the metallicity difference is real; after subtracting the within-cluster offset of the same flag-clean
+ANN values, nothing is left (+0.03 ± 0.03), with the caveat that the offset is measured in metal-poor GC giants.
+
+### Post hoc after round 31 (results/explore_r31_gcF1.json)
+- Within-GC ANN F1 offset without ω Cen/M54 −0.077 ± 0.025 (311 stars, 53 clusters); v4-like cuts −0.079 ± 0.028 (208, 44).
+- On the same F1 GC stars, GALAH +0.002 ± 0.094 (42, 8) and APOGEE +0.003 ± 0.054 (36, 10): the offset is seen in both
+  RVS pipelines (ANN −0.09, MatisseGauguin −0.08) but not, within their larger errors, in GALAH/APOGEE (1.0σ and 1.7σ from
+  −0.09). Reading: the within-cluster offset looks like a Gaia RVS property, so RVS-based field results cannot serve as
+  independent confirmation; the GALAH/DR19/APOGEE field results stand on their own scales, whose within-cluster offsets
+  (±0.05–0.09) are too uncertain to exclude a −0.05 dex measurement offset.

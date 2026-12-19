@@ -450,3 +450,19 @@ and that the round-23 β test was written after the ANN metallicity differences 
 
 **Still open.** Catalogue-entry forward model; ANN quality-flag and v4-like-selection reruns of the cluster comparison; DR4 GSP-Spec reference;
 DR4 period-search specification; latent-variable regression; human expert audit of the main numbers (recommended by the referee).
+
+---
+# Correction in version 4.11 (parallel analysis `lsp-gc/` rounds 30–31): the RVS ANN check is withdrawn
+
+Checked against `lsp-gc/results/round30_results.json` (H57) and `round31_results_F1.json`; PREREG30 frozen 05:57:24Z, PREREG31 06:09:31Z.
+- With flag-clean ANN values (`flags_gspspec_ann` without digits 2/3), LSP variables read −0.089 ± 0.026 dex low inside globular clusters
+  (346 stars, 54 clusters; pre-registered, predicted no change, prediction failed). The unflagged "no offset" (−0.003 ± 0.043, v4.5–4.10) averaged
+  this with +0.23 ± 0.11 from 170 apparently failed ANN fits (ANN T_eff ≈ 900 K too hot; post hoc). Without ω Cen/M54 or with v4-like cuts:
+  −0.08 (post hoc).
+- Field ANN LSP difference on flag-clean values: −0.055 ± 0.007 (post hoc); minus the within-cluster offset: +0.03 ± 0.03. β on flag-clean ANN
+  −0.64 ± 0.08 (pre-registered "survives"), but a constant −0.09 dex offset alone would give β ≈ −0.7, so this is not a confirmation.
+- Withdrawn from v4.5–4.10: "RVS ANN shows no within-cluster offset", "argues against a common spectroscopic bias larger than ≈0.065 dex",
+  "on the ANN scale the slope is steeper, so the APOGEE bias does not create the association". Rewritten: abstract, Sects. 4.8 (cluster
+  subsection), 5 (metallicity scale; amplitude-dependent bias), 6.1, conclusion 3, Appendix F note. RVS metallicities are now described as
+  not providing an independent check. Caveats: 54 metal-poor clusters; ANN flag-digit meanings not checked against DR4 documentation.
+- `audit/lsp-gc/` updated with rounds 28–31, MANIFEST.md and SHA256SUMS.txt (all non-data files verified).

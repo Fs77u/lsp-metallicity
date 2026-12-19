@@ -8,3 +8,5 @@ directory is later than all of them, so the timestamps rest on the session's own
 SHA-256 values. Rounds 18-19: the field ANN differences were computed (round 18) before the round-19 rule was written (post hoc); round 23
 (β on ANN) was written after the ANN metallicity differences of LSP stars were known. Input data (`data/`, 5 MB) are not copied; the fetch
 scripts in `code/` retrieve them from the Gaia archive and GALAH DR4 TAP services.
+
+Updated 2026-12-19 06:2x UTC with rounds 28-31, MANIFEST.md and SHA256SUMS.txt from the session (all files except data/ verified against SHA256SUMS.txt; data/ not copied). Round 30-31: flag-clean ANN values read LSP stars ~0.09 dex low inside clusters, which withdraws the v4.5-4.10 use of ANN as an independent check.

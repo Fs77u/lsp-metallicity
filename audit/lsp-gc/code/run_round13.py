@@ -1,5 +1,6 @@
 """Round 13 (PREREG13.md). Usage: python run_round13.py OUT.json"""
 import json, sys, runpy
+OUT = sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files/lsp-gc/results/round13_results.json"
 import numpy as np, pandas as pd
 import common as c
 import run_round2_apogee as ra
@@ -90,7 +91,7 @@ p, r_, ctl = h32["APOGEE DR17 field"], h32["DR19"], h32["GALAH (control)"]
 h32["predictions met"] = bool(p["b"] <= -0.2 and r_["b"] <= -0.15 and p["z"] <= -3 and r_["z"] <= -3 and abs(ctl["b"]) < 0.1)
 h32["DISCOVERY"] = bool(p["z"] <= -3.13 and r_["z"] <= -2 and abs(ctl["b"]) < 0.1)
 out["H32"] = h32
-json.dump(out, open(sys.argv[1], "w"), indent=1, default=float)
+json.dump(out, open(OUT, "w"), indent=1, default=float)
 def sh(r): return f"{r['b']:+.3f}±{r['se']:.3f} (n={r['n']})"
 for s in ("field", "MC"):
     print("H30", s, {k: sh(v) for k, v in h30[s].items() if isinstance(v, dict) and "b" in v}, {k: round(x, 2) for k, x in h30[s]["ratios_to_Fe"].items()})
