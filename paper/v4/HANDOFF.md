@@ -40,7 +40,7 @@
 - 探索的: GALAHでもカタログ入りの偏り(−0.69±0.06)、score別の傾き、GALAH・DR19での周期比+T_eff
 
 ## 並行スレッドの結果(参考)
-- /mnt/project-files/lsp-theory/(REPORT_ja.md、RESULTS.md、HANDOFF.md)、ブランチ claude/lsp-theory-prereg。「脈動が強い星で効果が消える」切り替え説は不支持、LSPの揺れ幅自体はどの脈動の強さでも低金属ほど大きい。版4の4.3節に探索的な補足として1文入れた
+- /mnt/project-files/lsp-theory/(REPORT_ja.md、RESULTS.md、HANDOFF.md)、ブランチ claude/lsp-theory-prereg。「脈動が強い星で効果が消える」切り替え説は不支持、LSPの揺れ幅自体はどの脈動の強さでも低金属ほど大きい。版4の4.3節に探索的な補足として1文入れた。13:26 の追加結果(GALAHの冷たい星で金属量のばらつき約0.9 dex、共通目盛りで3サーベイがそろう)も探索的として1文追加。APOGEEは版4でも同じ2,723星の再構築を使用済み
 
 ## まだ終わっていない(宿題、優先順)
 1. **APOGEEを事前登録どおりの標本で確認**(任意): 天文ライブラリの audit/samples/build_fresh.parquet(2,724星)で `python audit/referee5/t_apogee.py build_fresh.parquet h03_sample.parquet x OUT.json` を流し、プロジェクト表(2,723星)の結果と同じか確かめる。BP/RP excess factor の取得がTAPのエラーで失敗したので、列名を確かめて取り直す
