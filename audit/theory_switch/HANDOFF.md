@@ -2,6 +2,11 @@
 
 更新: 2026-12-19(作業スレッドは「トークンの消費」チャンネル。版4のファイル・ブランチには一切書き込んでいない)
 
+> **いちばん新しい結論(05:50 UTC、19周目)**: 「金属が少ないほどちりが多い」は、LSP星を低く読む癖がないと分かった
+> Gaia RVSのANN版金属量では、傾きがXPの約5分の1(−0.128±0.037、−3.43σ、基準3.434にわずかに届かず)。
+> 「低金属ほど脈動が強い」はANN版では消える(APOGEE標本は逆向き+5.5σ)。→ ちり候補は「弱い候補、大部分は金属量の読み違い」に格下げ。
+> 16周目(MatisseGauguin版RVSを道具にした補正)がXPと一致したのは、MG版の「LSP星を低く読む癖」のせいと考えるのが自然。
+
 ## 場所
 - 共有フォルダ: /mnt/project-files/lsp-theory/
   - PREREG.md(説1: 脈動で切り替わる)、PREREG2.md(説2: 年齢・質量)、凍結記録 PREREG_FREEZE.txt / PREREG2_FREEZE.txt
@@ -65,7 +70,22 @@
   3サーベイすべて有意 → APOGEE系だけの癖ではない。残る弱点はRVSも同じ向きに癖を持つ可能性と、LPVカタログ参入。累積75検定、|z|≥3.41。
 - コード: t17_test.py, g18_test.py, u19_test.py, v20_test.py、fetch_gspspec.py(Gaia DR4 ap_rvs)。
 
+## サイクル17〜19(PREREG21〜23)
+- 枠組みの訂正(調整役の指摘): 15周目(モデルなし、APOGEE系でない金属量)が本番。16周目は外れた後に選んだ方法なので補足扱い。
+- 注意: lsp-gc の結果では、Gaia RVSのMatisseGauguin版は星団内でLSP星を0.11〜0.14 dex低く読む(XPは−0.03)。ANN版は −0.003±0.043 でずれない。
+  またlsp-gc 22周目で「APOGEEは揺れが大きい星ほど金属量を低く読む(揺れ10倍で−0.45 dex、10.4σ)」が事前登録で確定。XPはAPOGEE較正なので同じ癖を受け継ぎうる。
+- 17: GALAH調査値を道具にした2SLS: K−W4 −0.366±0.113(−3.2σ)、LSP揺れ −2.5σ → 基準3.42未満。W3(XP−RVS)は−40σだがRVSの雑音で説明できてしまい、癖の証明にはならない。
+- 18(PREREG22、まだ使っていないGaiaだけのO型LPV、RVS厳格): Gaia側の5,501星は取得済み、2MASS/AllWISEとの照合を取り直し中
+  (code/fetch_gaiaonly.py、入力 inputs/gaiaonly_rvs.parquet、検定 code/x22_test.py)。MG版RVSを使うので上の癖を受け継ぐ点に注意。
+- 19(PREREG23、ANN版RVS金属量、補正なし、85c5e56): ちり K−W4 −0.128±0.037(−3.43σ、GALAH −2.3、DR19 −3.3、APOGEE −0.7)、
+  LSP揺れ −0.039±0.013(−3.0σ、APOGEEは逆向き+2.8)、脈動揺れ +0.030±0.016(+1.9σ、APOGEE +5.5)。XPとの比は0.2、0.19、−0.12。
+  ANNとXPの相関は0.68〜0.88で、ANNの雑音だけでは傾きの小ささを説明できない。累積84検定、|z|≥3.43。
+- コード: w21_test.py, x22_test.py, y23_test.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
+
 ## 宿題(優先順)
+0. **(新)運動(銀河の中の動き)を道具にした検定(10周目)を、XPではなくANN版の金属量で作り直す**: 金属量の読み違いと無関係に残る
+   唯一の証拠なので最優先。次に、APOGEE標本だけANNで符号が逆になる理由(標本の選び方、明るさ)を調べる。
+   LAMOSTなど別の独立な金属量を使う場合は、新しい接続先のホスト名を先に確認すること。
 1. **(済み)APOGEEで確認(事前登録の確認用データ)**: まだ誰もこの量を計算していない本物の検証データ。
    `python code/switch_test.py <repo>/audit --apogee build_fresh.parquet results` → results_apogee.json。
    判定は PREREG.md 4節の最後(APOGEE単独で S−W>0 を2σ以上、かつ W<0 を2σ以上なら確認)。しきい値関数 t(A_puls) は
@@ -88,4 +108,5 @@
 旧更新2: 04:25 UTC
 旧更新3: 04:44 UTC
 旧更新4: 05:07 UTC
-最終更新: 05:12 UTC
+旧更新5: 05:12 UTC
+最終更新: 05:52 UTC
