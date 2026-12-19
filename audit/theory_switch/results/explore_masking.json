@@ -1,0 +1,38 @@
+{
+ "GALAH": {
+  "kappa_sim_mean": 0.05497771864937891,
+  "kappa_sim_sd": 0.06216169793616909,
+  "P3_S_plain": {
+   "n": 409,
+   "n_lsp": 207,
+   "beta": 0.34246988012406865,
+   "se": 0.17547279131503302,
+   "converged": false
+  },
+  "P3_S_with_logApuls": {
+   "n": 409,
+   "n_lsp": 207,
+   "beta": 0.28322110840150294,
+   "se": 0.1812214556166514,
+   "converged": false
+  }
+ },
+ "DR19_noflag": {
+  "kappa_sim_mean": 0.11099405155162612,
+  "kappa_sim_sd": 0.07494318533691607,
+  "P3_S_plain": {
+   "n": 857,
+   "n_lsp": 484,
+   "beta": 0.5017331539980215,
+   "se": 0.2151509501121073,
+   "converged": true
+  },
+  "P3_S_with_logApuls": {
+   "n": 857,
+   "n_lsp": 484,
+   "beta": 0.051492827455288145,
+   "se": 0.23112477721647226,
+   "converged": true
+  }
+ }
+}
