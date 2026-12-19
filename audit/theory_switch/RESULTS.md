@@ -808,3 +808,8 @@ stars, +0.092), so blended light does not explain it.
 ## PREREG42.md — cycle 38: parallax errors and log10 A_LSP vs V_pec (frozen 28217d1, 06:22:52 UTC; sha256 in freeze file). Bar |z| >= 3.53
 Quantity: log10 A_LSP on V_pec, Gaia-only stars with ϖ/σ > 10 (n 2,827), log(ϖ/σ) controlled: **+0.1008 ± 0.0104, z +9.7 →
 NOT A PARALLAX-ERROR EFFECT**.
+
+## PREREG43.md — cycle 39: log10 A_LSP vs V_pec at fixed LSP period (frozen 9ccb60d, 06:23:46 UTC; sha256 in freeze file). Bar |z| >= 3.53
+Quantity: log10 A_LSP on V_pec with log10 P_LSP controlled (n 3,063): **+0.0905 ± 0.0089, z +10.1 → SURVIVES AT FIXED LSP
+PERIOD** (log P_LSP coefficient +0.094, +6.5σ). Descriptive with log10 P_puls instead: +0.088 ± 0.011 (+8.4σ, n 2,141).
+Reading: the LSP-amplitude–kinematics relation is not a period effect.

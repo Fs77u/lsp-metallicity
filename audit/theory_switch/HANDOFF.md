@@ -120,7 +120,8 @@
 - 36(PREREG40、未使用Gaiaだけ): LSPを持つ星の割合 −0.013±0.013(−1.0σ)、LSPが脈動より大きい星の割合 +0.005(+0.4σ)→ 速く動く星でLSPが増えるのではなく、LSPの揺れ幅が大きくなる。累積118検定、|z|≥3.52。
 - 37(PREREG41、量は log A_LSP と V_pec): 2つ目の像の兆候がない星だけ(1,478星)・混み合いの指標で調整しても +0.096±0.012(+8.0σ)→ 光の混ざりのせいではない。累積119検定。
 - 38(PREREG42、量は log A_LSP と V_pec): 視差の精度が10倍以上の星だけ(精度も調整)で +0.101±0.010(+9.7σ)→ 視差の誤差のせいではない。累積120検定、|z|≥3.53。
-- コード: r42_test.py, q41_test.py, fetch_blend_gaiaonly.py, p40_test.py, o39_test.py, n38_test.py, m37_test.py, fetch_annflag_gaiaonly.py, l36_test.py, i33_test.py, j34_test.py, k35_test.py, fetch_kin_gaiaonly.py, h32_test.py, w21_test.py, x22_test.py, y23_test.py, z24_test.py, a25_test.py, b26_test.py, c27_test.py, d28_test.py, e29_test.py, f30_test.py, g31_test.py, fetch_rvssnr.py, fetch_gaiaonly2.py, fetch_ann_gaiaonly.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
+- 39(PREREG43、量は log A_LSP と V_pec): LSPの周期をそろえても +0.091±0.009(+10.1σ)→ 周期の違いのせいではない。累積121検定、|z|≥3.53。
+- コード: s43_test.py, r42_test.py, q41_test.py, fetch_blend_gaiaonly.py, p40_test.py, o39_test.py, n38_test.py, m37_test.py, fetch_annflag_gaiaonly.py, l36_test.py, i33_test.py, j34_test.py, k35_test.py, fetch_kin_gaiaonly.py, h32_test.py, w21_test.py, x22_test.py, y23_test.py, z24_test.py, a25_test.py, b26_test.py, c27_test.py, d28_test.py, e29_test.py, f30_test.py, g31_test.py, fetch_rvssnr.py, fetch_gaiaonly2.py, fetch_ann_gaiaonly.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
 
 ## 宿題(優先順)
 0a. **(新、最優先)ちりと動きの関係の正体**: 動きが「質量」を表しているのか(Tcの有無、[C/N]、周期-光度での位置)、それとも銀河のふくらみ・厚い円盤の別の集団なのか。DR19だけゼロの理由。先行研究の本文確認(Tc Miraの論文群)。
@@ -164,7 +165,8 @@
 旧更新17: 06:23 UTC
 旧更新18: 06:24 UTC
 旧更新19: 06:26 UTC
-最終更新: 06:27 UTC
+旧更新20: 06:27 UTC
+最終更新: 06:28 UTC
 
 
 ## 番号の対応表と訂正(06:22 UTC、版4スレッドの指摘を受けて)
@@ -212,6 +214,7 @@ Q1 **log10 A_LSP** を V_pec に回帰(+0.0919 ± 0.0090、+10.2σ、n 3,063)と
 | 33 | PREREG37.md | ANN F1 で log A_LSP、K−W4、K−W4 と V_pec |
 | 34 | PREREG38.md | log A_LSP と V_pec、log(A_LSP/A_puls) と V_pec(未使用Gaiaだけ) |
 | 35 | PREREG39.md | K−W4 と V_pec、ϖ/σ>10 |
+| 39 | PREREG43.md | log A_LSP と V_pec、LSP周期をそろえて(未使用Gaiaだけ) |
 | 38 | PREREG42.md | log A_LSP と V_pec、ϖ/σ>10(未使用Gaiaだけ) |
 | 37 | PREREG41.md | log A_LSP と V_pec、混ざりのない星だけ(未使用Gaiaだけ) |
 | 36 | PREREG40.md | LSPを持つ割合・LSP優勢の割合 と V_pec(未使用Gaiaだけ) |
