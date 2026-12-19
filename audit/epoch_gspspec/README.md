@@ -18,7 +18,7 @@ Gaia Collaboration 2026, arXiv:2612.04247), implying it can be applied to LSP st
   mentions long-period variables or Miras.
 - Server-side joins: 6,403 sources in `vari_rrlyrae`, 3,140 in `vari_cepheid`
   (29 in both), 262 others. Of those, 15 are in `vari_long_period_variable`
-  (out of ~2 million DR4 LPVs).
+  (a negligible fraction of the DR4 LPV catalogue).
 - The referee's other DR4 product, TGE, is real (`total_galactic_extinction_map`),
   but it is a **2-D** map of the total extinction along each line of sight
   (foreground to extragalactic objects), not a 3-D map; it cannot replace a
