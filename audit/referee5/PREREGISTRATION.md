@@ -111,3 +111,37 @@ Report mean spurious β and its spread.
 ### T16. Manski-type bounds on the parent-population slope (GALAH bright cool giants of x_galah_entry.py): entrants keep their
 lsp_dom label from the GALAH sample; non-entrants set to (i) all 0, (ii) all 1, (iii) 1 for [Fe/H] above the median and 0 below,
 (iv) the reverse. Report β for each.
+
+---
+## Addendum 5 (written 2026-12-19 ~07:06 UTC, before T17-T18 were computed; nothing of T17/T18 has been fitted)
+Requested by the adversarial re-review of v4.11 (priorities 2 and 4). Same samples as Table 1: APOGEE 2,723 (apogee_from_project,
+base_cuts, score_lpv>=3), GALAH 1,399 (h03_sample + galah_lpv arrays), DR19 new stars 3,112 flag-free / 2,927 with flags
+(dr19_new_noflag_with_aspcap + lpv_cache_v10). Fixed M_Ks grid as in Table 1. Structural checks done before writing (no fits):
+DR19 flagged = 185 (flag_bad 176, fe_h_flags != 0 14; fe_h_flags values 512, 768); XP available for 95% of unflagged and 92% of
+flagged DR19 stars.
+
+### T17. Probabilistic LSP classification (uncertainty of the dominant-period class)
+For each star, the Fourier fundamentals (periods P_j, G semi-amplitudes A_j) are perturbed independently, log-normally:
+A_j × exp(N(0, s_A)), P_j × exp(N(0, s_P)). In each realisation the dominant period is the largest perturbed amplitude and y = 1
+if it satisfies Eq. 10 (A<0.35, A<1e-7 P^2.5). Primary setting s_A = 0.2, s_P = 0.1; sensitivity s_A ∈ {0.1, 0.3}, s_P = 0.05.
+M = 200 realisations per setting and survey (seed 17). Stars whose unperturbed recomputed class differs from lsp_dom are counted and
+kept with lsp_dom as the unperturbed label (reported).
+Outputs per survey: (a) multiple-imputation β: mean over realisations, Rubin variance = mean(se^2) + (1+1/M) var(β);
+(b) soft-label fit: p_i = fraction of realisations with y=1, fractional-response logit (same design), CR1 sandwich SE by star;
+(c) fraction of stars with 0.05 < p_i < 0.95; (d) IVW and DerSimonian–Laird/Hartung–Knapp combination of (a) over the three surveys
+(DR19 with flags = pre-registered sample; also flag-free).
+Criterion (stated before computing): for APOGEE and for the pre-registered random-effects combination, the result is called
+"stable" if the primary-setting (a) estimate is within 25% of the label-based β and its 95% interval excludes zero, "attenuated" if it
+moves more than 25% towards zero, "strengthened" if more than 25% away from zero. Prediction: attenuated (most of the signal sits
+near the boundary, T11).
+
+### T18. Sensitivity of DR19 to the quality-flag choice
+(a) β for: no flags; flag_bad only; fe_h_flags only; both (pre-registered). (b) Do the flags mark bad metallicities? Robust scatter
+(1.4826 × MAD) of [Fe/H]_DR19 − XP for flagged vs unflagged stars, within T_eff bins (3200–3500, 3500–3800, 3800–4500 K), and
+overall after removing the median per bin. Rule fixed now: ratio flagged/unflagged > 1.5 → "flags mark bad [Fe/H]; the flagged
+(pre-registered) DR19 value is preferred"; < 1.2 → "flags do not mark bad [Fe/H]; the flag-free value is preferred"; otherwise
+"undecided". Same for the median offset (|Δmedian| > 0.15 dex counts as marking bad [Fe/H]). (c) β for the flag-free sample with the
+flagged stars' [Fe/H] replaced by XP + (median DR19−XP offset of unflagged stars in the same T_eff bin); stars without XP dropped.
+(d) β for flag-free with LSP × flagged interaction reported (repeat of the +1.14 test on this sample). (e) Leave-one-flag-value-out:
+β when only flag_bad stars with T_eff < 3500 K, or only those ≥ 3500 K, are removed.
+All results reported whatever the outcome; T17-T18 are exploratory relative to the original APOGEE pre-registration.
