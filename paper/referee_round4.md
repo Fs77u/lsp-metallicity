@@ -18,7 +18,9 @@ TODO-APOGEE-STATUS
 unresolved alternatives. New: GALAH and DR19 cross-calibration with XP (below, R3-3).
 
 **R1-2 (MC and bulge).** [fixed/partly]
-- The "same 588 stars, I and G slopes agree" statement of the v3 response had no number in the paper. TODO-588.
+- The "same 588 stars, I and G slopes agree" statement of the v3 response had no number in the paper. v4 gives them (Sect. 6.3):
+  +0.01 ± 0.05 (I) and +0.05 ± 0.04 (G) at fixed M_Ks, +0.15 ± 0.05 and +0.15 ± 0.04 at fixed ΔK (`audit/bulge_band/REPORT.md`).
+  In this subsample the fixed-M_Ks slope is consistent with zero, not with the field sign; the paper now says so.
 - The v1 sentence that the detection-corrected Galactic slopes (−0.8 to −1.8) predict SMC/LMC odds ratios of 1.3–2.1 and are
   disfavoured is restored (Sect. 4.5), and the detection-corrected values are no longer used anywhere (Sects. 4.5, 6.1,
   Conclusion 3, Fig. 4).
@@ -68,8 +70,9 @@ cited: we did not re-verify their bibliographic details in this round. [open]
 **R2-3 (visit test).** [fixed] "Wrong sign" is removed. Sect. 4.8 now says that the phase-sampling bias has the sign of the
 effect but is ~1e−4 dex, and that the (S/N)²-weighted mean phase and an ASPCAP-based check were not computed. [open: these two]
 
-**R2-4 (carbon stars, score).** [partly] Carbon-star removal in the XP wide sample and the bulge, score_lpv splits for GALAH and
-DR19, and RV-period LSP classification for score 4: [open].
+**R2-4 (carbon stars, score).** [partly] score_lpv splits for GALAH (score 3: −0.35 ± 0.13; score 4: −0.16 ± 0.16) and DR19
+(−0.55 ± 0.13; −0.41 ± 0.19) are added (exploratory, `x_score.py`); score 4 is shallower in every survey but negative. Carbon-star
+removal in the XP wide sample and the bulge, and RV-period LSP classification for score 4: [open].
 
 **R2-5 (mass, MC depth, bulge, harmonics).** [fixed] The A2/A1 difference is now given as 0.095 ± 0.016 (0.386 − 0.291; the v3
 response wrote +0.090, a rounding of an earlier value). The bulge DR4/OGLE factor-of-three difference is stated as not understood,
@@ -114,7 +117,7 @@ with possible causes. Field mass indicator and MC amplitude under M_K vs ΔK: [o
 **3.1 Catalogue-entry bias (β_entry = −0.94 ± 0.08) and A_puls = 0.02.** [partly/open] We agree that this is the most serious
 problem, and the abstract and conclusions now say so. The test the referee asks for (LSP rate of all bright giants from external
 photometry such as ASAS-SN, ZTF or OGLE, independent of DR4 catalogue entry) was not possible in this round and is the first item of
-the open list. What v4 adds: (i) non-cumulative bins of the dominant amplitude with the null (R1-4); (ii) non-cumulative bins of
+the open list. What v4 adds: (o) the entry slope is reproduced in GALAH (exploratory: −0.69 ± 0.06 for 10,487 bright cool giants; `audit/referee5/x_galah_entry.py`), so it is not an APOGEE artefact; (i) non-cumulative bins of the dominant amplitude with the null (R1-4); (ii) non-cumulative bins of
 the pulsation amplitude A_puls (T2): GALAH −0.86 ± 0.22, DR19 −1.58 ± 0.27 at 0.01–0.02 mag; −0.43 ± 0.31 and −1.93 ± 0.37 at
 0.02–0.03 mag; +0.27 ± 0.19 and +0.14 ± 0.23 at ≥ 0.03 mag; TODO-APO-T2. The sign change near 0.03 mag is seen in every survey.
 Within a fixed A_puls bin "LSP dominant" means "LSP amplitude larger than the pulsation amplitude", so these slopes also reflect the
@@ -159,4 +162,16 @@ this distortion into the XP slopes]
 4. GC detection-efficiency correction: **open**. Full text/figure audit and reduced claims: done.
 
 ## Numbers that changed between v3 and v4
-TODO-CHANGELOG
+- Title and abstract rewritten (weaker claim; four open alternatives named).
+- APOGEE: Table 1 and the combination use the re-analysis value −0.36 ± 0.11 (2,724 stars); Sect. 4.2 quotes both this and the
+  pre-registered pipeline value −0.36 ± 0.12 (2,723 stars).
+- Combined value: duplicates counted once; N = 7,171 instead of 7,235 (β changes by < 0.01; see Table 1 notes for the status).
+- Detection-corrected slopes (−0.8 to −1.8; e^1.1 ≈ 3) removed from Sects. 4.5, 6.1, 7 and Fig. 4.
+- Fig. 4: new rows (GALAH, DR19 with and without flags, combined, f = 0.5, period ratio, XP shifted, amplitude splits, bulge DR4/OGLE,
+  GC variants, SkyMapper); selection-corrected rows removed.
+- Fig. 6: label Pawlak+2024; panel (c) removed. Fig. 7 left: [Fe/H] ≤ −1.5 and APOGEE rows added; right: GC variants added.
+- Sect. 4.3: non-cumulative dominant-amplitude bins with the null; version-4 checks (T1, T2, T4, T5, T6b); temperature contradictions;
+  −0.41 explanation; post hoc choice of the flag-free DR19 sample.
+- Appendix C: A2/A1 difference 0.095 ± 0.016.
+- Table A.1: XP vs APOGEE N = 2,541; GALAH, DR19, SkyMapper rows.
+- References: + Jönsson 2020, Mészáros 2020, McDonald & Trabucchi 2019, Zhang+2023.
