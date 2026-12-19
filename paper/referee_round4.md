@@ -309,6 +309,6 @@ the catalogue-conditional statement and gives the random-effects intervals; the 
 attributed to LSP incidence among red giants as a whole. "Weak" removed.
 
 **Other text items from the independent referee.** DFBETA corrected to −0.51 ± 0.12 (−0.56 with the original code); the "to be confirmed"
-marker replaced by "not confirmed"; Metallicity-scale paragraph in Sect. 5 (RVS GSP-Spec: combined −0.37 → −0.19 ± 0.04, exploratory).
+marker replaced by "not confirmed"; Metallicity-scale paragraph in Sect. 5 (v4.3, corrected after the parallel analysis revised its own reading): on the RVS GSP-Spec scale LSP stars are 0.075 ± 0.013 dex more metal-poor at fixed M_Ks (the earlier "halving" was dilution by GSP-Spec scatter), but GSP-Spec also reads LSP variables 0.14 ± 0.06 dex low within globular clusters, so it is not an independent confirmation. The "metallicity scale" clause was removed from the abstract.
 Reference DOIs (Jönsson 2020, Mészáros 2020, McDonald & Trabucchi 2019, Zhang 2023) and the 2026 arXiv references are not re-verified in
 this round (HANDOFF). Fig. 4 still shows the common-effect combined value (HANDOFF).
