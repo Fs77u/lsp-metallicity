@@ -345,3 +345,16 @@ Estimand paragraph.
 
 **Still open (not changed in 4.4).** Catalogue entry cannot be resolved with the present data (forward model in HANDOFF); this is stated in the
 title, abstract, Sect. 3.1 and Sect. 5.
+
+---
+# Addendum for version 4.5 (new results from the parallel globular-cluster analysis, `lsp-gc/` rounds 18–19)
+
+Version 4.5 (`lsp_metallicity_v4.5.pdf`) adds, as exploratory results from the parallel analysis (checked against
+`lsp-gc/results/round18_results.json` and `round19_results.json`; pre-registration `lsp-gc/PREREG19.md`, frozen 05:37 UTC):
+- The low within-cluster reading of LSP stars is specific to the GSP-Spec MatisseGauguin pipeline. The ANN pipeline on the same RVS spectra
+  gives −0.003 ± 0.043 (539 stars, 78 clusters; same 518 stars: ANN −0.007 ± 0.041, MG −0.112 ± 0.063, difference 1.5σ). GALAH DR4 +0.006 ± 0.082
+  (45 stars, 9 clusters) and APOGEE DR17 −0.009 ± 0.054 (44 stars, 12 clusters); combined −0.003 ± 0.031 (95%: −0.065 to +0.058), blind.
+- On ANN, field LSP stars are more metal-poor at fixed M_Ks: DR19 sample −0.067 ± 0.011 (3,086 stars, 6.0σ), GALAH −0.119 ± 0.022 (1,396, 5.5σ).
+  These field numbers are post hoc (computed before the criterion was written) and labelled so in Sect. 5.
+- Text changed in Sect. 4.4 (one sentence), Sect. 5 ("Metallicity scale") and Sect. 6.1. The reading is limited to: a common spectroscopic bias
+  larger than ≈0.065 dex is disfavoured; catalogue entry and classification are not addressed.

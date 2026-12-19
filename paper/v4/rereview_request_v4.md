@@ -20,7 +20,9 @@
 
 - 版4.4は、版4.3への再査読(表1の星の数の誤植、図4の統合値の見せ方、RVSの星団内比較の説明、要旨の目的の書き方、版番号)を直したものです。回答書の最後の節がその回答です。
 
+- 版4.5は、版4.4に並行解析の新しい結果(球状星団の中でLSP星の金属量がずれないRVSの解析方法でも、場のLSP星は金属が少ない。ただし場の数字は後付け)を探索的に加えたものです。回答書の最後の節を見てください。
+
 添付:
-- lsp_metallicity_v4.4.pdf(本文、版4.4)
+- lsp_metallicity_v4.5.pdf(本文、版4.5)
 - response_to_referees_v4.md(回答書)
 - コードと事前登録: https://github.com/Fs77u/lsp-metallicity (ブランチ claude/lsp-v4-referee5 の audit/referee5/ 以下)
