@@ -82,6 +82,7 @@ Reading: at fixed pulsation amplitude the cluster slope is not negative; the clu
 pulsation amplitudes of metal-rich cluster giants.
 
 ## Exploratory additions (not pre-registered)
+- `x_field_apuls.py` (field analogue of T7, stars with A_puls>0): GALAH −0.26 ± 0.12 → + log A_puls −0.38 ± 0.12; DR19 no flags −0.67 ± 0.13 → −1.09 ± 0.14; combined −0.45 ± 0.09 → −0.69 ± 0.09. d log A_puls/d[Fe/H] = −0.07 (GALAH), −0.36 (DR19), against +0.61 in the clusters.
 - `x_galah_entry.py`: catalogue-entry slope in GALAH, P(bright cool giant is a DR4 LPV, score>=3) ~ M_Ks bins + [Fe/H]: −0.69 ± 0.06 (10,487 giants; any score −0.70 ± 0.05; Teff>3500 −0.70 ± 0.06). The APOGEE value was −0.94 ± 0.08.
 - `x_score.py`: GALAH score 3 −0.35 ± 0.13, score 4 −0.16 ± 0.16; DR19 no flags score 3 −0.55 ± 0.13, score 4 −0.41 ± 0.19.
 - `x_ratio_teff.py` (stars with >= 2 periods): GALAH Eq.10 −0.23 ± 0.12 → +Teff −0.14 ± 0.14, period ratio −0.16 ± 0.13 → −0.08 ± 0.15; DR19 no flags Eq.10 −0.51 ± 0.13 → −0.54 ± 0.17, ratio −0.62 ± 0.14 → −1.11 ± 0.19.

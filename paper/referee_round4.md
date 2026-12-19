@@ -140,8 +140,10 @@ pulsation period, β = −0.99 ± 0.34 without and **+1.00 ± 0.45 with log A_pu
 model, which also includes the 110 stars without a pulsation period through an indicator, is quasi-separated (all of these are LSP stars by
 definition) and gives +1.05 ± 0.50 with 28% of bootstrap fits failing (formal verdict "grey"). Split at A_puls = 0.02 mag: −1.8 ± 1.0
 (45 stars) below, −0.18 ± 0.40 (239) above. At fixed pulsation amplitude the cluster slope is not negative, so the clusters do not support
-the field result; the paper (Sect. 4.7, abstract, conclusions, Figs. 4 and 7) now says so. In the field the same control leaves the slope
-negative (T2), so clusters and field behave differently at fixed pulsation amplitude. Injection–recovery correction and the score-1
+the field result; the paper (Sect. 4.7, abstract, conclusions, Figs. 4 and 7) now says so. In the field the same control makes the slope
+steeper (GALAH + DR19 stars with a pulsation period: −0.45 ± 0.09 without, −0.69 ± 0.09 with log A_puls; exploratory, `x_field_apuls.py`),
+and field pulsation amplitudes decrease with [Fe/H] (−0.07, −0.36 dex/dex) whereas cluster amplitudes increase (+0.61), so clusters and
+field behave differently at fixed pulsation amplitude. Injection–recovery correction and the score-1
 dropouts: [open].
 
 **3.4 APOGEE sign reversal below 3,500 K.** [new test] T1: GALAH −0.32 ± 0.11 (T > 3,500 K) and −0.44 ± 0.16 (T > 3,700 K);
