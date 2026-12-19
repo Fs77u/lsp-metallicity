@@ -526,3 +526,17 @@ Reading:
   slope is always negative, roughly −0.1 to −0.2 mag per dex, and never passes the bar alone. Status: weak candidate.
 - **A4:** MatisseGauguin reads larger-amplitude stars about 0.15 dex lower per dex of amplitude than ANN, consistent with the
   lsp-gc cluster finding; subject to the cycle-17 W3 caveat (pipeline noise differences can mimic it).
+
+## PREREG26.md — cycle 22: APOGEE sign flip on ANN (frozen 1d9e938, 05:55:53 UTC). Bar |z| >= 3.46
+Cut S (|b| > 5°, ϖ/σ > 5): 1,768 APOGEE stars in S, 740 not.
+| test | value | z | verdict |
+|---|---|---|---|
+| B1 log A_LSP on ANN, APOGEE in S | +0.076 ± 0.027 (n 1,152) | +2.8 | **FLIP PERSISTS** |
+| B2 log A_puls on ANN, APOGEE in S | +0.165 ± 0.028 (n 1,371) | +5.9 | **FLIP PERSISTS** |
+| B3 ANN × not-S interaction, log A_LSP | +0.100 ± 0.059 | +1.7 | not shown |
+Descriptive: not-S stars +0.155 (+2.6) and +0.250 (+4.1); GALAH and DR19 with ϖ/σ > 5 unchanged (−4.1σ, −3.6σ for log A_LSP).
+Reading: **the hypothesis failed** — the APOGEE positive sign is not caused by low-latitude or poor-parallax stars. The flip
+is a property of the APOGEE main-sample stars themselves and remains unexplained. Candidate explanations for later (not
+tested): ANN's temperature sensitivity for the coolest, most luminous APOGEE giants (the amplitude fits have no T_eff term);
+how the APOGEE target selection (2MASS colour/magnitude) picks LPVs; RVS S/N. Until it is explained, "metal-poor → larger
+LSP amplitude on ANN" holds in 3 of 4 samples (GALAH, DR19, Gaia-only), not all.

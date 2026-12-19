@@ -86,10 +86,12 @@
   ANNで換算した傾き −0.48 はANNの直接の傾き −0.13 より大きいが、差は −1.9σ で規則上「矛盾なし」。ANNを固定しても動きの効果は残る(探索的、+5σ)。
 - 21(PREREG25、18周目と同じ星をANNで): ちり −0.169±0.055(−3.1σ、未達)、LSP揺れ −0.454±0.036(−12.6σ、再現)、脈動揺れ −0.198±0.036(−5.5σ、再現)、
   MG−ANN 対 揺れ幅 −0.147±0.013(−11σ)。累積89検定、|z|≥3.45。
-- コード: w21_test.py, x22_test.py, y23_test.py, z24_test.py, a25_test.py, fetch_gaiaonly2.py, fetch_ann_gaiaonly.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
+- 22(PREREG26): 「APOGEEの逆向きは銀河面近く・距離の悪い星のせい」という仮説は外れ。|b|>5°・視差精度>5の星だけでもLSP揺れ +2.8σ、脈動揺れ +5.9σ で逆向きのまま。
+  原因は未解明(候補: ANNの温度への敏感さ、APOGEEの選び方、RVSのS/N)。累積92検定、|z|≥3.46。
+- コード: w21_test.py, x22_test.py, y23_test.py, z24_test.py, a25_test.py, b26_test.py, fetch_gaiaonly2.py, fetch_ann_gaiaonly.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
 
 ## 宿題(優先順)
-0. **(新)APOGEE標本だけANNでLSP揺れ・脈動揺れの符号が逆になる理由**を調べる(標本の選び方、明るさ、RVSのS/N)。ここが解ければ
+0. **(新)APOGEE標本だけANNでLSP揺れ・脈動揺れの符号が逆になる理由**を調べる(銀河面・視差は22周目で否定済み。残りは温度、標本の選び方、RVSのS/N)。ここが解ければ
    「LSPの揺れ幅は低金属ほど大きい」は読み違い説に対して決着する。次に、ちりと動きの関係が年齢・質量で説明できるかを
    (APOGEEの astroNN 年齢などで)確かめる。運動の検定のANN版は20周目で済み。
    LAMOSTなど別の独立な金属量を使う場合は、新しい接続先のホスト名を先に確認すること。
@@ -117,4 +119,5 @@
 旧更新4: 05:07 UTC
 旧更新5: 05:12 UTC
 旧更新6: 05:52 UTC
-最終更新: 05:57 UTC
+旧更新7: 05:57 UTC
+最終更新: 06:00 UTC
