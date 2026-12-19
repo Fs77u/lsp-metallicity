@@ -174,3 +174,19 @@ predicts (which would not need variability) — although the formal interaction 
 In stars whose only Gaia period is the LSP, dust rises with LSP amplitude (two surveys individually ≥3.6σ).
 Open alternative that none of this excludes: the metallicity READOUT itself could be lowered in strongly variable, dusty
 stars (extended atmospheres, veiling). That is cycle 4.
+
+## PREREG7.md — cycle 4: height above the plane |Z| as a spectrum-free test (frozen 6879be4, 04:37:37 UTC). Bar |z| >= 3.08
+First stage (XP [M/H] on |Z|) is strong in every outcome sample (z −13.6 … −28.5; all surveys individually < −5.8).
+| outcome | R = slope on |Z| (per kpc) | z | per-survey z | R predicted = O × F | O (slope on [M/H]) | IV = R/F | verdict |
+|---|---|---|---|---|---|---|---|
+| Y1 K−W3 (+T_eff) | +0.013 ± 0.008 | +1.6 | 2.1, 1.0, −0.1 | +0.043 | −0.416 ± 0.028 | −0.13 ± 0.08 | INCONCLUSIVE (weaker than predicted) |
+| Y2 log A_puls | +0.062 ± 0.006 | +10.1 | 3.2, 6.8, 6.9 | +0.044 | −0.305 ± 0.017 | −0.43 ± 0.05 | **REAL POPULATION EFFECT** |
+| Y3 log A_LSP | +0.059 ± 0.007 | +8.2 | 4.0, 6.1, 4.0 | +0.042 | −0.277 ± 0.016 | −0.39 ± 0.05 | **REAL POPULATION EFFECT** |
+| Y4 LSP dominance (logit) | +0.073 ± 0.036 | +2.0 | 2.3, 1.1, 0.5 | +0.084 | −0.573 ± 0.086 | −0.50 ± 0.25 | INCONCLUSIVE (matches prediction, underpowered) |
+Median |Z|: GALAH 0.95, DR19 0.70, APOGEE 0.98 kpc. n = 1,169 / 2,738 / 2,167.
+Reading: giants farther from the plane (metal-poorer, older) have larger LSP and pulsation amplitudes, by at least the amount
+the metallicity slopes predict (the IV estimates are steeper than OLS by ~2.4σ, hinting that age/mass adds). The amplitude
+results are therefore not a metallicity-readout artefact. The dust (K−W3) trend is much weaker along |Z| than its metallicity
+slope predicts — part of it may be a readout effect or masked by extinction near the plane (cycle 5).
+**Caveat found after the run:** |Z| = d·|sin b| grows with distance, and Gaia needs larger amplitudes to classify fainter
+(more distant) stars as LPVs. That selection alone could make amplitudes rise with |Z|. Cycle 5 controls distance.
