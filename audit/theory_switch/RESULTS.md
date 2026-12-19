@@ -277,3 +277,19 @@ continuum would be), and it grows tenfold from the least to the most variable th
 least variable stars is either photospheric or a little dust. Unexamined confounder: carbon stars (more common at low
 metallicity, very dusty). APOGEE already removes C-rich stars ([C/Fe]−[O/Fe] > 0.2) and shows the effect; GALAH and DR19 have
 not been cleaned yet (cycle 9).
+
+## PREREG13.md — cycle 9: carbon stars, variability, kinematics (frozen 807630f, 04:47:57 UTC). Bar |z| >= 3.32
+O-rich stars with good W4: GALAH 888 (260 removed as C-rich or without C/O), DR19 1,967 (589 removed), APOGEE 2,134.
+| test (K−W4, O-rich) | [M/H] coefficient | z | per-survey z | verdict |
+|---|---|---|---|---|
+| C1 O-rich only | −0.607 ± 0.026 mag/dex | −23.3 | −9.2, −14.9, −16.0 | **O-RICH STARS SHOW IT** |
+| C2 + log A_tot | −0.221 ± 0.029 | −7.5 | −2.3, −4.5, −6.4 | **MORE DUST PER UNIT VARIABILITY AT LOW [M/H]** |
+| (C2 log A_tot coefficient) | +0.439 ± 0.026 | +17.1 | 9.2, 9.5, 10.9 | |
+| C3 + V_pec | −0.589 ± 0.028 | −20.7 | −7.7, −12.8, −14.9 | **METALLICITY AT FIXED KINEMATICS** |
+| (descriptive) W3−W4 on [M/H] | −0.239 ± 0.015 | −16.4 | | redder dust colour at low [M/H] |
+Reading: carbon stars do not carry it. Oxygen-rich field LPVs at fixed luminosity, temperature, extinction, kinematics and even
+fixed variability amplitude show more 22-µm excess at lower metallicity. Theory for O-rich dust expects the opposite (dust needs
+Si, Al: e.g. Ferrarotti & Gail 2006; Mattsson et al. 2015), and Magellanic-Cloud samples show less O-rich dust at low Z (Sloan
+et al. 2008). Literature also finds O-rich mass-loss rates nearly independent of metallicity from half to twice solar (Goldman
+et al. 2017) and dust around metal-poor M-type stars in dwarf galaxies (Boyer et al. 2017; Jones et al. 2018). Remaining
+alternative: dust lowering the metallicity READOUT (cycle 10).
