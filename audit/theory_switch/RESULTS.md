@@ -694,3 +694,18 @@ O-rich long-period variables carry more 22-µm dust excess; it is seen in three 
 N1 combined **+0.0522 ± 0.0140, z = +3.73**, 2 samples positive at p < 0.05 → **SURVIVES OUTSIDE THE INNER GALAXY**.
 Reading: the gradient is present among disc stars in the solar annulus (with DR19 now also positive there, +1.0σ), so it is
 not only a bulge/inner-Galaxy mixture. Slopes in the annulus (0.03–0.075) are similar to the full samples.
+
+### IMPORTANT CORRECTION NOTE (06:14 UTC, from lsp-gc round 30–31 via the coordinator)
+With flag-clean ANN values (F1: no digit 2 or 3 in flags_gspspec_ann) ANN ALSO reads LSP stars ~0.09 ± 0.03 dex low inside
+globular clusters; the earlier "no offset" (−0.003) was an average of clean fits (−0.09) and failed fits (+0.23, hot ANN
+temperatures). Cycles 19–32 used ANN WITHOUT a flag cut as "a metallicity with no known LSP reading bias"; that premise is
+now broken. Consequences:
+- Cycles 19, 21, 23–28 (ANN slopes): the label "free of readout bias" is withdrawn. A constant LSP-star offset does not by
+  itself change slopes among LSP stars, but an offset that grows with amplitude would; this is not known for ANN.
+- Cycle 27's "main result confirmed in all four samples, z −14.1" is downgraded to "confirmed on ANN, which may share an
+  RVS readout bias"; it is no longer evidence against the readout objection.
+- The ANN no-flag sample includes failed fits (hot T_ANN); cycles 19–28 numbers mix good and failed fits.
+- NOT affected: cycles 20, 29–32 reduced forms (K−W4 vs kinematics), which use no metallicity; cycle 30 K2 and the
+  "metallicity does not explain it" statements used ANN as a control and are re-checked with F1 below.
+- Dust "not seen" on ANN (cycle 28): a low reading of large-amplitude/dusty stars would push the slope NEGATIVE, so a null
+  on ANN still argues against a dust–metallicity trend, but the ANN mixture of failed fits weakens it.
