@@ -736,3 +736,9 @@ amplitudes, in stars never used before — the same direction as the paper's met
 spectroscopic readout bias. It cannot separate metallicity from age/mass, and the blending-immune ratio test is not
 significant, so part of it could be light dilution in crowded fields (log d and |sin b| are controlled). This is the
 strongest readout-free support available here for the paper's population effect.
+
+## PREREG39.md — cycle 35: parallax precision (frozen 75e3fbc, 06:17:34 UTC). Bar |z| >= 3.52
+Stars with ϖ/σ > 10, log(ϖ/σ) controlled, period included: GALAH +0.035 ± 0.023 (+1.5, n 427), DR19 +0.023 ± 0.029 (+0.8,
+n 496), APOGEE +0.044 ± 0.015 (+2.9, n 1,216), Gaia-only +0.068 ± 0.013 (+5.1, n 3,300).
+R1 combined **+0.0515 ± 0.0088, z +5.83**, 2 samples positive at p < 0.05 → **NOT A PARALLAX-ERROR EFFECT**.
+All four samples now have the same sign (DR19 included).

@@ -9,7 +9,7 @@
 > 数値はほぼ不変。ただしRVSが「揺れの大きいLSP星ほど低く読む」かは未検証なので、主結果が読み違いでないとはRVSでは言えない。
 > 34周目(PREREG38、金属量を使わない主結果の確認、未使用のGaiaだけ): 速く動く星ほどLSPの揺れが大きい +0.092±0.009/100 km/s(+10.2σ)。
 > 読み違いと無関係な裏付けだが、金属量と年齢・質量は分けられず、混み合いに強い比(A_LSP/A_puls)では +1.6σ にとどまる。
-> **いま一番確かな新しい結果: 金属量を使わずに示せる「速く動くO型LPVほどちりが多い」(周期・明るさ・温度・距離・緯度をそろえて、3標本、円盤の星だけでも残る)。**
+> **いま一番確かな新しい結果: 金属量を使わずに示せる「速く動くO型LPVほどちりが多い」(周期・明るさ・温度・距離・緯度をそろえて、3標本、円盤の星だけでも、視差の精度が高い星だけでも残る)。**
 >
 > **以前の結論(06:05 UTC、27周目まで)**
 > - **「低金属ほどLSPの揺れ幅が大きい」(論文の主結果)は金属量の読み違いではない**: LSP星を読み違えないANN版RVS金属量のうちS/Nの高い半分で、
@@ -116,7 +116,8 @@
 - 32(PREREG36): 銀河中心から6〜11 kpcの円盤の星だけでも残る(合計 +3.73σ、基準3.51)→ 銀河のふくらみの星が混ざったせいではない。累積110検定。
 - 33(PREREG37): 上の注記どおり。累積113検定、|z|≥3.52。
 - 34(PREREG38): 上の注記どおり。累積115検定、|z|≥3.52。
-- コード: n38_test.py, m37_test.py, fetch_annflag_gaiaonly.py, l36_test.py, i33_test.py, j34_test.py, k35_test.py, fetch_kin_gaiaonly.py, h32_test.py, w21_test.py, x22_test.py, y23_test.py, z24_test.py, a25_test.py, b26_test.py, c27_test.py, d28_test.py, e29_test.py, f30_test.py, g31_test.py, fetch_rvssnr.py, fetch_gaiaonly2.py, fetch_ann_gaiaonly.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
+- 35(PREREG39): 視差の精度が10倍以上の星だけ(精度も調整)でも残る、合計 +5.83σ、4標本すべて同じ向き → 視差の誤差のせいではない。累積116検定。
+- コード: o39_test.py, n38_test.py, m37_test.py, fetch_annflag_gaiaonly.py, l36_test.py, i33_test.py, j34_test.py, k35_test.py, fetch_kin_gaiaonly.py, h32_test.py, w21_test.py, x22_test.py, y23_test.py, z24_test.py, a25_test.py, b26_test.py, c27_test.py, d28_test.py, e29_test.py, f30_test.py, g31_test.py, fetch_rvssnr.py, fetch_gaiaonly2.py, fetch_ann_gaiaonly.py。ANN版の値は lsp-gc/data/dr4_rvs_ann*.parquet を読み取り専用でコピー(inputs/ann_*.parquet)。
 
 ## 宿題(優先順)
 0a. **(新、最優先)ちりと動きの関係の正体**: 動きが「質量」を表しているのか(Tcの有無、[C/N]、周期-光度での位置)、それとも銀河のふくらみ・厚い円盤の別の集団なのか。DR19だけゼロの理由。先行研究の本文確認(Tc Miraの論文群)。
@@ -156,4 +157,5 @@
 旧更新13: 06:16 UTC
 旧更新14: 06:18 UTC
 旧更新15: 06:20 UTC
-最終更新: 06:21 UTC
+旧更新16: 06:21 UTC
+最終更新: 06:23 UTC
