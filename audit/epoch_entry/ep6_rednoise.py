@@ -9,7 +9,10 @@ from ep2_classify import prewhiten  # noqa: E402
 from auditlib.lspclass import eq10  # noqa: E402
 from auditlib.logit import fit_logit, design, lum_bins  # noqa: E402
 TAUS = (100.0, 300.0, 1000.0)
-T = pd.read_parquet(sys.argv[2]); NM = set(T.gaiadr3_source_id[T.score_lpv.isna()].astype("int64"))
+if __name__ == "__main__":  # importable (ep9 uses ou) without loading the table
+    T = pd.read_parquet(sys.argv[2]); NM = set(T.gaiadr3_source_id[T.score_lpv.isna()].astype("int64"))
+else:
+    NM = set()
 
 def ou(t, sigma, tau, rng):
     x = np.empty(len(t)); x[0] = rng.normal(0, sigma)
