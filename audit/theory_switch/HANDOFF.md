@@ -56,6 +56,15 @@
 - 次にやるとよいこと: 本文レベルの文献確認(McDonald+2012/2017 Tycho-Gaia、Origlia+2014、Sloan+2010)、W4だけ(光球の影響が小さい)での
   全検定の再確認、lsp-entryの参入補正後の再計算、SEDフィットでのちりの量(質量放出率)への換算。コード: o12_test.py, c13_test.py, r14_test.py, s15_test.py, q16_test.py。
 
+## サイクル13〜16(PREREG17〜20)
+- 13: 最も揺れの小さい3分の1ではK−W4の傾き +0.006±0.032(ゼロ)、最も大きい3分の1では −0.69。視差の精度が高い星だけ、|Z|<0.3kpcだけでも残る。
+- 14: R_galを道具にする検定は、第1段階(外側ほど低金属)が逆向きで検定不能(本数には数えた)。
+- 15: APOGEE系でない金属量: RVS厳格(149星)で −3.3σ(XPと同じ傾き)、GALAH調査値で −3.2σ(傾きはXPの約0.2倍)→ 合格ライン未満で「発見」を取り下げ。
+  注: XP(Andrae+2023)はAPOGEEのラベルで学習 → APOGEE系の振幅依存の測り癖(lsp-gcの報告)を共有しうる。
+- 16: RVS(フラグなし)を道具にした2SLS: K−W4 −0.69±0.06、log A_LSP −0.215±0.022、log A_puls −0.222±0.028、XPとの比 0.9〜1.1、
+  3サーベイすべて有意 → APOGEE系だけの癖ではない。残る弱点はRVSも同じ向きに癖を持つ可能性と、LPVカタログ参入。累積75検定、|z|≥3.41。
+- コード: t17_test.py, g18_test.py, u19_test.py, v20_test.py、fetch_gspspec.py(Gaia DR4 ap_rvs)。
+
 ## 宿題(優先順)
 1. **(済み)APOGEEで確認(事前登録の確認用データ)**: まだ誰もこの量を計算していない本物の検証データ。
    `python code/switch_test.py <repo>/audit --apogee build_fresh.parquet results` → results_apogee.json。
@@ -78,4 +87,5 @@
 
 旧更新2: 04:25 UTC
 旧更新3: 04:44 UTC
-最終更新: 05:07 UTC
+旧更新4: 05:07 UTC
+最終更新: 05:12 UTC

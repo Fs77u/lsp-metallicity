@@ -399,3 +399,23 @@ downgraded to "artefact" (U1/U2 are not "NOT SEEN"), but it is **no longer calle
 below the strict bar. For the LSP and pulsation amplitudes, strict RVS gives slopes as steep as or steeper than XP (small
 samples of hotter, cleaner stars), which does not match the report that the field amplitude trend is ~0 with RVS; the
 difference may come from the flag selection.
+
+## PREREG20.md — cycle 16: XP instrumented by Gaia RVS [M/H] (frozen 377c5c0, 05:11:48 UTC). Bar |z| >= 3.41
+| outcome | 2SLS slope (RVS instrument) | z | per-survey z | OLS XP slope, same stars | ratio | first-stage F (G/D/A) | verdict |
+|---|---|---|---|---|---|---|---|
+| V1 K−W4 (O-rich) | −0.687 ± 0.064 | −10.7 | −2.5, −6.9, −9.1 | −0.605 | 1.14 | 533 / 724 / 220 | **SURVIVES (bias-cancelled)** |
+| V2 log A_LSP | −0.215 ± 0.022 | −9.8 | −6.4, −7.1, −4.1 | −0.204 | 1.06 | 1692 / 1557 / 78 | **SURVIVES** |
+| V3 log A_puls | −0.222 ± 0.028 | −7.9 | −5.1, −6.0, −3.0 | −0.241 | 0.92 | 1763 / 1282 / 41 | **SURVIVES** |
+Reading: using Gaia RVS metallicity as an instrument for XP — which removes random noise and any bias that exists only on the
+APOGEE system — gives the same slopes as XP alone (ratios 0.9–1.1). The ~4× smaller raw RVS slopes of cycle 15 are therefore
+noise dilution in the (unflagged) RVS values, not an inflated XP slope. All three pass the discovery bar (75 tests; every survey
+individually significant). Caveat: if Gaia RVS also reads large-amplitude, dusty stars as metal-poor in the same direction,
+this test does not remove that shared part. Together with the kinematic test (cycle 10: real gradient, IV/O 0.63 [0.37, 0.90])
+the evidence favours a real metallicity dependence, with a possible readout contribution that is not dominant.
+
+## Status after 16 cycles (75 decision tests)
+Candidate finding (re-instated after cycle 16): "In Milky Way field O-rich long-period variables, 22-µm dust excess, LSP
+amplitude and pulsation amplitude all rise toward lower metallicity at fixed M_K, T_eff, extinction (and, for dust, period,
+amplitude and kinematics)." Strongest checks passed: three surveys, out-of-sample, kinematic proxy, RVS-instrumented
+metallicity, dust signal absent in the least variable stars. Not excluded: a readout bias shared by APOGEE-system and Gaia RVS
+metallicities; Gaia LPV catalogue entry selection (lsp-entry thread); literature checked at abstract level only.
