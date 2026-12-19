@@ -540,3 +540,15 @@ is a property of the APOGEE main-sample stars themselves and remains unexplained
 tested): ANN's temperature sensitivity for the coolest, most luminous APOGEE giants (the amplitude fits have no T_eff term);
 how the APOGEE target selection (2MASS colour/magnitude) picks LPVs; RVS S/N. Until it is explained, "metal-poor → larger
 LSP amplitude on ANN" holds in 3 of 4 samples (GALAH, DR19, Gaia-only), not all.
+
+## PREREG27.md — cycle 23: ANN temperature control (frozen e9b3f6f, 05:56:45 UTC). Bar |z| >= 3.46
+[M/H] slope with T_ANN (per 1000 K) in the model:
+| sample | log A_LSP on ANN [M/H] | T_ANN coef | log A_puls on ANN [M/H] | T_ANN coef |
+|---|---|---|---|---|
+| APOGEE (tests C1, C2) | +0.018 ± 0.030 (+0.6) | −0.165 (−3.5) | +0.113 ± 0.029 (+3.9) | −0.086 (−2.4) |
+| GALAH (descriptive) | −0.379 ± 0.038 (−9.9) | −1.02 (−10.4) | −0.219 ± 0.042 (−5.2) | −0.55 (−5.4) |
+| DR19 (descriptive) | −0.294 ± 0.042 (−7.0) | −0.77 (−8.3) | −0.169 ± 0.041 (−4.2) | −0.52 (−6.0) |
+Verdicts: C1 **unclear** (the APOGEE LSP flip goes away, slope ≈ 0); C2 **FLIP PERSISTS** (+3.9σ).
+Descriptive but large: in GALAH and DR19 the ANN [M/H] slope of log A_LSP becomes 4× steeper once ANN T_eff is held fixed
+(−0.092 → −0.379; −0.085 → −0.294). ANN [M/H] and T_eff come from the same spectrum fit and are correlated; part of this could
+be correlated pipeline errors rather than physics. Not a test; to be checked in independent stars (cycle 24, pre-registered).
