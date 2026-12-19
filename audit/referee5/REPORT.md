@@ -121,3 +121,24 @@ would reduce it further. `results/t9_xp_propagation.json`, script `t9_xp_propaga
 - T14 any-period −0.31 ± 0.12; dlog A_LSP/d[Fe/H] −0.16 ± 0.02; dominance | LSP & A_puls>0 −0.33 ± 0.19 (+log A_puls −0.53 ± 0.20).
 - T15 ΔK null: spurious β +0.01…+0.02 (sd 0.12) for σ = 0.05–0.20.
 - T16 GALAH entry bounds (10,487 giants, 1,399 labelled entrants): −0.76 / +0.38 (uniform fills), −6.3 / +5.3 (metallicity-dependent).
+
+## T17-T18 (pre-registered, addendum 5, commit 23eb437, pushed 07:04:02 UTC before computing; results/t17_18.json)
+Deviation: one of 200 draws (DR19 flag-free, primary setting) had a singular design (separated luminosity bin) and was skipped.
+Also: the DR19 sample "with flags" is the flag-free 3,112 minus the 185 flagged = 2,927 (label β −0.80 ± 0.13), not the 2,933 of Table 1.
+### T17 probabilistic classification (s_A=0.2, s_P=0.1, M=200; MI β ± Rubin SE / soft-label β ± CR1 SE / frac 0.05<p<0.95)
+- APOGEE: −0.340 ± 0.127 / −0.339 ± 0.100 / 0.34 (label −0.359 ± 0.115). Range over settings −0.324 to −0.359.
+- GALAH: −0.268 ± 0.113 / −0.267 ± 0.088 / 0.37 (label −0.273 ± 0.102).
+- DR19 with flags: −0.713 ± 0.141 / −0.712 ± 0.111 / 0.35 (label −0.798 ± 0.127). Range −0.664 to −0.767.
+- DR19 flag-free: −0.448 ± 0.117 / −0.447 ± 0.093 / 0.35 (label −0.548 ± 0.105). Range −0.407 to −0.495.
+- Combination with DR19 with flags: common −0.408 ± 0.072, Q 6.5, RE −0.430 ± 0.132, HK 95% (−1.02, +0.16) [labels: Q 11.2, RE −0.470, (−1.16, +0.22)].
+  With DR19 flag-free: −0.350 ± 0.068, Q 1.2, HK (−0.64, −0.06).
+- Verdict by the pre-registered rule: APOGEE "stable" (5% change, interval excludes 0); the pre-registered combination moves 9% (not
+  attenuated) but its interval includes 0, so it is not "stable" either. The prediction "attenuated" failed.
+### T18 DR19 flags
+- (a) no flags −0.548 ± 0.105 (3,112); flag_bad removed −0.815 ± 0.124 (2,936); fe_h_flags removed −0.538 ± 0.110 (3,098); both −0.798 ± 0.127 (2,927).
+- (b) DR19−XP robust scatter after per-bin median: flagged 0.184, unflagged 0.109, ratio 1.68; median offset flagged −0.079.
+  Per T_eff bin ratio: 3200–3500 1.05 (58 flagged), 3500–3800 1.22 (54), 3800–4500 1.92 (58). Verdict by rule: "flags mark bad [Fe/H];
+  flagged (pre-registered) value preferred".
+- (c) flagged [Fe/H] replaced by XP + offset: −0.633 ± 0.111 (3,097). (d) FE × flagged +0.63 ± 0.29 (β for unflagged −0.80).
+- (e) only flag_bad with T_eff<3500 removed −0.603 ± 0.107; only flag_bad with T_eff≥3500 removed −0.730 ± 0.120.
+- Flagged stars: LSP fraction 0.42, median [Fe/H] −0.99, median T_eff 3605 K (unflagged 0.47, −0.55, 3555 K).
