@@ -473,3 +473,20 @@ Reading of cycle 19:
 - The APOGEE sample behaving differently on ANN is unexplained (different selection; RVS coverage of brighter APOGEE stars).
 Only the kinematic test (cycle 10) remains free of any metallicity readout; its IV/O 0.63 was computed with XP as O and
 should be redone with ANN as O (next step, not done).
+
+## PREREG24.md — cycle 20: kinematic test on the ANN scale (frozen cde4a78, 05:45:23 UTC). Bar |z| >= 3.44
+O-rich stars with ANN [M/H] and kinematics: n 871 / 1,953 / 2,002 (GALAH / DR19 / APOGEE); ANN first stage on V_pec t = −11.9,
+−10.8, −6.6 (all used).
+| test | value | z | per survey z | verdict |
+|---|---|---|---|---|
+| Z1 K−W4 on V_pec (reduced form, no metallicity) | +0.0381 ± 0.0077 per 100 km/s | +4.97 | GALAH +3.7, DR19 −0.3, APOGEE +5.2 | **REAL** |
+| Z2 IV_ANN − O_ANN (bootstrap 300) | −0.193 ± 0.102 | −1.88 | GALAH −2.3, DR19 +1.5, APOGEE −3.5 | CONSISTENT (by the |z|<2 rule; z is −1.9) |
+Descriptive: IV on the ANN scale −0.48 (per survey −0.48, +0.05, −1.33) vs ANN OLS −0.13; IV on the XP scale −0.37 vs XP OLS
+−0.58. Exploratory (not pre-registered): K−W4 on V_pec holding ANN [M/H] fixed: +0.043 ± 0.009 (≈5σ), i.e. the kinematic
+dust gradient is not removed by ANN metallicity.
+Reading: the readout-free fact stands — **dustier O-rich LPVs are kinematically hotter** (older / thick-disk-like population)
+at fixed luminosity, temperature, extinction, distance and latitude, in GALAH and APOGEE stars (not in DR19). How much of
+that is metallicity is unsettled: ANN metallicity alone explains only about a quarter to a third of it (−0.13 vs −0.48), and
+the difference is not significant (−1.9σ) because the bootstrap error is large. Either age/mass along with kinematics drives
+dust, or ANN slopes are attenuated; this test cannot separate them. Status of "low metallicity → more dust": **weak candidate**.
+Status of "kinematically hot O-rich LPVs are dustier": robust in 2 of 3 surveys (+4.97σ), cause open.
