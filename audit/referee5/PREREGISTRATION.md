@@ -76,3 +76,24 @@ for s in {1, 0.77, 0.57} and gamma in {0, -0.23, -0.29} (dex per dex), with A_do
 (an amplitude bias acting on all variables, as measured in clusters). 200 noise draws each. Report F = beta(XP_sim) / beta(Z).
 (c) Apply 1/F to the wide-sample beta = -0.441 +- 0.016 for each (s, gamma) and report the range.
 Descriptive; no pass/fail. The text will state that this is a proxy, not a rerun of the wide sample.
+
+---
+## Addendum 3 (written 2026-12-19 ~05:10 UTC, after the "final independent re-review" of v4, before T10-T12 were computed)
+All descriptive (no pass/fail); reported whatever the outcome.
+
+### T10. Heterogeneity of the survey combination
+Inputs: Table 1 values (APOGEE −0.36±0.11, GALAH −0.27±0.10 [de-duplicated], DR19 flag-free −0.55±0.11 / pre-registered −0.82±0.13).
+Report for both sets: common-effect IVW, Cochran Q, I², DerSimonian–Laird τ² and random-effects mean with SE, Hartung–Knapp SE
+(t with k−1 df), and the 95% prediction interval for a new survey (t_{k−2}; k=3 → 1 df).
+
+### T11. Where the APOGEE signal sits relative to the Eq. 10 boundary (APOGEE 2,723 sample)
+r = A_dom / (1e-7 P_dom^2.5) for every star. (a) β with LSP_dom redefined at f = 0.5 and 0.7 (check of the published −0.09).
+(b) β comparing each r-band of LSP stars (r<0.25, 0.25–0.5, 0.5–1) against all non-LSP stars. (c) Among LSP stars at fixed M_Ks,
+regression of log10 r on [Fe/H]. (d) Fraction of stars in each r-band that have a non-LSP period with amplitude > 0.5 A_dom
+("competing pulsation"), and its regression on [Fe/H].
+
+### T12. Luminosity coordinate and metallicity coupling (APOGEE 2,723 sample)
+(a) M_Ks bins of width 0.15, 0.25, 0.5 mag on the fixed grid, and the 0.25 grid shifted by 0.125 mag.
+(b) ΔK = M_Ks − (Z0 + s [Fe/H]) bins (0.25 mag), s ∈ {0, −0.3, −0.62, −0.9}, Z0 = −6.92.
+(c) Error propagation: add Gaussian noise σ ∈ {0.05, 0.10} dex to [Fe/H] (200 draws), used either in the covariate only (M_Ks bins)
+or in both the covariate and ΔK (s = −0.62); report the mean β and the ratio to the noise-free value.
