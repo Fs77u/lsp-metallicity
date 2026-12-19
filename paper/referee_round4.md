@@ -369,3 +369,15 @@ Checked against `lsp-gc/results/round21_results.json` (as summarised in RESULTS.
   (blind, 10.4σ), −0.39 ± 0.02 in the APOGEE field sample, −0.17 ± 0.05 in the Magellanic Clouds; within globular clusters APOGEE −0.32 ± 0.17,
   ANN +0.13 ± 0.09. Added to Sect. 5 ("Amplitude-dependent metallicity bias"), the abstract, conclusion 3 and the caveat on LSP amplitudes in
   Sect. 6. β has not yet been recomputed with the amplitude controlled or on ANN (first item in HANDOFF).
+
+---
+# Addendum for version 4.7 (parallel analysis `lsp-gc/` round 23, pre-registered: PREREG23 frozen 05:43:55 UTC)
+
+Checked against `lsp-gc/results/round23_results.json`. The paper's β recomputed with Gaia RVS GSP-Spec ANN metallicities for the same stars:
+GALAH −0.72 ± 0.14 (1,396; survey −0.27), DR19 flag-free −0.71 ± 0.12 (3,086; survey −0.53), APOGEE without GALAH stars −0.58 ± 0.13
+(2,625; survey −0.31); combined −0.67 ± 0.08 (8.9σ, χ² = 0.6) against −0.37 ± 0.06. Pre-registered verdict "survives". APOGEE + log A_puls:
+ASPCAP −0.63 ± 0.16, ANN −0.49 ± 0.17 (2,064). Added to Sect. 5, abstract and conclusion 3, with three cautions (wider ANN spread at low
+[Fe/H] not examined; possible RVS biases outside clusters; catalogue entry and classification not addressed). The survey-metallicity values
+remain the main results because they were pre-registered for this paper. The dilution-corrected values in the json are not used (sign
+convention problem noted by the parallel analysis). Literature on APOGEE problems for strongly variable AGB stars (e.g. Schultheis et al.
+2020, suggested by the parallel analysis) has not been verified or cited yet.
