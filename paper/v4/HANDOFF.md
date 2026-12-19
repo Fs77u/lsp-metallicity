@@ -1,5 +1,7 @@
 # 引き継ぎメモ: LSP論文 版4(天文チャンネルへ)
 
+**2026-12-19 夕 追記(天文チャンネル)**: 版4.15をブランチ claude/project-thread-24y7x1 で作成(版4.14を統合 f58cf37、U1〜U8 audit/referee6、X2)。最新PDF lsp-v4/lsp_metallicity_v4.15.pdf。下の最優先リストのうち 4.4独立温度・7小物・8の大半は済み(照合表 v3_review_crosscheck.md 末尾)。項目1はGaiaエポック測光で全GALAH巨星をLSP判定する事前登録EP(audit/epoch_entry, 2b14556)を実行中。
+
 **2026-12-19 16:15 JST: このチャンネルでの作業は終了。以後は全部、天文チャンネルが引き継ぐ**(F 16:14「ここを使うのは本体が5時間制限に引っかかってる時だけ」)。最新は版4.14(共有フォルダ lsp-v4/lsp_metallicity_v4.14.pdf)、ブランチ claude/lsp-v4-referee5。T17・T18は事前登録(23eb437)のあと計算済み(audit/referee5/results/t17_18.json、REPORT.md)。下の「最優先」リストの未着手の項目は、すべて天文側の宿題。mainへのマージはしていない。
 
 更新: 2026-12-19(このファイルは16:00 JSTまで更新される。最後の更新時刻は末尾)
