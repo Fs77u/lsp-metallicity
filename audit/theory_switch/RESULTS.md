@@ -207,3 +207,18 @@ measured amplitudes near the plane, and so does distance (more blending) — whi
 dilution would raise A_LSP and A_puls by the same factor and leave their ratio, and LSP dominance, unchanged; dominance indeed
 shows no significant |Z| trend (D4). Cycle 6 uses a proxy that is not tied to position on the sky (space velocity) and an
 outcome that dilution cannot change (log A_LSP/A_puls).
+
+## PREREG9.md — cycle 6: kinematic proxy (frozen f01ebf8, 04:39:33 UTC; Gaia DR3 kinematics fetched after). Bar |z| >= 3.17
+Stars with Gaia DR3 RV: GALAH 1,284, DR19 2,928, APOGEE 2,414 (median V_pec 110, 63, 67 km/s). V in units of 100 km/s.
+| outcome | F ([M/H] on V) | R (outcome on V) | z | per-survey z | R_pred (×se) | O | IV | verdict |
+|---|---|---|---|---|---|---|---|---|
+| G1 log(A_LSP/A_puls) — dilution-immune | −0.207 ± 0.008 | +0.024 ± 0.005 | +5.0 | 3.5, 3.0, 2.1 | +0.019 (4.0) | −0.093 | −0.12 | **REAL POPULATION EFFECT** |
+| G2 log A_LSP | −0.220 ± 0.006 | +0.057 ± 0.005 | +11.3 | 4.6, 5.2, 9.3 | +0.047 (9.3) | −0.215 | −0.26 | **REAL** |
+| G3 log A_puls | −0.207 ± 0.006 | +0.078 ± 0.005 | +14.7 | 6.2, 6.5, 12.2 | +0.051 (9.7) | −0.248 | −0.38 | **REAL** |
+| G4 K−W3 (+T_eff, extinction) | −0.135 ± 0.007 | +0.061 ± 0.007 | +8.6 | 3.7, 5.9, 6.4 | +0.050 (7.1) | −0.372 | −0.45 | **REAL** |
+All four pass the discovery bar (combined above 3.17σ after 32 tests; each survey individually significant, same sign).
+Reading: kinematically old/metal-poor giants — identified without using their spectra or their position on the sky — have
+larger LSP amplitudes, larger pulsation amplitudes, more 12-µm dust, and LSPs that are larger RELATIVE to their pulsation
+(a ratio that blending cannot change). The size of each effect is what the metallicity slopes predict (IV ≈ O within
+~1.5×). So the LSP–metallicity relation of the paper is a real property of the stellar population, not a spectroscopic
+readout artefact or a crowding effect. Kinematics cannot separate metallicity from age/mass (old stars are both).
