@@ -813,3 +813,15 @@ NOT A PARALLAX-ERROR EFFECT**.
 Quantity: log10 A_LSP on V_pec with log10 P_LSP controlled (n 3,063): **+0.0905 ± 0.0089, z +10.1 → SURVIVES AT FIXED LSP
 PERIOD** (log P_LSP coefficient +0.094, +6.5σ). Descriptive with log10 P_puls instead: +0.088 ± 0.011 (+8.4σ, n 2,141).
 Reading: the LSP-amplitude–kinematics relation is not a period effect.
+
+## PREREG44.md — cycle 40: metallicity-free LSP-amplitude–kinematics relation in all four samples (frozen 53a789a, 06:24:29 UTC; sha256 in freeze file). Bar |z| >= 3.53
+Quantity: log10 A_LSP on V_pec with temperature, log d, |sin b|, log10 P_LSP and log10(ϖ/σ) controlled, ϖ/σ > 10:
+GALAH +0.110 ± 0.021 (+5.2, n 338), DR19 +0.124 ± 0.028 (+4.5, n 415), APOGEE +0.124 ± 0.013 (+10.0, n 989), Gaia-only
++0.100 ± 0.010 (+9.7, n 2,827). Combined **+0.1109 ± 0.0072 per 100 km/s, z = +15.4**, all four positive at p < 0.05 →
+**METALLICITY-FREE LSP-AMPLITUDE RELATION IN ALL SAMPLES**.
+Reading: with no spectroscopic metallicity at all (so no readout bias of any pipeline), at fixed luminosity, temperature,
+distance, latitude, LSP period and parallax quality, kinematically hotter O-rich giants have larger LSP amplitudes — the same
+size (~0.11 dex per 100 km/s) in four independent samples, one never used before. This meets the project's discovery rule.
+What it establishes: the paper's population-level effect on LSP amplitude is real and not a metallicity-readout artefact.
+What it does not establish: whether the driver is metallicity or age/mass (kinematics tracks both). Blending was checked only
+in the Gaia-only sample (cycle 37).
