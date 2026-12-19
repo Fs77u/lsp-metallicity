@@ -156,3 +156,21 @@ Both need the confounders of cycle 2 checked before being called surprising.
 Reading: about half of "metal-poor LPVs are dustier" goes with their stronger pulsation; the rest remains. It is a property
 of LPVs in general, not of LSP stars (non-LSP LPVs show it more strongly). Larger LSP amplitude goes with more dust at fixed
 [M/H] and T_eff (consistent with Wood & Nicholls 2009 and the dusty-cloud picture, so this part is not new by itself).
+
+## PREREG6.md — cycle 3: dust or photosphere? (frozen 2a9327f, 04:36:25 UTC). Bar: |z| >= 3.02 (20 tests cumulative)
+| | combined | z | per-survey z (GALAH, DR19, APOGEE) | verdict |
+|---|---|---|---|---|
+| N1 interaction [M/H] × log A_tot | −0.073 ± 0.034 | −2.2 | +1.1, −3.0, −3.0 | dust-like: **not shown** at the bar |
+| N1 slope in lowest A_tot tercile | −0.022 ± 0.012 | −1.8 | −2.5, +0.8, +1.0 | photospheric part: **not shown** |
+| N1 middle / highest tercile | −0.118 ± 0.028 / −0.407 ± 0.060 | −4.2 / −6.8 | | (descriptive: trend grows with amplitude) |
+| N2 slope of K−W3 / K−W1 on [M/H] | −0.404 ± 0.027 / −0.007 ± 0.011 | −15.0 / −0.7 | | |
+| N2 difference | −0.391 ± 0.024 | −16.2 | −8.1, −11.1, −9.2 | **excess beyond 3.4 µm** (passes bar) |
+| N3 LSP-only stars: K−W3 on log A_LSP | +0.283 ± 0.052 | +5.4 | 3.6, 3.8, 1.7 | **LSP amplitude carries dust** (passes bar, 2 surveys) |
+| N4 log A_LSP / log A_puls (both in) | +0.142 ± 0.034 / +0.072 ± 0.044 | +4.2 / +1.6 | 1.2, 1.2, 4.0 / 3.2, 2.7, −0.5 | LSP adds beyond pulsation (PREREG rule met; discovery bar not: one survey) |
+Tercile edges (log10 A_tot): −1.633, −1.292.
+Reading: the metal-poor colour excess appears only at 12 µm (not at 3.4 µm) and grows with variability amplitude, vanishing in
+the least variable third. That is what circumstellar silicate dust predicts and not what a photospheric SiO/H2O band effect
+predicts (which would not need variability) — although the formal interaction test missed the strict bar (−2.2σ).
+In stars whose only Gaia period is the LSP, dust rises with LSP amplitude (two surveys individually ≥3.6σ).
+Open alternative that none of this excludes: the metallicity READOUT itself could be lowered in strongly variable, dusty
+stars (extended atmospheres, veiling). That is cycle 4.
