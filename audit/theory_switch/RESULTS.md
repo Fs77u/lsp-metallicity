@@ -642,3 +642,19 @@ n = 2,002 O-rich APOGEE stars with kinematics and astroNN age.
 Reading: astroNN age does not explain the kinematic dust gradient (caveat: astroNN ages of luminous LPVs are extrapolations
 and only weakly track V_pec here). With high-S/N ANN [M/H] showing no dust trend (cycle 28), the gradient is explained by
 neither metallicity nor age so far. Open puzzle.
+
+## PREREG34.md — cycle 30: kinematic dust gradient in the untouched Gaia-only sample (frozen 0e4c17c, 06:06:26 UTC). Bar |z| >= 3.50 (exact 3.501)
+DR3 kinematics for 5,454 of the stars (5,402 with RV; code/fetch_kin_gaiaonly.py); n = 4,259 in K1.
+| fit | V_pec coefficient (per 100 km/s) | z | verdict |
+|---|---|---|---|
+| K1 K−W4 ~ V_pec + T_ANN + log d + |sin b| | +0.0689 ± 0.0135 | +5.1 | **REPLICATED IN UNTOUCHED STARS** |
+| high-S/N half, without ANN | +0.0920 ± 0.0268 | +3.4 | |
+| K2 high-S/N half, with ANN [M/H] | +0.0841 ± 0.0281 | +2.99 | "partly" (misses the 3.0 line by 0.01) |
+| ANN [M/H] coefficient in K2 | −0.085 ± 0.094 | −0.9 | |
+Reading: **dustier O-rich LPVs are kinematically hotter** — now in three independent samples (GALAH +3.7σ, APOGEE +5.2σ,
+untouched Gaia-only +5.1σ; DR19 −0.3σ), each fit at fixed M_Ks, temperature, distance and latitude. Adding a clean (high-S/N
+ANN) metallicity barely changes it (0.092 → 0.084) and the metallicity term itself is ~0; astroNN age did not explain it in
+APOGEE (cycle 29). By the project's rule (cumulative bar and p < 0.05 in >= 2 independent samples) this relation qualifies,
+but it was found in cycle 10 as a by-product, and its cause is open. Candidate physics (not tested): at fixed luminosity,
+kinematically older stars have lower mass, i.e. higher L/M, which drives stronger pulsation-driven mass loss; astroNN ages
+for luminous LPVs may be too poor to see this. Not yet checked: period control and literature on AGB dust vs kinematics.
