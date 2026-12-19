@@ -439,3 +439,37 @@ and produces a negative log A_tot coefficient even without any XP bias. W3 there
 Reading: with a third, independent metallicity system (GALAH) the dust slope keeps its sign and roughly its size (−0.37 vs
 −0.44) but stays at −3.2σ, below the strict bar. Nothing in cycles 15–17 contradicts the sign; nothing on a non-APOGEE scale
 alone reaches the bar.
+
+### Note on Gaia RVS as an "independent" metallicity (added 05:35 UTC after the lsp-gc thread's cycles 13–16)
+The globular-cluster thread finds that, inside clusters, Gaia RVS reads LSP stars 0.14 ± 0.06 dex lower than non-LSP stars
+(XP: −0.03 ± 0.04). If RVS also reads variable stars low, then (a) cycle 15's RVS tests are not free of an amplitude bias, and
+(b) cycle 16's instrument assumption ("the bias is on the APOGEE system only") may fail, in which case the 2SLS slopes keep
+the shared bias. Cycles 15–16 therefore do not settle the readout question; only the kinematic test (cycle 10, IV/O 0.63
+[0.37, 0.90]) is free of any metallicity readout. The Gaia-only replication of cycle 18 (PREREG22) uses RVS and inherits this
+caveat; it tests replication in untouched stars, not freedom from readout bias.
+
+## PREREG23.md — cycle 19 (frozen 88a8d61, 05:42:34 UTC; the "~05:55" in the file header is a typo, the commit time is binding). Bar |z| >= 3.43
+Metallicity: Gaia DR4 GSP-Spec **ANN** [M/H] (mh_gspspec_ann), which the lsp-gc thread found NOT to read LSP stars low inside
+globular clusters (−0.003 ± 0.043). Not APOGEE-trained, no correction, all finite values (no strict-flag stars exist for ANN).
+| test | ANN slope (combined) | z | per survey (coef ± se, z) | XP same stars | ANN/XP | verdict |
+|---|---|---|---|---|---|---|
+| Y1 K−W4 (O-rich) | −0.128 ± 0.037 | −3.43 (just above −3.434) | GALAH −0.177±0.077 (−2.3), DR19 −0.214±0.065 (−3.3), APOGEE −0.037±0.056 (−0.7) | about −0.6 | 0.2 | inconclusive (misses the bar by <0.01σ; 2 surveys p<0.05) |
+| Y2 log A_LSP | −0.039 ± 0.013 | −3.0 | GALAH −0.092 (−4.1), DR19 −0.085 (−3.6), APOGEE **+0.067 (+2.8)** | −0.205 | 0.19 | inconclusive |
+| Y3 log A_puls | +0.030 ± 0.016 | +1.9 | GALAH −0.069 (−2.4), DR19 −0.021 (−0.7), APOGEE **+0.139 (+5.5)** | −0.247 | −0.12 | inconclusive |
+Descriptive, stars with ANN interval < 0.2 dex: essentially identical (Y1 −0.111 ± 0.038, z −2.9).
+Exploratory (computed after the tests, not pre-registered): ANN tracks XP well (O-rich dust samples: correlation 0.88 GALAH,
+0.76 DR19, 0.68 APOGEE; slope of XP on ANN 0.88, 0.71, 0.53). So the small ANN slope is NOT just ANN noise: even dividing by
+these first-stage slopes, the implied XP-scale dust slope is about −0.2 to −0.3, i.e. roughly one third to one half of the XP
+OLS slope (−0.6), and far below the cycle-16 MatisseGauguin-instrumented value. The likely reading: cycle 16's agreement with
+XP was produced by the MatisseGauguin LSP-low bias that lsp-gc found, and a large part of the XP dust trend is a readout bias.
+
+Reading of cycle 19:
+- **Dust:** a residual trend of the same sign remains on ANN (GALAH and DR19 both negative at p<0.05), but it is about one
+  fifth of the XP slope and falls a hair short of the bar. Status changes from "candidate" to **"weak candidate, mostly
+  readout"**: the strong cycle 1–13 dust trend is largely not confirmed by a metallicity without known LSP bias.
+- **Pulsation amplitude:** "metal-poor stars pulsate more strongly" (PREREG1 P2 and later) is **not supported** on ANN;
+  the APOGEE sample even shows the opposite sign (+5.5σ). This trend is now best read as APOGEE-system/MatisseGauguin readout.
+- **LSP amplitude:** GALAH and DR19 keep a negative ANN slope (−4.1σ, −3.6σ) but APOGEE is positive (+2.8σ); combined −3.0σ.
+- The APOGEE sample behaving differently on ANN is unexplained (different selection; RVS coverage of brighter APOGEE stars).
+Only the kinematic test (cycle 10) remains free of any metallicity readout; its IV/O 0.63 was computed with XP as O and
+should be redone with ANN as O (next step, not done).
