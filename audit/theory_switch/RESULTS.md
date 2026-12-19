@@ -798,3 +798,9 @@ n = 5,088 (60% have an LSP component, 41% LSP-dominant).
 | S2 LSP dominance (A_LSP > A_puls, 0/1) | +0.005 ± 0.013 | +0.4 | NO CHANGE |
 Reading: kinematically hot stars do NOT show LSPs more often; what changes with kinematics is the LSP AMPLITUDE among stars
 that have one (cycle 34, log10 A_LSP +10.2σ), together with dust (K−W4, cycles 30–35).
+
+## PREREG41.md — cycle 37: blending check for cycle 34 (frozen b7bfdc4, 06:20:46 UTC; sha256 in freeze file). Bar |z| >= 3.52
+Quantity: log10 A_LSP on V_pec, stars with ipd_frac_multi_peak = 0 (1,478 of 3,063), with log10(phot_bp_rp_excess_factor)
+as a control: **+0.0956 ± 0.0119 per 100 km/s, z +8.0 → NOT BLENDING** (excess-factor coefficient −0.51 ± 0.86).
+Reading: the LSP-amplitude–kinematics relation is as strong among stars with no sign of a second image (same slope as all
+stars, +0.092), so blended light does not explain it.
