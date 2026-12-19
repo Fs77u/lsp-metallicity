@@ -804,3 +804,7 @@ Quantity: log10 A_LSP on V_pec, stars with ipd_frac_multi_peak = 0 (1,478 of 3,0
 as a control: **+0.0956 ± 0.0119 per 100 km/s, z +8.0 → NOT BLENDING** (excess-factor coefficient −0.51 ± 0.86).
 Reading: the LSP-amplitude–kinematics relation is as strong among stars with no sign of a second image (same slope as all
 stars, +0.092), so blended light does not explain it.
+
+## PREREG42.md — cycle 38: parallax errors and log10 A_LSP vs V_pec (frozen 28217d1, 06:22:52 UTC; sha256 in freeze file). Bar |z| >= 3.53
+Quantity: log10 A_LSP on V_pec, Gaia-only stars with ϖ/σ > 10 (n 2,827), log(ϖ/σ) controlled: **+0.1008 ± 0.0104, z +9.7 →
+NOT A PARALLAX-ERROR EFFECT**.
